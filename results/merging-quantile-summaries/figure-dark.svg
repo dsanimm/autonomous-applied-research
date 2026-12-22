@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 513" width="880" height="513" role="img" aria-label="Merged GK summaries can be forced to grow like the square root of the data. Items that any deterministic merge must keep at 1% error, against the published limit for one GK summary built from a single stream" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="512" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">Merged GK summaries can be forced to grow like the square root of the data</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">Items that any deterministic merge must keep at 1% error, against the published limit for one GK summary built from a</text>
+<text x="32" y="87" font-size="14.5" fill="#9c9c9c">single stream</text>
+<line x1="110" y1="385" x2="670" y2="385" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="101" y="389.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">100</text>
+<line x1="110" y1="305" x2="670" y2="305" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="101" y="309.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">10 thousand</text>
+<line x1="110" y1="225" x2="670" y2="225" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="101" y="229.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">1 million</text>
+<line x1="110" y1="145" x2="670" y2="145" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="101" y="149.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">100 million</text>
+<line x1="110" y1="385" x2="110" y2="390" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="110" y="405" font-size="12.5" fill="#9c9c9c" text-anchor="middle">10⁴</text>
+<line x1="250" y1="385" x2="250" y2="390" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="250" y="405" font-size="12.5" fill="#9c9c9c" text-anchor="middle">10⁶</text>
+<line x1="390" y1="385" x2="390" y2="390" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="390" y="405" font-size="12.5" fill="#9c9c9c" text-anchor="middle">10⁸</text>
+<line x1="530" y1="385" x2="530" y2="390" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="530" y="405" font-size="12.5" fill="#9c9c9c" text-anchor="middle">10¹⁰</text>
+<line x1="670" y1="385" x2="670" y2="390" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="670" y="405" font-size="12.5" fill="#9c9c9c" text-anchor="middle">10¹²</text>
+<line x1="110" y1="385" x2="670" y2="385" stroke="#555555" stroke-width="1.2" stroke-linecap="round"/>
+<text x="390" y="427" font-size="13.5" fill="#9c9c9c" text-anchor="middle">observations in total (n)</text>
+<path d="M112.9 357.39L119.6 355.39L126.32 353.39L133.08 351.39L139.86 349.39L146.66 347.39L153.49 345.39L160.33 343.39L167.19 341.39L174.06 339.39L180.95 337.39L187.84 335.39L194.75 333.39L201.67 331.39L208.6 329.39L215.54 327.39L222.48 325.39L229.43 323.39L236.38 321.39L243.34 319.39L250.3 317.39L257.27 315.39L264.24 313.39L271.21 311.39L278.19 309.39L285.17 307.39L292.15 305.39L299.14 303.39L306.12 301.39L313.11 299.39L320.1 297.39L327.09 295.39L334.08 293.39L341.07 291.39L348.06 289.39L355.05 287.39L362.05 285.39L369.04 283.39L376.04 281.39L383.03 279.39L390.03 277.39L397.03 275.39L404.02 273.39L411.02 271.39L418.02 269.39L425.02 267.39L432.02 265.39L439.01 263.39L446.01 261.39L453.01 259.39L460.01 257.39L467.01 255.39L474.01 253.39L481.01 251.39L488.01 249.39L495.01 247.39L502 245.39L509 243.39L516 241.39L523 239.39L530 237.39L537 235.39L544 233.39L551 231.39L558 229.39L565 227.39L572 225.39L579 223.39L586 221.39L593 219.39L600 217.39L607 215.39L614 213.39L621 211.39L628 209.39L635 207.39L642 205.39L649 203.39L656 201.39L663 199.39" fill="none" stroke="#e76624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="673" y="203.39" font-size="13.5" fill="#efefef" text-anchor="start" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">Merging GK summaries</text>
+<text x="680" y="219.39" font-size="12.5" fill="#9c9c9c" text-anchor="start">forced minimum, grows like √n</text>
+<path d="M110 320.05L113.5 319.68L117 319.31L120.5 318.96L124 318.61L127.5 318.26L131 317.92L134.5 317.59L138 317.27L141.5 316.95L145 316.64L148.5 316.33L152 316.03L155.5 315.73L159 315.44L162.5 315.15L166 314.87L169.5 314.59L173 314.32L176.5 314.05L180 313.78L183.5 313.52L187 313.27L190.5 313.01L194 312.76L197.5 312.52L201 312.27L204.5 312.03L208 311.8L211.5 311.56L215 311.33L218.5 311.11L222 310.88L225.5 310.66L229 310.44L232.5 310.23L236 310.01L239.5 309.8L243 309.6L246.5 309.39L250 309.19L253.5 308.99L257 308.79L260.5 308.59L264 308.4L267.5 308.21L271 308.02L274.5 307.83L278 307.64L281.5 307.46L285 307.28L288.5 307.1L292 306.92L295.5 306.74L299 306.57L302.5 306.39L306 306.22L309.5 306.05L313 305.89L316.5 305.72L320 305.56L323.5 305.39L327 305.23L330.5 305.07L334 304.91L337.5 304.75L341 304.6L344.5 304.44L348 304.29L351.5 304.14L355 303.99L358.5 303.84L362 303.69L365.5 303.55L369 303.4L372.5 303.26L376 303.11L379.5 302.97L383 302.83L386.5 302.69L390 302.55L393.5 302.42L397 302.28L400.5 302.14L404 302.01L407.5 301.88L411 301.75L414.5 301.61L418 301.48L421.5 301.36L425 301.23L428.5 301.1L432 300.97L435.5 300.85L439 300.72L442.5 300.6L446 300.48L449.5 300.36L453 300.23L456.5 300.11L460 299.99L463.5 299.88L467 299.76L470.5 299.64L474 299.53L477.5 299.41L481 299.29L484.5 299.18L488 299.07L491.5 298.96L495 298.84L498.5 298.73L502 298.62L505.5 298.51L509 298.4L512.5 298.3L516 298.19L519.5 298.08L523 297.98L526.5 297.87L530 297.76L533.5 297.66L537 297.56L540.5 297.45L544 297.35L547.5 297.25L551 297.15L554.5 297.05L558 296.95L561.5 296.85L565 296.75L568.5 296.65L572 296.55L575.5 296.45L579 296.36L582.5 296.26L586 296.17L589.5 296.07L593 295.98L596.5 295.88L600 295.79L603.5 295.7L607 295.6L610.5 295.51L614 295.42L617.5 295.33L621 295.24L624.5 295.15L628 295.06L631.5 294.97L635 294.88L638.5 294.79L642 294.7L645.5 294.62L649 294.53L652.5 294.44L656 294.36L659.5 294.27L663 294.18L666.5 294.1L670 294.01" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="680" y="298.01" font-size="13.5" fill="#efefef" text-anchor="start" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">One GK summary</text>
+<text x="680" y="316.13" font-size="12.5" fill="#9c9c9c" text-anchor="start">published upper limit</text>
+<text x="32" y="461" font-size="12.5" fill="#9c9c9c">Line 1 is the proved minimum (k−1)·M at n = 2k·M(M+1), k = 50, for summaries compressed after their last item. Line 2 is the published upper</text>
+<text x="32" y="478" font-size="12.5" fill="#9c9c9c">limit for a single stream, (11/2ε)·log₂(2εn) (Greenwald and Khanna, 2001).</text>
+</svg>

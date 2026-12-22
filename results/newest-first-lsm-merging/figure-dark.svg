@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 473" width="880" height="473" role="img" aria-label="Newest-first merging can cost twice the best schedule, and need not cost more. Cost of the best newest-first schedule divided by the best possible cost, in the worst family for two files" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="472" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">Newest-first merging can cost twice the best schedule, and need not cost more</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">Cost of the best newest-first schedule divided by the best possible cost, in the worst family for two files</text>
+<line x1="80" y1="345" x2="720" y2="345" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="349.5" font-size="12.5" fill="#9c9c9c" text-anchor="end">1</text>
+<line x1="80" y1="249.17" x2="720" y2="249.17" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="253.67" font-size="12.5" fill="#9c9c9c" text-anchor="end">1.5</text>
+<line x1="80" y1="153.33" x2="720" y2="153.33" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="157.83" font-size="12.5" fill="#9c9c9c" text-anchor="end">2</text>
+<line x1="96" y1="345" x2="96" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="96" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">1</text>
+<line x1="240" y1="345" x2="240" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">10</text>
+<line x1="400" y1="345" x2="400" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="400" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">20</text>
+<line x1="560" y1="345" x2="560" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="560" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">30</text>
+<line x1="720" y1="345" x2="720" y2="350" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<text x="720" y="365" font-size="12.5" fill="#9c9c9c" text-anchor="middle">40</text>
+<line x1="80" y1="345" x2="720" y2="345" stroke="#555555" stroke-width="1.2" stroke-linecap="round"/>
+<text x="400" y="387" font-size="13.5" fill="#9c9c9c" text-anchor="middle">number of values inserted (m)</text>
+<line x1="80" y1="153.33" x2="720" y2="153.33" stroke="#e76624" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="720" y="146.33" font-size="13" fill="#efefef" text-anchor="end" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">proved limit: 2</text>
+<circle cx="96" cy="345" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="112" cy="249.17" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="128" cy="217.22" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="144" cy="201.25" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="160" cy="191.67" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="176" cy="185.28" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="192" cy="180.71" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="208" cy="177.29" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="224" cy="174.63" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="240" cy="172.5" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="256" cy="170.76" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="272" cy="169.31" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="288" cy="168.08" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="304" cy="167.02" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="320" cy="166.11" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="336" cy="165.31" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="352" cy="164.61" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="368" cy="163.98" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="384" cy="163.42" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="400" cy="162.92" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="416" cy="162.46" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="432" cy="162.05" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="448" cy="161.67" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="464" cy="161.32" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="480" cy="161" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="496" cy="160.71" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="512" cy="160.43" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="528" cy="160.18" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="544" cy="159.94" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="560" cy="159.72" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="576" cy="159.52" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="592" cy="159.32" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="608" cy="159.14" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="624" cy="158.97" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="640" cy="158.81" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="656" cy="158.66" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="672" cy="158.51" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="688" cy="158.38" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="704" cy="158.25" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="720" cy="158.12" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="96" cy="345" r="5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="110" y="349" font-size="13.5" fill="#efefef" text-anchor="start" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">no loss when nothing is deleted</text>
+<text x="32" y="421" font-size="12.5" fill="#9c9c9c">Insert m equal values, then delete the first m−1. The best schedule costs m, newest-first costs 2m−1. Proved: this ratio never exceeds 2 in the</text>
+<text x="32" y="438" font-size="12.5" fill="#9c9c9c">model.</text>
+</svg>

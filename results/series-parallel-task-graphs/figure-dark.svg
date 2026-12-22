@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 376" width="880" height="376" role="img" aria-label="The cost of a series-parallel schedule is between 2.22 and 4. How many times longer the critical path may have to become, in the worst case" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="375" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">The cost of a series-parallel schedule is between 2.22 and 4</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">How many times longer the critical path may have to become, in the worst case</text>
+<line x1="276" y1="95" x2="276" y2="233" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="276" y="253" font-size="12.5" fill="#9c9c9c" text-anchor="middle">1</text>
+<line x1="414.89" y1="95" x2="414.89" y2="233" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="414.89" y="253" font-size="12.5" fill="#9c9c9c" text-anchor="middle">2</text>
+<line x1="553.78" y1="95" x2="553.78" y2="233" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="553.78" y="253" font-size="12.5" fill="#9c9c9c" text-anchor="middle">3</text>
+<line x1="692.67" y1="95" x2="692.67" y2="233" stroke="#2c2c2c" stroke-width="1" stroke-linecap="round"/>
+<text x="692.67" y="253" font-size="12.5" fill="#9c9c9c" text-anchor="middle">4</text>
+<line x1="276" y1="233" x2="776" y2="233" stroke="#555555" stroke-width="1.2" stroke-linecap="round"/>
+<text x="526" y="275" font-size="13.5" fill="#9c9c9c" text-anchor="middle">longer critical path, as a multiple of the original</text>
+<text x="262" y="115" font-size="14" fill="#efefef" text-anchor="end">Conjectured to be enough before</text>
+<text x="262" y="131" font-size="14" fill="#efefef" text-anchor="end">(now refuted)</text>
+<circle cx="322.3" cy="118" r="6" fill="#5e5e5e" stroke="#191919" stroke-width="2"/>
+<text x="333.3" y="123" font-size="13.5" fill="#efefef" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">4/3</text>
+<text x="262" y="161" font-size="14" fill="#efefef" text-anchor="end">Counterexample by others, 21</text>
+<text x="262" y="177" font-size="14" fill="#efefef" text-anchor="end">December 2026</text>
+<circle cx="345.44" cy="164" r="6" fill="#5e5e5e" stroke="#191919" stroke-width="2"/>
+<text x="356.44" y="169" font-size="13.5" fill="#efefef" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">3/2 is needed</text>
+<text x="262" y="215" font-size="14" fill="#efefef" text-anchor="end">Proved here</text>
+<line x1="445.75" y1="210" x2="692.67" y2="210" stroke="#338ced" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+<circle cx="445.75" cy="210" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="692.67" cy="210" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="434.75" y="215" font-size="13.5" fill="#efefef" text-anchor="end" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">more than 2.2 is needed</text>
+<text x="703.67" y="215" font-size="13.5" fill="#efefef" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#191919" stroke-width="4" stroke-linejoin="round">below 4 is enough</text>
+<text x="32" y="341" font-size="12.5" fill="#9c9c9c">The older conjecture of 4/3 had been refuted elsewhere one day earlier. The constant itself is still open between 20/9 and 4.</text>
+</svg>

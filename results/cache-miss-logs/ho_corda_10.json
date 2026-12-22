@@ -1,0 +1,1 @@
+{"trace": "corda", "C": 9046, "D": 9046, "n": 135702, "distinct": 90468, "misses": 90468, "hits": 45234, "remiss": 0, "smin": 0, "smax": 0, "strue": 0, "sevict": 0, "snaive": 0, "sameH_low": null, "sameH_high": null}

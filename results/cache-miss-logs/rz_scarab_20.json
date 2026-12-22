@@ -1,0 +1,1 @@
+{"C": 18910, "D": 18910, "remiss": 39764, "strue": 23826, "smin": 3466, "smax": 39764, "real_low": 20598, "real_high": 27262, "real_ceiling": 39764, "grid": {"hi_16": 65.9, "hi_64": 68.6, "lo_16": 52.1, "lo_64": 51.8}, "trace": "scarab", "misses": 134318, "hits": 165682, "deep_hits": 23922, "snaive": 22468}

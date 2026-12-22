@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 396" width="880" height="396" role="img" aria-label="Fewer labelled positives are enough to estimate average precision. Positives needed for a margin of ±0.05 with 95% confidence, in the worst case" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="395" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">Fewer labelled positives are enough to estimate average precision</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Positives needed for a margin of ±0.05 with 95% confidence, in the worst case</text>
+<rect x="36" y="91" width="13" height="13" rx="3" fill="#b9b9b9"/>
+<text x="59" y="103" font-size="13.5" fill="#191919" text-anchor="start">known limit</text>
+<rect x="161.54" y="91" width="13" height="13" rx="3" fill="#257de0"/>
+<text x="184.54" y="103" font-size="13.5" fill="#191919" text-anchor="start">new limit</text>
+<text x="32" y="155" font-size="14.5" fill="#191919" text-anchor="start" font-weight="600">Any average precision</text>
+<path d="M216 129h502.6q4 0 4 4v18q0 4 -4 4h-502.6z" fill="#b9b9b9"/>
+<text x="731.6" y="147" font-size="14.5" fill="#191919" text-anchor="start" font-weight="600">596</text>
+<path d="M216 159h486.45q4 0 4 4v18q0 4 -4 4h-486.45z" fill="#257de0"/>
+<text x="715.45" y="177" font-size="14.5" fill="#191919" text-anchor="start" font-weight="600">577</text>
+<text x="32" y="251" font-size="14.5" fill="#191919" text-anchor="start" font-weight="600">Average precision of at</text>
+<text x="32" y="270" font-size="14.5" fill="#191919" text-anchor="start" font-weight="600">least 0.9</text>
+<path d="M216 225h307.95q4 0 4 4v18q0 4 -4 4h-307.95z" fill="#b9b9b9"/>
+<text x="536.95" y="243" font-size="14.5" fill="#191919" text-anchor="start" font-weight="600">367</text>
+<path d="M216 255h219.55q4 0 4 4v18q0 4 -4 4h-219.55z" fill="#257de0"/>
+<text x="448.55" y="273" font-size="14.5" fill="#191919" text-anchor="start" font-weight="600">263</text>
+<line x1="216" y1="121" x2="216" y2="295" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="32" y="361" font-size="12.5" fill="#666666">Assumes that precision never rises as recall grows, which cannot be confirmed before data exist. Large-sample result.</text>
+</svg>

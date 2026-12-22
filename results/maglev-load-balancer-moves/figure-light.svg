@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 343" width="880" height="343" role="img" aria-label="The usual table-size rule does not keep Maglev's extra moves small. Extra entries moved between healthy servers, per entry that had to move, when one server is removed" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="342" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">The usual table-size rule does not keep Maglev's extra moves small</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Extra entries moved between healthy servers, per entry that had to move, when one server is removed</text>
+<text x="142" y="111" font-size="14" fill="#191919" text-anchor="end">10 servers</text>
+<path d="M156 95h21.75q4 0 4 4v14q0 4 -4 4h-21.75z" fill="#257de0"/>
+<text x="190.75" y="111" font-size="14" fill="#191919" text-anchor="start" font-weight="600">0.25</text>
+<text x="142" y="159" font-size="14" fill="#191919" text-anchor="end">100 servers</text>
+<path d="M156 143h160.81q4 0 4 4v14q0 4 -4 4h-160.81z" fill="#257de0"/>
+<text x="329.81" y="159" font-size="14" fill="#191919" text-anchor="start" font-weight="600">1.6</text>
+<text x="142" y="207" font-size="14" fill="#191919" text-anchor="end">1,000 servers</text>
+<path d="M156 191h578q4 0 4 4v14q0 4 -4 4h-578z" fill="#257de0"/>
+<text x="747" y="207" font-size="14" fill="#191919" text-anchor="start" font-weight="600">5.6–5.7</text>
+<line x1="156" y1="89" x2="156" y2="219" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="259.01" y1="85" x2="259.01" y2="223" stroke="#666666" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="259.01" y="241" font-size="13" fill="#666666" text-anchor="middle">1 = as many extra moves as necessary ones</text>
+<text x="32" y="291" font-size="12.5" fill="#666666">Simulated with random preference lists and a table of about 100 entries per server. For large tables the proved average is c·√M extra moves,</text>
+<text x="32" y="308" font-size="12.5" fill="#666666">with c close to 1.05·√r for r removed servers and many servers in total.</text>
+</svg>

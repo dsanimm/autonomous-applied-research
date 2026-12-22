@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 333" width="880" height="333" role="img" aria-label="The literal greedy rule can build a very poor box hierarchy. Total box volume compared with the best hierarchy, on the 3D example with 101 pieces" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="332" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">The literal greedy rule can build a very poor box hierarchy</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">Total box volume compared with the best hierarchy, on the 3D example with 101 pieces</text>
+<text x="292" y="111" font-size="14" fill="#efefef" text-anchor="end">Greedy rule, read literally</text>
+<path d="M306 95h376q4 0 4 4v14q0 4 -4 4h-376z" fill="#e76624"/>
+<text x="695" y="111" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">50 times the best</text>
+<text x="292" y="157" font-size="14" fill="#efefef" text-anchor="end">Split at the median (1998 paper)</text>
+<path d="M306 141h26.4q4 0 4 4v14q0 4 -4 4h-26.4z" fill="#338ced"/>
+<text x="345.4" y="157" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">about 4 times</text>
+<text x="292" y="203" font-size="14" fill="#efefef" text-anchor="end">Split at the mean (1998 paper)</text>
+<path d="M306 187h3.8q3.8 0 3.8 3.8v14.4q0 3.8 -3.8 3.8h-3.8z" fill="#338ced"/>
+<text x="322.6" y="203" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">about 1 (near the best)</text>
+<line x1="306" y1="89" x2="306" y2="215" stroke="#555555" stroke-width="1.2" stroke-linecap="round"/>
+<text x="32" y="281" font-size="12.5" fill="#9c9c9c">The greedy rule costs about n/2 times the best on this family. On random triangulations with 4–12 triangles its median was 1.37 and its largest</text>
+<text x="32" y="298" font-size="12.5" fill="#9c9c9c">1.97.</text>
+</svg>

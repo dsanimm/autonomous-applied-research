@@ -1,0 +1,1 @@
+{"C": 5276, "D": 5276, "remiss": 21039, "strue": 12620, "smin": 1382, "smax": 19119, "real_low": 11576, "real_high": 12964, "real_ceiling": 19119, "grid": {"hi_16": 61.2, "hi_64": 61.6, "lo_16": 55.7, "lo_64": 55.0}, "trace": "orm_busy", "misses": 47419, "hits": 252581, "deep_hits": 9907, "snaive": 11921}

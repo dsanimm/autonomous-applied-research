@@ -1,0 +1,1 @@
+{"trace": "w106", "C": 5239, "D": 5239, "n": 300000, "distinct": 26199, "misses": 44928, "hits": 255072, "remiss": 18729, "smin": 123, "smax": 15427, "strue": 5171, "sevict": 5171, "snaive": 2296, "sameH_low": 384, "sameH_high": 3576}

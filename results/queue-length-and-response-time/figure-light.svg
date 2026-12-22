@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 493" width="880" height="493" role="img" aria-label="Occupancy data alone show how unsteady response times must be. A guaranteed floor on the variation of response times, for a given variation of the number of jobs present" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="492" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">Occupancy data alone show how unsteady response times must be</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">A guaranteed floor on the variation of response times, for a given variation of the number of jobs present</text>
+<line x1="90" y1="365" x2="650" y2="365" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="81" y="369.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="90" y1="285" x2="650" y2="285" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="81" y="289.5" font-size="12.5" fill="#666666" text-anchor="end">1</text>
+<line x1="90" y1="205" x2="650" y2="205" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="81" y="209.5" font-size="12.5" fill="#666666" text-anchor="end">2</text>
+<line x1="90" y1="125" x2="650" y2="125" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="81" y="129.5" font-size="12.5" fill="#666666" text-anchor="end">3</text>
+<line x1="90" y1="365" x2="90" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="90" y="385" font-size="12.5" fill="#666666" text-anchor="middle">0</text>
+<line x1="276.67" y1="365" x2="276.67" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="276.67" y="385" font-size="12.5" fill="#666666" text-anchor="middle">1</text>
+<line x1="463.33" y1="365" x2="463.33" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="463.33" y="385" font-size="12.5" fill="#666666" text-anchor="middle">2</text>
+<line x1="650" y1="365" x2="650" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="650" y="385" font-size="12.5" fill="#666666" text-anchor="middle">3</text>
+<line x1="90" y1="365" x2="650" y2="365" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="370" y="407" font-size="13.5" fill="#666666" text-anchor="middle">variation of the number of jobs present, cv(N)</text>
+<path d="M108.67 365L650 133" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="660" y="137" font-size="13.5" fill="#191919" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">100 jobs present on average</text>
+<path d="M149.03 365L650 150.3" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="660" y="154.3" font-size="13.5" fill="#191919" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">10 jobs present on average</text>
+<path d="M221.99 365L650 181.57" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="660" y="185.57" font-size="13.5" fill="#191919" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">2 jobs present on average</text>
+<text x="304.67" y="169" font-size="13.5" fill="#666666" text-anchor="start">Every system lies on or above its line</text>
+<text x="32" y="441" font-size="12.5" fill="#666666">Computed from the proved bound cv(W) ≥ cv(N) − 1/√L, which needs a stationary system with random (Poisson) arrivals. cv is the standard</text>
+<text x="32" y="458" font-size="12.5" fill="#666666">deviation divided by the mean.</text>
+</svg>

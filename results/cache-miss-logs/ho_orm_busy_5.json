@@ -1,0 +1,1 @@
+{"trace": "orm_busy", "C": 1319, "D": 1319, "n": 300000, "distinct": 26380, "misses": 62775, "hits": 237225, "remiss": 36395, "smin": 239, "smax": 19148, "strue": 5449, "sevict": 5449, "snaive": 4953, "sameH_low": 1843, "sameH_high": 5335}

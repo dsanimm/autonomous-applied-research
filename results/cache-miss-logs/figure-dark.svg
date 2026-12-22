@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 316" width="880" height="316" role="img" aria-label="A miss log says little in theory and a fair amount in practice. How uncertain the estimate for a cache of twice the size is, in points of repeat misses (median over seven public traces)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="315" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">A miss log says little in theory and a fair amount in practice</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">How uncertain the estimate for a cache of twice the size is, in points of repeat misses (median over seven public traces)</text>
+<text x="322" y="111" font-size="14" fill="#efefef" text-anchor="end">Exact interval if any hidden hits are possible</text>
+<path d="M336 95h366q4 0 4 4v14q0 4 -4 4h-366z" fill="#e76624"/>
+<text x="715" y="111" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">77.3 points wide</text>
+<text x="322" y="157" font-size="14" fill="#efefef" text-anchor="end">Range found when hidden hits are realistic</text>
+<path d="M336 141h56.31q4 0 4 4v14q0 4 -4 4h-56.31z" fill="#338ced"/>
+<text x="405.31" y="157" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">12.6 points wide</text>
+<text x="322" y="203" font-size="14" fill="#efefef" text-anchor="end">Error of simply replaying the log</text>
+<path d="M336 187h11.8q4 0 4 4v14q0 4 -4 4h-11.8z" fill="#338ced"/>
+<text x="360.8" y="203" font-size="14" fill="#efefef" text-anchor="start" font-weight="600">3.3 points</text>
+<line x1="336" y1="89" x2="336" y2="215" stroke="#555555" stroke-width="1.2" stroke-linecap="round"/>
+<text x="32" y="281" font-size="12.5" fill="#9c9c9c">The middle bar comes from a search, so the realistic range could be wider. Exact least-recently-used caches only.</text>
+</svg>

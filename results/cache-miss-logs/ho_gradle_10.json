@@ -1,0 +1,1 @@
+{"trace": "gradle", "C": 1997, "D": 1997, "n": 300000, "distinct": 19975, "misses": 27938, "hits": 272062, "remiss": 7963, "smin": 2220, "smax": 7963, "strue": 6844, "sevict": 6844, "snaive": 5921, "sameH_low": 2526, "sameH_high": 5465}

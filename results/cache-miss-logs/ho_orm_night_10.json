@@ -1,0 +1,1 @@
+{"trace": "orm_night", "C": 2041, "D": 2041, "n": 300000, "distinct": 20410, "misses": 73148, "hits": 226852, "remiss": 52738, "smin": 768, "smax": 41517, "strue": 25999, "sevict": 25999, "snaive": 23813, "sameH_low": 4268, "sameH_high": 21475}

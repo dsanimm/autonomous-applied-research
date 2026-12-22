@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 356" width="880" height="356" role="img" aria-label="Order at 1 unit, wait at 2, order again at 3. Best decision for each stock level, with three periods left and the same demand distribution every period" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="355" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">Order at 1 unit, wait at 2, order again at 3</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Best decision for each stock level, with three periods left and the same demand distribution every period</text>
+<rect x="34" y="115" width="64" height="76" rx="6" fill="#257de0"/>
+<text x="66" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">order</text>
+<text x="66" y="213" font-size="14" fill="#191919" text-anchor="middle">-3</text>
+<rect x="102" y="115" width="64" height="76" rx="6" fill="#257de0"/>
+<text x="134" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">order</text>
+<text x="134" y="213" font-size="14" fill="#191919" text-anchor="middle">-2</text>
+<rect x="170" y="115" width="64" height="76" rx="6" fill="#257de0"/>
+<text x="202" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">order</text>
+<text x="202" y="213" font-size="14" fill="#191919" text-anchor="middle">-1</text>
+<rect x="238" y="115" width="64" height="76" rx="6" fill="#257de0"/>
+<text x="270" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">order</text>
+<text x="270" y="213" font-size="14" fill="#191919" text-anchor="middle">0</text>
+<rect x="306" y="115" width="64" height="76" rx="6" fill="#257de0"/>
+<text x="338" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">order</text>
+<text x="338" y="213" font-size="14" fill="#191919" text-anchor="middle">1</text>
+<rect x="374" y="115" width="64" height="76" rx="6" fill="#f4f4f4"/>
+<text x="406" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#666666">wait</text>
+<text x="406" y="213" font-size="14" fill="#191919" text-anchor="middle">2</text>
+<rect x="442" y="115" width="64" height="76" rx="6" fill="#257de0"/>
+<text x="474" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff">order</text>
+<text x="474" y="213" font-size="14" fill="#191919" text-anchor="middle">3</text>
+<rect x="510" y="115" width="64" height="76" rx="6" fill="#f4f4f4"/>
+<text x="542" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#666666">wait</text>
+<text x="542" y="213" font-size="14" fill="#191919" text-anchor="middle">4</text>
+<rect x="578" y="115" width="64" height="76" rx="6" fill="#f4f4f4"/>
+<text x="610" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#666666">wait</text>
+<text x="610" y="213" font-size="14" fill="#191919" text-anchor="middle">5</text>
+<rect x="646" y="115" width="64" height="76" rx="6" fill="#f4f4f4"/>
+<text x="678" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#666666">wait</text>
+<text x="678" y="213" font-size="14" fill="#191919" text-anchor="middle">6</text>
+<rect x="714" y="115" width="64" height="76" rx="6" fill="#f4f4f4"/>
+<text x="746" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#666666">wait</text>
+<text x="746" y="213" font-size="14" fill="#191919" text-anchor="middle">7</text>
+<rect x="782" y="115" width="64" height="76" rx="6" fill="#f4f4f4"/>
+<text x="814" y="160" font-size="15" font-weight="600" text-anchor="middle" fill="#666666">wait</text>
+<text x="814" y="213" font-size="14" fill="#191919" text-anchor="middle">8</text>
+<text x="440" y="237" font-size="13.5" fill="#666666" text-anchor="middle">units in stock (negative means owed to customers)</text>
+<path d="M373 111L439 111L439 195L373 195z" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="406" y="101" font-size="14" fill="#191919" text-anchor="middle" font-weight="600">the gap</text>
+<text x="440" y="281" font-size="14" fill="#191919" text-anchor="middle">Methods that assume one unbroken ordering range lose at least 0.24% at some stock level here.</text>
+<text x="32" y="321" font-size="12.5" fill="#666666">Recomputed exactly for the example in the claim: order up to 3 units, fixed cost 5, holding cost 1, backlog cost 7, demand 2 (95%) or 8 (5%).</text>
+</svg>

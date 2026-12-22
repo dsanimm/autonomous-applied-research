@@ -1,0 +1,1 @@
+{"C": 9455, "D": 9455, "remiss": 63686, "strue": 23922, "smin": 2529, "smax": 57020, "real_low": 20121, "real_high": 28141, "real_ceiling": 50079, "grid": {"hi_16": 42.3, "hi_64": 44.2, "lo_16": 31.8, "lo_64": 31.6}, "trace": "scarab", "misses": 158240, "hits": 141760, "deep_hits": 20643, "snaive": 22148}

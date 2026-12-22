@@ -1,0 +1,1 @@
+{"trace": "scarab", "C": 18910, "D": 18910, "n": 300000, "distinct": 94554, "misses": 134318, "hits": 165682, "remiss": 39764, "smin": 3466, "smax": 39764, "strue": 23826, "sevict": 23826, "snaive": 22468, "sameH_low": null, "sameH_high": null}

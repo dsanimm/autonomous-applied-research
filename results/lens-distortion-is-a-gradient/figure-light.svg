@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 476" width="880" height="476" role="img" aria-label="Where a lens-distortion map stops being reversible. Barrel distortion pulls points inward. Past the turning point, two true positions give the same image position" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="475" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">Where a lens-distortion map stops being reversible</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Barrel distortion pulls points inward. Past the turning point, two true positions give the same image position</text>
+<line x1="80" y1="365" x2="600" y2="365" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="369.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="80" y1="302.5" x2="600" y2="302.5" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="307" font-size="12.5" fill="#666666" text-anchor="end">0.2</text>
+<line x1="80" y1="240" x2="600" y2="240" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="244.5" font-size="12.5" fill="#666666" text-anchor="end">0.4</text>
+<line x1="80" y1="177.5" x2="600" y2="177.5" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="182" font-size="12.5" fill="#666666" text-anchor="end">0.6</text>
+<line x1="80" y1="115" x2="600" y2="115" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="119.5" font-size="12.5" fill="#666666" text-anchor="end">0.8</text>
+<line x1="80" y1="365" x2="80" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="80" y="385" font-size="12.5" fill="#666666" text-anchor="middle">0</text>
+<line x1="210" y1="365" x2="210" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="210" y="385" font-size="12.5" fill="#666666" text-anchor="middle">0.4</text>
+<line x1="340" y1="365" x2="340" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="340" y="385" font-size="12.5" fill="#666666" text-anchor="middle">0.8</text>
+<line x1="470" y1="365" x2="470" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="470" y="385" font-size="12.5" fill="#666666" text-anchor="middle">1.2</text>
+<line x1="600" y1="365" x2="600" y2="370" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="600" y="385" font-size="12.5" fill="#666666" text-anchor="middle">1.6</text>
+<line x1="80" y1="365" x2="600" y2="365" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="340" y="407" font-size="13.5" fill="#666666" text-anchor="middle">true distance from the image centre</text>
+<text x="32" y="97" font-size="13.5" fill="#666666" text-anchor="start">distorted distance</text>
+<path d="M80 365L80 115L422.58 115L422.58 365z" fill="#257de0" opacity="0.1"/>
+<path d="M80 365L84.28 360.88L88.56 356.77L92.85 352.65L97.13 348.54L101.41 344.44L105.69 340.34L109.98 336.25L114.26 332.17L118.54 328.1L122.82 324.04L127.1 319.99L131.39 315.96L135.67 311.94L139.95 307.94L144.23 303.96L148.52 300L152.8 296.06L157.08 292.13L161.36 288.24L165.65 284.36L169.93 280.52L174.21 276.7L178.49 272.91L182.77 269.14L187.06 265.41L191.34 261.71L195.62 258.05L199.9 254.42L204.19 250.82L208.47 247.26L212.75 243.74L217.03 240.27L221.31 236.83L225.6 233.43L229.88 230.08L234.16 226.77L238.44 223.51L242.73 220.3L247.01 217.14L251.29 214.02L255.57 210.96L259.85 207.95L264.14 205L268.42 202.1L272.7 199.25L276.98 196.47L281.27 193.74L285.55 191.07L289.83 188.47L294.11 185.93L298.39 183.45L302.68 181.04L306.96 178.7L311.24 176.42L315.52 174.21L319.81 172.08L324.09 170.02L328.37 168.03L332.65 166.11L336.94 164.27L341.22 162.51L345.5 160.82L349.78 159.22L354.06 157.7L358.35 156.25L362.63 154.9L366.91 153.62L371.19 152.44L375.48 151.34L379.76 150.33L384.04 149.41L388.32 148.58L392.6 147.85L396.89 147.2L401.17 146.66L405.45 146.21L409.73 145.85L414.02 145.6L418.3 145.45L422.58 145.4" fill="none" stroke="#257de0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M422.58 145.4L424.8 145.41L427.02 145.45L429.23 145.52L431.45 145.62L433.67 145.75L435.89 145.9L438.1 146.08L440.32 146.3L442.54 146.54L444.76 146.81L446.98 147.11L449.19 147.44L451.41 147.8L453.63 148.18L455.85 148.6L458.06 149.05L460.28 149.53L462.5 150.04L464.72 150.59L466.94 151.16L469.15 151.76L471.37 152.4L473.59 153.06L475.81 153.76L478.02 154.49L480.24 155.25L482.46 156.05L484.68 156.87L486.89 157.73L489.11 158.63L491.33 159.55L493.55 160.51L495.77 161.5L497.98 162.53L500.2 163.59L502.42 164.68L504.64 165.81L506.85 166.97L509.07 168.16L511.29 169.39L513.51 170.66L515.73 171.96L517.94 173.29L520.16 174.66L522.38 176.07L524.6 177.51L526.81 178.98L529.03 180.5L531.25 182.05L533.47 183.63L535.69 185.26L537.9 186.91L540.12 188.61L542.34 190.34L544.56 192.11L546.77 193.92L548.99 195.77L551.21 197.65L553.43 199.57L555.65 201.53L557.86 203.53L560.08 205.56L562.3 207.64L564.52 209.75L566.73 211.9L568.95 214.1L571.17 216.33L573.39 218.6L575.6 220.91L577.82 223.26L580.04 225.65L582.26 228.08L584.48 230.55L586.69 233.06L588.91 235.62L591.13 238.21L593.35 240.85L595.56 243.52L597.78 246.24L600 249" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="422.58" cy="145.4" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="251.29" y="130.62" font-size="13.5" fill="#191919" text-anchor="middle">reversible: one answer</text>
+<text x="434.58" y="135.4" font-size="13.5" fill="#191919" text-anchor="start" font-weight="600">turning point at 1.054</text>
+<text x="612" y="254" font-size="13.5" fill="#191919" text-anchor="start">not reversible</text>
+<text x="612" y="155" font-size="13" fill="#666666" text-anchor="start">Inside the shaded disc,</text>
+<text x="612" y="173" font-size="13" fill="#666666" text-anchor="start">undoing the distortion is a</text>
+<text x="612" y="191" font-size="13" fill="#666666" text-anchor="start">convex problem with one</text>
+<text x="612" y="209" font-size="13" fill="#666666" text-anchor="start">answer.</text>
+<text x="32" y="441" font-size="12.5" fill="#666666">Example computed for k1 = −0.3 with all other coefficients zero. The result also covers k2, k3 and the tangential terms p1 and p2.</text>
+</svg>

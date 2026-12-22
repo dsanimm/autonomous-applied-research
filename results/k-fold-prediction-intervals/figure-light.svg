@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 383" width="880" height="383" role="img" aria-label="K-fold prediction intervals miss less than twice the target in large samples. Worst miss rate for large samples, as a multiple of the chosen level α" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="382" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">K-fold prediction intervals miss less than twice the target in large samples</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Worst miss rate for large samples, as a multiple of the chosen level α</text>
+<line x1="136" y1="119" x2="136" y2="227" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="136" y="247" font-size="12.5" fill="#666666" text-anchor="middle">1.2</text>
+<line x1="262.32" y1="119" x2="262.32" y2="227" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="262.32" y="247" font-size="12.5" fill="#666666" text-anchor="middle">1.4</text>
+<line x1="388.63" y1="119" x2="388.63" y2="227" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="388.63" y="247" font-size="12.5" fill="#666666" text-anchor="middle">1.6</text>
+<line x1="514.95" y1="119" x2="514.95" y2="227" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="514.95" y="247" font-size="12.5" fill="#666666" text-anchor="middle">1.8</text>
+<line x1="641.26" y1="119" x2="641.26" y2="227" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="641.26" y="247" font-size="12.5" fill="#666666" text-anchor="middle">2</text>
+<line x1="136" y1="227" x2="736" y2="227" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="436" y="269" font-size="13.5" fill="#666666" text-anchor="middle">worst miss rate divided by α</text>
+<text x="122" y="151" font-size="14" fill="#191919" text-anchor="end">3 folds</text>
+<line x1="279.37" y1="146" x2="562.13" y2="146" stroke="#257de0" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+<circle cx="279.37" cy="146" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="562.13" cy="146" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="268.37" y="151" font-size="13.5" fill="#191919" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">1.427</text>
+<text x="573.13" y="151" font-size="13.5" fill="#191919" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">1.8747</text>
+<text x="122" y="205" font-size="14" fill="#191919" text-anchor="end">5 folds</text>
+<line x1="337.47" y1="200" x2="624.97" y2="200" stroke="#257de0" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+<circle cx="337.47" cy="200" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="624.97" cy="200" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="326.47" y="205" font-size="13.5" fill="#191919" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">1.519</text>
+<line x1="641.26" y1="109" x2="641.26" y2="227" stroke="#f47230" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="641.26" y="99" font-size="13.5" fill="#191919" text-anchor="middle">old limit: 2</text>
+<text x="612.97" y="186" font-size="13.5" fill="#191919" text-anchor="end" font-weight="600">1.9742</text>
+<text x="32" y="331" font-size="12.5" fill="#666666">Lower ends are known examples by Athikam and co-authors (2026), for α up to 1/3. The gain shrinks quickly: at 10 folds the new limit is</text>
+<text x="32" y="348" font-size="12.5" fill="#666666">1.9995.</text>
+</svg>

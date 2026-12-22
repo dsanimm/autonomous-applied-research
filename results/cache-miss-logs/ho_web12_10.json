@@ -1,0 +1,1 @@
+{"trace": "web12", "C": 1375, "D": 1375, "n": 95607, "distinct": 13756, "misses": 30133, "hits": 65474, "remiss": 16377, "smin": 1142, "smax": 13693, "strue": 6869, "sevict": 6869, "snaive": 6199, "sameH_low": 3178, "sameH_high": 6212}

@@ -1,0 +1,1 @@
+{"C": 3995, "D": 3995, "remiss": 1118, "strue": 1116, "smin": 34, "smax": 1118, "real_low": 968, "real_high": 1117, "real_ceiling": 1118, "grid": {"hi_16": 99.9, "hi_64": 99.9, "lo_16": 89.0, "lo_64": 86.6}, "trace": "gradle", "misses": 21093, "hits": 278907, "deep_hits": 6845, "snaive": 740}

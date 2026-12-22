@@ -1,0 +1,37 @@
+{
+ "status": "RESULT",
+ "candidates_generated": 7,
+ "candidates_deep": 2,
+ "claim_one_sentence": "Given only the ordered miss log of a warm LRU cache with C entries, the most repeat misses that C+D entries could have avoided equals the number avoided by replaying the log with D+1 entries plus the largest set of that replay's eviction-to-reuse gaps with at most C-1 overlapping, and some request stream with exactly that log attains it; the wide resulting interval is mainly a worst-case effect.",
+ "unchecked_gaps": [
+  "Coffman-Randell 1970, Coffman-Jones, Smith 1977 and Puzak not opened (no free copy found)",
+  "realistic spread is a search result, so a lower bound; the proved upper limit is loose",
+  "tight range when the hit count or hit depths are known is open",
+  "proof re-checked step by step here but not independently reviewed",
+  "no citation-graph search of Chow-Kelly-Reeves 2007 beyond OpenAlex listing 0 citing works",
+  "the window-censoring literature that ended the other deep candidate was recalled, not opened"
+ ],
+ "heldout_pass": true,
+ "verdict": "WEAKENED: the exact upper end survives; the practical size of the ambiguity drops from a median 77.3 to 12.6 points under realistic hidden hits",
+ "routine_parts": {
+  "eviction log suffices": "in print: Greenberg, MIT TR-127 (1974), sec. 2.2, crediting Coffman with Jones and with Randell",
+  "fewest avoided": "short corollary of the LRU stack property (proof.md)",
+  "computing the packing": "Carlisle and Lloyd, k-colouring of intervals",
+  "most avoided, bound": "two lines from the stack argument",
+  "most avoided, attained": "not found"
+ },
+ "numbers": {
+  "ideal_median": 77.3,
+  "realistic_median": 12.6,
+  "realistic_range": [
+   0.9,
+   20.3
+  ],
+  "same_hits_8_rows": 45.3,
+  "same_hits_all_21": 18.7,
+  "shortcut_error_median": 3.3,
+  "shortcut_error_max": 33.6,
+  "realistic_ceiling_minus_true_median": 33.6,
+  "deep_hits_per_miss_median": 0.18
+ }
+}

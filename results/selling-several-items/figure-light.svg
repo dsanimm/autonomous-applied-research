@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 503" width="880" height="503" role="img" aria-label="When to sell one item to everybody at its lowest value. Above the threshold, a low fixed price for that item plus optimised prices for the rest is the best plan" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="502" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">When to sell one item to everybody at its lowest value</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Above the threshold, a low fixed price for that item plus optimised prices for the rest is the best plan</text>
+<line x1="80" y1="375" x2="580" y2="375" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="379.5" font-size="12.5" fill="#666666" text-anchor="end">0</text>
+<line x1="80" y1="312.5" x2="580" y2="312.5" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="317" font-size="12.5" fill="#666666" text-anchor="end">5</text>
+<line x1="80" y1="250" x2="580" y2="250" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="254.5" font-size="12.5" fill="#666666" text-anchor="end">10</text>
+<line x1="80" y1="187.5" x2="580" y2="187.5" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="192" font-size="12.5" fill="#666666" text-anchor="end">15</text>
+<line x1="80" y1="125" x2="580" y2="125" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="71" y="129.5" font-size="12.5" fill="#666666" text-anchor="end">20</text>
+<line x1="80" y1="375" x2="80" y2="380" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="80" y="395" font-size="12.5" fill="#666666" text-anchor="middle">0</text>
+<line x1="163.33" y1="375" x2="163.33" y2="380" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="163.33" y="395" font-size="12.5" fill="#666666" text-anchor="middle">0.1</text>
+<line x1="246.67" y1="375" x2="246.67" y2="380" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="246.67" y="395" font-size="12.5" fill="#666666" text-anchor="middle">0.2</text>
+<line x1="330" y1="375" x2="330" y2="380" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="330" y="395" font-size="12.5" fill="#666666" text-anchor="middle">0.3</text>
+<line x1="413.33" y1="375" x2="413.33" y2="380" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="413.33" y="395" font-size="12.5" fill="#666666" text-anchor="middle">0.4</text>
+<line x1="496.67" y1="375" x2="496.67" y2="380" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="496.67" y="395" font-size="12.5" fill="#666666" text-anchor="middle">0.5</text>
+<line x1="580" y1="375" x2="580" y2="380" stroke="#c4c4c4" stroke-width="1" stroke-linecap="round"/>
+<text x="580" y="395" font-size="12.5" fill="#666666" text-anchor="middle">0.6</text>
+<line x1="80" y1="375" x2="580" y2="375" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="330" y="417" font-size="13.5" fill="#666666" text-anchor="middle">lowest value c of the other items</text>
+<text x="32" y="107" font-size="13.5" fill="#666666" text-anchor="start">lowest value of the item sold to everybody</text>
+<path d="M80 337.5L84.17 336.8L88.33 336.09L92.5 335.37L96.67 334.63L100.83 333.87L105 333.09L109.17 332.3L113.33 331.48L117.5 330.65L121.67 329.8L125.83 328.93L130 328.05L134.17 327.13L138.33 326.2L142.5 325.25L146.67 324.27L150.83 323.27L155 322.25L159.17 321.2L163.33 320.13L167.5 319.03L171.67 317.91L175.83 316.75L180 315.57L184.17 314.36L188.33 313.12L192.5 311.84L196.67 310.54L200.83 309.2L205 307.83L209.17 306.42L213.33 304.98L217.5 303.5L221.67 301.98L225.83 300.43L230 298.83L234.17 297.18L238.33 295.5L242.5 293.77L246.67 291.99L250.83 290.17L255 288.29L259.17 286.37L263.33 284.39L267.5 282.35L271.67 280.26L275.83 278.12L280 275.91L284.17 273.63L288.33 271.3L292.5 268.89L296.67 266.42L300.83 263.87L305 261.25L309.17 258.55L313.33 255.78L317.5 252.92L321.67 249.97L325.83 246.93L330 243.8L334.17 240.58L338.33 237.26L342.5 233.83L346.67 230.29L350.83 226.65L355 222.89L359.17 219L363.33 215L367.5 210.86L371.67 206.59L375.83 202.18L380 197.62L384.17 192.91L388.33 188.04L392.5 183L396.67 177.79L400.83 172.41L405 166.83L409.17 161.06L413.33 155.09L417.5 148.91L421.67 142.5L425.83 135.87L430 128.99L80 125z" fill="#257de0" opacity="0.14"/>
+<path d="M80 337.5L84.17 336.8L88.33 336.09L92.5 335.37L96.67 334.63L100.83 333.87L105 333.09L109.17 332.3L113.33 331.48L117.5 330.65L121.67 329.8L125.83 328.93L130 328.05L134.17 327.13L138.33 326.2L142.5 325.25L146.67 324.27L150.83 323.27L155 322.25L159.17 321.2L163.33 320.13L167.5 319.03L171.67 317.91L175.83 316.75L180 315.57L184.17 314.36L188.33 313.12L192.5 311.84L196.67 310.54L200.83 309.2L205 307.83L209.17 306.42L213.33 304.98L217.5 303.5L221.67 301.98L225.83 300.43L230 298.83L234.17 297.18L238.33 295.5L242.5 293.77L246.67 291.99L250.83 290.17L255 288.29L259.17 286.37L263.33 284.39L267.5 282.35L271.67 280.26L275.83 278.12L280 275.91L284.17 273.63L288.33 271.3L292.5 268.89L296.67 266.42L300.83 263.87L305 261.25L309.17 258.55L313.33 255.78L317.5 252.92L321.67 249.97L325.83 246.93L330 243.8L334.17 240.58L338.33 237.26L342.5 233.83L346.67 230.29L350.83 226.65L355 222.89L359.17 219L363.33 215L367.5 210.86L371.67 206.59L375.83 202.18L380 197.62L384.17 192.91L388.33 188.04L392.5 183L396.67 177.79L400.83 172.41L405 166.83L409.17 161.06L413.33 155.09L417.5 148.91L421.67 142.5L425.83 135.87L430 128.99" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="444" y="134.99" font-size="13.5" fill="#191919" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Three items</text>
+<text x="444" y="152.99" font-size="12.5" fill="#666666" text-anchor="start">always optimal above this line</text>
+<path d="M80 350L84.17 349.75L88.33 349.49L92.5 349.23L96.67 348.97L100.83 348.7L105 348.43L109.17 348.15L113.33 347.87L117.5 347.59L121.67 347.3L125.83 347.01L130 346.71L134.17 346.4L138.33 346.09L142.5 345.78L146.67 345.46L150.83 345.14L155 344.81L159.17 344.48L163.33 344.14L167.5 343.79L171.67 343.44L175.83 343.08L180 342.72L184.17 342.35L188.33 341.97L192.5 341.59L196.67 341.2L200.83 340.8L205 340.4L209.17 339.99L213.33 339.57L217.5 339.14L221.67 338.71L225.83 338.27L230 337.82L234.17 337.36L238.33 336.9L242.5 336.42L246.67 335.94L250.83 335.44L255 334.94L259.17 334.43L263.33 333.91L267.5 333.38L271.67 332.83L275.83 332.28L280 331.72L284.17 331.14L288.33 330.56L292.5 329.96L296.67 329.35L300.83 328.72L305 328.09L309.17 327.44L313.33 326.77L317.5 326.1L321.67 325.41L325.83 324.7L330 323.98L334.17 323.24L338.33 322.49L342.5 321.72L346.67 320.93L350.83 320.13L355 319.31L359.17 318.47L363.33 317.61L367.5 316.73L371.67 315.83L375.83 314.91L380 313.96L384.17 313L388.33 312.01L392.5 311L396.67 309.96L400.83 308.9L405 307.81L409.17 306.7L413.33 305.56L417.5 304.38L421.67 303.18L425.83 301.95L430 300.68L434.17 299.39L438.33 298.05L442.5 296.69L446.67 295.28L450.83 293.84L455 292.36L459.17 290.83L463.33 289.27L467.5 287.66L471.67 286L475.83 284.3L480 282.54L484.17 280.74L488.33 278.88L492.5 276.97L496.67 275L500.83 272.97L505 270.88L509.17 268.72L513.33 266.49L517.5 264.2L521.67 261.83L525.83 259.38L530 256.85L534.17 254.24L538.33 251.54L542.5 248.75L546.67 245.87L550.83 242.88L555 239.79L559.17 236.59L563.33 233.28L567.5 229.84L571.67 226.28L575.83 222.58L580 218.75" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="590" y="222.75" font-size="13.5" fill="#191919" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Two items</text>
+<text x="590" y="240.75" font-size="12.5" fill="#666666" text-anchor="start">exact threshold</text>
+<text x="32" y="451" font-size="12.5" fill="#666666">Uniform values, each over a range of width 1. The two-item threshold 2/(1−c)² was known; the bound for three items is one case of the new</text>
+<text x="32" y="468" font-size="12.5" fill="#666666">formula and is sufficient, not exact, for c &gt; 0.</text>
+</svg>

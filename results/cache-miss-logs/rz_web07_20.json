@@ -1,0 +1,1 @@
+{"C": 4096, "D": 4096, "remiss": 9176, "strue": 4660, "smin": 529, "smax": 9176, "real_low": 3995, "real_high": 5860, "real_ceiling": 9176, "grid": {"hi_16": 62.1, "hi_64": 63.9, "lo_16": 43.6, "lo_64": 43.5}, "trace": "web07", "misses": 29660, "hits": 46458, "deep_hits": 4087, "snaive": 4504}

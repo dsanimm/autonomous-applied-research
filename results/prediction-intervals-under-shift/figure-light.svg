@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 336" width="880" height="336" role="img" aria-label="A limit on how error sizes differ cuts the data needed from thousands to 9 or 19. Fewest labelled rows for which finite prediction intervals are possible" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="335" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">A limit on how error sizes differ cuts the data needed from thousands to 9 or 19</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Fewest labelled rows for which finite prediction intervals are possible</text>
+<line x1="321.6" y1="95" x2="321.6" y2="203" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="321.6" y="223" font-size="12.5" fill="#666666" text-anchor="middle">10</text>
+<line x1="473.06" y1="95" x2="473.06" y2="203" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="473.06" y="223" font-size="12.5" fill="#666666" text-anchor="middle">100</text>
+<line x1="624.53" y1="95" x2="624.53" y2="203" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="624.53" y="223" font-size="12.5" fill="#666666" text-anchor="middle">1,000</text>
+<line x1="776" y1="95" x2="776" y2="203" stroke="#ececec" stroke-width="1" stroke-linecap="round"/>
+<text x="776" y="223" font-size="12.5" fill="#666666" text-anchor="middle">10,000</text>
+<line x1="276" y1="203" x2="776" y2="203" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="526" y="245" font-size="13.5" fill="#666666" text-anchor="middle">labelled rows needed (log scale)</text>
+<text x="262" y="119" font-size="14" fill="#191919" text-anchor="end">Nothing known about the scale of</text>
+<text x="262" y="135" font-size="14" fill="#191919" text-anchor="end">the labels</text>
+<line x1="417.55" y1="122" x2="731.99" y2="122" stroke="#f47230" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+<circle cx="417.55" cy="122" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="731.99" cy="122" r="6" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="406.55" y="127" font-size="13.5" fill="#191919" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">43</text>
+<text x="742.99" y="127" font-size="13.5" fill="#191919" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">5,122</text>
+<text x="262" y="173" font-size="14" fill="#191919" text-anchor="end">Error sizes at all inputs within a</text>
+<text x="262" y="189" font-size="14" fill="#191919" text-anchor="end">known factor</text>
+<line x1="314.67" y1="176" x2="363.82" y2="176" stroke="#257de0" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+<circle cx="314.67" cy="176" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="363.82" cy="176" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="303.67" y="181" font-size="13.5" fill="#191919" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">9</text>
+<text x="374.82" y="181" font-size="13.5" fill="#191919" text-anchor="start" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">19</text>
+<text x="32" y="301" font-size="12.5" fill="#666666">Five public datasets with 30 imposed shifts, miss rates 10% and 5%. With an estimated factor, coverage was reached in 25 of 30 settings.</text>
+</svg>

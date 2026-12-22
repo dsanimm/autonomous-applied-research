@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 306" width="880" height="306" role="img" aria-label="999 quantile curves in under a second. Time to fit all curves exactly on 100,000 observations" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="305" rx="12" fill="#ffffff" stroke="#dfdfdf"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#191919">999 quantile curves in under a second</text>
+<text x="32" y="67" font-size="14.5" fill="#666666">Time to fit all curves exactly on 100,000 observations</text>
+<text x="222" y="111" font-size="14" fill="#191919" text-anchor="end">Fit each curve separately</text>
+<path d="M236 95h498q4 0 4 4v14q0 4 -4 4h-498z" fill="#b9b9b9"/>
+<text x="747" y="111" font-size="14" fill="#191919" text-anchor="start" font-weight="600">12.5 s</text>
+<text x="222" y="157" font-size="14" fill="#191919" text-anchor="end">Sweep over thresholds</text>
+<path d="M236 141h220.9q4 0 4 4v14q0 4 -4 4h-220.9z" fill="#b9b9b9"/>
+<text x="469.9" y="157" font-size="14" fill="#191919" text-anchor="start" font-weight="600">5.6 s</text>
+<text x="222" y="203" font-size="14" fill="#191919" text-anchor="end">New method</text>
+<path d="M236 187h24.92q4 0 4 4v14q0 4 -4 4h-24.92z" fill="#257de0"/>
+<text x="273.92" y="203" font-size="14" fill="#191919" text-anchor="start" font-weight="600">0.72 s</text>
+<line x1="236" y1="89" x2="236" y2="215" stroke="#c4c4c4" stroke-width="1.2" stroke-linecap="round"/>
+<text x="32" y="271" font-size="12.5" fill="#666666">Smooth synthetic data, compiled code, time to write out the full table not included. There is no gain at 9 curves and about 1.5 to 2 times at 31.</text>
+</svg>

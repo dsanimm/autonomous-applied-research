@@ -1,0 +1,1 @@
+{"trace": "web07", "C": 4096, "D": 4096, "n": 76118, "distinct": 20484, "misses": 29660, "hits": 46458, "remiss": 9176, "smin": 529, "smax": 9176, "strue": 4660, "sevict": 4660, "snaive": 4504, "sameH_low": null, "sameH_high": null}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 378" width="880" height="378" role="img" aria-label="From an open question to a confirmed result" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0.5" y="0.5" width="879" height="377" rx="12" fill="#191919" stroke="#3a3a3a"/>
+<text x="32" y="42" font-size="21" font-weight="600" fill="#efefef">From an open question to a confirmed result</text>
+<text x="32" y="67" font-size="14.5" fill="#9c9c9c">How 130 research runs became 48 confirmed results</text>
+<rect x="32" y="95" width="152" height="166" rx="10" fill="#242424"/>
+<circle cx="56" cy="121" r="13" fill="#338ced"/>
+<text x="56" y="126" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="46" y="157" font-size="14.5" fill="#efefef" text-anchor="start" font-weight="600">Research run</text>
+<text x="46" y="179" font-size="12.5" fill="#9c9c9c" text-anchor="start">Pick an open</text>
+<text x="46" y="196" font-size="12.5" fill="#9c9c9c" text-anchor="start">question, search</text>
+<text x="46" y="213" font-size="12.5" fill="#9c9c9c" text-anchor="start">earlier work, prove or</text>
+<text x="46" y="230" font-size="12.5" fill="#9c9c9c" text-anchor="start">test, try to break it</text>
+<text x="191" y="183" font-size="20" fill="#9c9c9c" text-anchor="middle">›</text>
+<rect x="198" y="95" width="152" height="166" rx="10" fill="#242424"/>
+<circle cx="222" cy="121" r="13" fill="#338ced"/>
+<text x="222" y="126" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="212" y="157" font-size="14.5" fill="#efefef" text-anchor="start" font-weight="600">Rerun</text>
+<text x="212" y="179" font-size="12.5" fill="#9c9c9c" text-anchor="start">The checking script is</text>
+<text x="212" y="196" font-size="12.5" fill="#9c9c9c" text-anchor="start">run again and the</text>
+<text x="212" y="213" font-size="12.5" fill="#9c9c9c" text-anchor="start">proof is read</text>
+<text x="357" y="183" font-size="20" fill="#9c9c9c" text-anchor="middle">›</text>
+<rect x="364" y="95" width="152" height="166" rx="10" fill="#242424"/>
+<circle cx="388" cy="121" r="13" fill="#338ced"/>
+<text x="388" y="126" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="378" y="157" font-size="14.5" fill="#efefef" text-anchor="start" font-weight="600">Two blind judges</text>
+<text x="378" y="179" font-size="12.5" fill="#9c9c9c" text-anchor="start">GPT-6.3 Astra and</text>
+<text x="378" y="196" font-size="12.5" fill="#9c9c9c" text-anchor="start">Gemini Neon score it</text>
+<text x="378" y="213" font-size="12.5" fill="#9c9c9c" text-anchor="start">without knowing its</text>
+<text x="378" y="230" font-size="12.5" fill="#9c9c9c" text-anchor="start">origin</text>
+<text x="523" y="183" font-size="20" fill="#9c9c9c" text-anchor="middle">›</text>
+<rect x="530" y="95" width="152" height="166" rx="10" fill="#242424"/>
+<circle cx="554" cy="121" r="13" fill="#338ced"/>
+<text x="554" y="126" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="544" y="157" font-size="14.5" fill="#efefef" text-anchor="start" font-weight="600">Outside check</text>
+<text x="544" y="179" font-size="12.5" fill="#9c9c9c" text-anchor="start">A model of another</text>
+<text x="544" y="196" font-size="12.5" fill="#9c9c9c" text-anchor="start">family looks for faults</text>
+<text x="544" y="213" font-size="12.5" fill="#9c9c9c" text-anchor="start">in the proof or data</text>
+<text x="689" y="183" font-size="20" fill="#9c9c9c" text-anchor="middle">›</text>
+<rect x="696" y="95" width="152" height="166" rx="10" fill="#242424"/>
+<circle cx="720" cy="121" r="13" fill="#338ced"/>
+<text x="720" y="126" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<text x="710" y="157" font-size="14.5" fill="#efefef" text-anchor="start" font-weight="600">Correct, rescore</text>
+<text x="710" y="179" font-size="12.5" fill="#9c9c9c" text-anchor="start">Faults are fixed.</text>
+<text x="710" y="196" font-size="12.5" fill="#9c9c9c" text-anchor="start">Changed claims go</text>
+<text x="710" y="213" font-size="12.5" fill="#9c9c9c" text-anchor="start">back to both judges</text>
+<text x="32" y="301" font-size="20" fill="#efefef" text-anchor="start" font-weight="600">130 runs</text>
+<line x1="140" y1="295" x2="295" y2="295" stroke="#9c9c9c" stroke-width="2" stroke-linecap="round"/>
+<path d="M300 295L291.78 298.67L291.78 291.33z" fill="#9c9c9c"/>
+<text x="316" y="301" font-size="20" fill="#efefef" text-anchor="start" font-weight="600">48 confirmed</text>
+<text x="470" y="301" font-size="13.5" fill="#9c9c9c" text-anchor="start">new to both judges, and the outside check found it holds</text>
+<text x="32" y="343" font-size="12.5" fill="#9c9c9c">The numbers cover both repositories together. Every step was done by AI models, none by a human expert.</text>
+</svg>
