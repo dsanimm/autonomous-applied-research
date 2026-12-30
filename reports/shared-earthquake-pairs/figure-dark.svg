@@ -1,0 +1,44 @@
+<svg width="960" height="450" viewBox="0 0 960 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ttl detail">
+<title id="ttl">Three differences share one endpoint</title><desc id="detail">Four observations, in order. The last event closes every earlier reference.</desc>
+<rect x="0" y="0" width="960.000" height="450" rx="14" fill="#101E2C"/>
+<text x="42" y="48" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#E8F0F7" font-weight="700" text-anchor="start">Three differences share one endpoint</text>
+<text x="42" y="80" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#B4C5D9" font-weight="400" text-anchor="start">Four observations, in order. The last event closes every earlier reference.</text>
+<line x1="42" y1="101" x2="918" y2="101" stroke="#2D4255" stroke-width="1"/>
+<text x="42" y="143" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#E8F0F7" font-weight="700" text-anchor="start">Adjacent increases</text>
+<circle cx="64" cy="302" r="22" fill="#75BFEE"/>
+<text x="64" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#101E2C" font-weight="700" text-anchor="middle">4.5</text>
+<text x="64" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#B4C5D9" font-weight="400" text-anchor="middle">Event 1</text>
+<circle cx="178" cy="302" r="22" fill="#75BFEE"/>
+<text x="178" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#101E2C" font-weight="700" text-anchor="middle">3.3</text>
+<text x="178" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#B4C5D9" font-weight="400" text-anchor="middle">Event 2</text>
+<circle cx="292" cy="302" r="22" fill="#75BFEE"/>
+<text x="292" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#101E2C" font-weight="700" text-anchor="middle">2.0</text>
+<text x="292" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#B4C5D9" font-weight="400" text-anchor="middle">Event 3</text>
+<circle cx="406" cy="302" r="22" fill="#FFAD89"/>
+<text x="406" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#101E2C" font-weight="700" text-anchor="middle">5.0</text>
+<text x="406" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#B4C5D9" font-weight="400" text-anchor="middle">Event 4</text>
+<path d="M 292 276 C 292 241 396 241 396 267" fill="none" stroke="#FFAD89" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 392 265 L 396 275 L 400 265 Z" fill="#FFAD89"/>
+<text x="42" y="406" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#75BFEE" font-weight="700" text-anchor="start">1 pair, 1 endpoint</text>
+<text x="495" y="143" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#E8F0F7" font-weight="700" text-anchor="start">First later increase</text>
+<circle cx="517" cy="302" r="22" fill="#75BFEE"/>
+<text x="517" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#101E2C" font-weight="700" text-anchor="middle">4.5</text>
+<text x="517" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#B4C5D9" font-weight="400" text-anchor="middle">Event 1</text>
+<circle cx="631" cy="302" r="22" fill="#75BFEE"/>
+<text x="631" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#101E2C" font-weight="700" text-anchor="middle">3.3</text>
+<text x="631" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#B4C5D9" font-weight="400" text-anchor="middle">Event 2</text>
+<circle cx="745" cy="302" r="22" fill="#75BFEE"/>
+<text x="745" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#101E2C" font-weight="700" text-anchor="middle">2.0</text>
+<text x="745" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#B4C5D9" font-weight="400" text-anchor="middle">Event 3</text>
+<circle cx="859" cy="302" r="22" fill="#FFAD89"/>
+<text x="859" y="308" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#101E2C" font-weight="700" text-anchor="middle">5.0</text>
+<text x="859" y="349" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#B4C5D9" font-weight="400" text-anchor="middle">Event 4</text>
+<path d="M 517 276 C 517 139 869 139 869 267" fill="none" stroke="#FFAD89" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 865 265 L 869 275 L 873 265 Z" fill="#FFAD89"/>
+<path d="M 631 276 C 631 191 859 191 859 267" fill="none" stroke="#FFAD89" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 855 265 L 859 275 L 863 265 Z" fill="#FFAD89"/>
+<path d="M 745 276 C 745 241 849 241 849 267" fill="none" stroke="#FFAD89" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 845 265 L 849 275 L 853 265 Z" fill="#FFAD89"/>
+<text x="495" y="406" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#75BFEE" font-weight="700" text-anchor="start">3 pairs, 1 endpoint</text>
+<line x1="457" y1="129" x2="457" y2="416" stroke="#2D4255" stroke-width="1"/>
+</svg>

@@ -1,6 +1,6 @@
 {
   "sha256": {
-    "README.md": "1a3202af70e2ee8ab0fe521808274f49e94847d8f183036b18f247cc79e7af3a",
+    "README.md": "1387b0d90102e43d81a1379672295989d29448edbde0d214990da8a26d3164d8",
     "battery-power-limits/README.md": "c756110a02bfc59bf3d850ac47530e49f0900bb1c3b579acfeabd8d077b8ac0b",
     "battery-power-limits/claim.md": "72d9dcfec8d45e703ee25df82a46a50f0257e287ef562d5c9acddc5ad7b6dc6f",
     "battery-power-limits/figure-dark.svg": "cc805c68a773246f9ead353d75e69dc438d079948c7b3fb8b5c51a361aabc50b",
@@ -161,6 +161,13 @@
     "rolling-geks/stockup.json": "265756161a0aef8d9ee9cac14537a72651bfcfb530c074e0db6d6a24e0df7e62",
     "rolling-geks/stockup.py": "695cb1a1164a27e220131397ed108ae61c770b57d05f4975c28178f84f2576c7",
     "rolling-geks/verify.py": "535526bbf6767618b593d7c34f325715af3da8ffc3e1b37296c33de860ca3e12",
+    "shared-earthquake-pairs/README.md": "706e0ac4f797c9fb147edbdc8f8f411df848f43ff191400d92b5e0f085d19ae8",
+    "shared-earthquake-pairs/claim.md": "0257f08037a7f24746f512c88efc4327aa8f42228a52a5beb07f73a0b9474a60",
+    "shared-earthquake-pairs/figure-dark.svg": "f4762c812d10810ec7289d95a28c596816c35201a19021b48ae0d4ed9f1f6370",
+    "shared-earthquake-pairs/figure-light.svg": "cfccceadb0bf9e20c0e73d480e9bad50c2503034f5f4c247d903f1a1f58250ed",
+    "shared-earthquake-pairs/outside_check.md": "cbce3a44f735becb73a7f43531010e537898d70e1c098eb06775d484fc5e61d4",
+    "shared-earthquake-pairs/proof.md": "8a1f37ecb24bab42011d8801b12871e26bb0469913913d94244ed365d49a9f18",
+    "shared-earthquake-pairs/verify.py": "a01e108f3595b529d603eae86d9dc731b749e135de2647a4cc111e2ef4108100",
     "soil-moisture/README.md": "ea18438b04c8a95398e6ebe75757278976b87fb20e19b27025987242f6c3b9e0",
     "soil-moisture/claim.md": "1b06492a458ea4bd2f288ffe7c5da9e359ceac109b05abb90c1e62f420b798a3",
     "soil-moisture/figure-dark.svg": "eba0c8c3a8a05916fa6c72015fcc2c50b0c659c024834f7f439af407394fc7d3",

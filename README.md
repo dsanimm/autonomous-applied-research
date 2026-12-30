@@ -6,7 +6,7 @@ Research results outside mathematics, found and checked by AI models working on 
 
 ## Additional reports
 
-[**Analytical reports and earlier benchmark studies**](reports/README.md) include [glacier surface motion](reports/glacier-surface-motion/README.md), [rolling price indices](reports/rolling-geks/README.md) and [battery power limits](reports/battery-power-limits/README.md). The collection now covers 14 analytical reports, including [two-product pricing](reports/two-item-static-pricing/README.md) and [strategic storage](reports/strategic-storage/README.md), plus five benchmark studies.
+[**Analytical reports and earlier benchmark studies**](reports/README.md) include [glacier surface motion](reports/glacier-surface-motion/README.md), [rolling price indices](reports/rolling-geks/README.md) and [battery power limits](reports/battery-power-limits/README.md). The collection now covers 15 analytical reports, including [two-product pricing](reports/two-item-static-pricing/README.md), [strategic storage](reports/strategic-storage/README.md) and [shared endpoints in earthquake data](reports/shared-earthquake-pairs/README.md), plus five benchmark studies.
 
 [**Eight numerical examples**](reports/numerical-sensitivity/README.md) show how units, offsets and boundary cases affect calculations on specific software builds. The additional reports and examples are separate from the 32 scored results and the impact map below.
 
