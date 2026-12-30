@@ -1,6 +1,6 @@
 # What does it cost to preserve moments when truncating a Markov chain’s step count?
 
-**Open review draft · provisional · unconfirmed · unscored.** Independent cross-family scrutiny and priority review are pending. Two same-family checks do not establish scientific confirmation. No human peer review or novelty claim is implied.
+**Historical draft · 30 December 2026.** Cross-family review was pending at the time of this snapshot. See the [newer analytical report](https://github.com/dsanimm/autonomous-applied-research/blob/1cd0aa2212990f5348d1269cc23641659186a423/reports/moment-truncation/README.md) for the reviewed argument and its limits. The report remains provisional and unscored. Priority is unresolved.
 
 [Endpoint argument](#an-endpoint-rule-for-two-moments) · [Poisson example](#a-poisson-count-with-mean-12) · [11-row bound](#a-bound-for-each-chain-with-an-11-row-band) · [Runnable checker](moment_bounds.py)
 

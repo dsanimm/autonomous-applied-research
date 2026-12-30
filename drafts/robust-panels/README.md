@@ -1,6 +1,6 @@
 # How much can joint design save on repeated experiments?
 
-**Open review draft · provisional · unconfirmed · unscored.** One reviewer from the same model family separately examined the proof. Independent cross-family scrutiny and priority review remain open. No human peer review or empirical validation is claimed.
+**Historical draft · 30 December 2026.** Cross-family review was pending at the time of this snapshot. See the [newer analytical report](https://github.com/dsanimm/autonomous-applied-research/blob/1cd0aa2212990f5348d1269cc23641659186a423/reports/robust-panels/README.md) for the reviewed argument and its limits. The report remains provisional and unscored. Priority is unresolved.
 
 [All drafts](../README.md) · [Candidate proof](proof.md) · [Price checks](panel_bounds.py) · [Distance and design checks](panels.py)
 

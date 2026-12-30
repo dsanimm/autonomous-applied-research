@@ -1,6 +1,6 @@
 # Candidate proof of the forest price bound
 
-**Open review draft · provisional · unconfirmed · unscored.** Independent cross-family scrutiny and priority review are pending. See the [model, examples and limitations](README.md).
+**Historical draft · 30 December 2026.** Cross-family review was pending at the time of this snapshot. See the [newer proof](https://github.com/dsanimm/autonomous-applied-research/blob/1cd0aa2212990f5348d1269cc23641659186a423/reports/robust-panels/proof.md) for the reviewed argument and its limits. The [report](https://github.com/dsanimm/autonomous-applied-research/blob/1cd0aa2212990f5348d1269cc23641659186a423/reports/robust-panels/README.md) describes the review scope. The report remains provisional and unscored. Priority is unresolved.
 
 ## What must be read
 
