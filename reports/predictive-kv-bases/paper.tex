@@ -4,7 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \hypersetup{
   colorlinks=true,
@@ -27,11 +27,12 @@
 \author{}
 \date{}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present and independently verify \emph{Predictive Basis Selection} (\texttt{predict\_select\_sink}), a training-free, zero-calibration 2-bit key-value (KV) cache compression scheme operating under strict causal streaming constraints without a full-precision residual tail. For each key head, the encoder predicts canonical (pre-RoPE) keys from the unweighted mean of three stored FP16 attention-sink keys (positions $1$--$3$), transforms key residuals and uncentered values via a fixed normalized Sylvester Hadamard matrix $H_{64}$, normalizes each vector by a single FP16 RMS scale, and selects per 16-dimensional subblock the minimum-$L_2$-distortion transform from a deterministic 16-way (4-bit) signed-$H_{16}$ codebook before 2-bit standard-normal Lloyd--Max scalar quantization. We prove an exact packed bit-accounting theorem showing that at context length $N=512$ and head dimension $d=64$, the complete representation packs into exactly $170{,}752\text{ bits} = 21{,}344\text{ bytes} = 2.60546875\text{ bpe}$ per KV head per layer---strictly below sink-protected KIVI rivals ($170{,}880\text{ bits} = 2.607421875\text{ bpe}$)---and verify this bit-for-bit ($0.0$ max error) with an independent flat-byte bitstream packer/unpacker. Under a pre-registered freeze protocol, \texttt{predict\_select\_sink} reduces excess perplexity over FP16 by $59.00\%$ on DEV (\texttt{SmolLM2-135M}, $16/16$ wins) and by $37.87\%$ on the locked test split (\texttt{Qwen2.5-0.5B}, blocks 0--31, $30/32$ wins, $20.803387$ vs.\ $23.738608$ PPL). Independent cross-family confirmation reproduces all locked NLLs to $0.00\times 10^{0}$ max difference, diagnoses the post-RoPE Hadamard failure as pre-RoPE key DC-offset mixing, and evaluates missing fair rivals: \texttt{predict\_select\_sink} still reduces excess PPL by $34.47\%$ ($30/32$ wins) over a stronger newly added pre-RoPE anchor-centered KIVI rival (\texttt{pre\_anchor\_kivi\_sink}, $23.336090$ PPL), by $47.09\%$ ($31/32$ wins) over an exact bit-matched two-scale fixed-basis rival (\texttt{predict\_fixed\_2scale\_sink}, $25.087981$ PPL), and by $48.76\%$--$80.52\%$ ($16/16$ wins against every rival) on a fresh unseen generalization slice (\texttt{Qwen2.5-0.5B}, WikiText-2 test blocks 32--47). We explicitly classify the novelty of this work as \texttt{INCREMENTAL\_COMBINATION} relative to FlagRot, AnchorKV, RotateKV, TaDA, and TurboQuant, and document its scope limitations (512-token context, fake-quantization simulation without fused CUDA kernels, and $1/48$ single-block tail sensitivity on Block~31).
+We present and independently verify \emph{Predictive Basis Selection} (\texttt{predict\_\allowbreak{}select\_\allowbreak{}sink}), a training-free, zero-calibration 2-bit key-value (KV) cache compression scheme operating under strict causal streaming constraints without a full-precision residual tail. For each key head, the encoder predicts canonical (pre-RoPE) keys from the unweighted mean of three stored FP16 attention-sink keys (positions $1$--$3$), transforms key residuals and uncentered values via a fixed normalized Sylvester Hadamard matrix $H_{64}$, normalizes each vector by a single FP16 RMS scale, and selects per 16-dimensional subblock the minimum-$L_2$-distortion transform from a deterministic 16-way (4-bit) signed-$H_{16}$ codebook before 2-bit standard-normal Lloyd--Max scalar quantization. We prove an exact packed bit-accounting theorem showing that at context length $N=512$ and head dimension $d=64$, the complete representation packs into exactly $170{,}752\text{ bits} = 21{,}344\text{ bytes} = 2.60546875\text{ bpe}$ per KV head per layer---strictly below sink-protected KIVI rivals ($170{,}880\text{ bits} = 2.607421875\text{ bpe}$)---and verify this bit-for-bit ($0.0$ max error) with an independent flat-byte bitstream packer/unpacker. Under a pre-registered freeze protocol, \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} reduces excess perplexity over FP16 by $59.00\%$ on DEV (\texttt{SmolLM2-135M}, $16/16$ wins) and by $37.87\%$ on the locked test split (\texttt{Qwen2.5-0.5B}, blocks 0--31, $30/32$ wins, $20.803387$ vs.\ $23.738608$ PPL). Independent cross-family confirmation reproduces all locked NLLs to $0.00\times 10^{0}$ max difference, diagnoses the post-RoPE Hadamard failure as pre-RoPE key DC-offset mixing, and evaluates missing fair rivals: \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} still reduces excess PPL by $34.47\%$ ($30/32$ wins) over a stronger newly added pre-RoPE anchor-centered KIVI rival (\texttt{pre\_\allowbreak{}anchor\_\allowbreak{}kivi\_\allowbreak{}sink}, $23.336090$ PPL), by $47.09\%$ ($31/32$ wins) over an exact bit-matched two-scale fixed-basis rival (\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink}, $25.087981$ PPL), and by $48.76\%$--$80.52\%$ ($16/16$ wins against every rival) on a fresh unseen generalization slice (\texttt{Qwen2.5-0.5B}, WikiText-2 test blocks 32--47). We explicitly classify the novelty of this work as \texttt{INCREMENTAL\_\allowbreak{}COMBINATION} relative to FlagRot, AnchorKV, RotateKV, TaDA, and TurboQuant, and document its scope limitations (512-token context, fake-quantization simulation without fused CUDA kernels, and $1/48$ single-block tail sensitivity on Block~31).
 \end{abstract}
 
 \noindent\textbf{Keywords:} KV-cache compression; 2-bit quantization; Hadamard transform; predictive coding; basis selection; causal streaming inference; reproducibility.
@@ -42,7 +43,7 @@ Autoregressive inference with Transformer language models is frequently memory-b
 
 Existing 2-bit KV-cache methods address these obstacles through distinct mechanisms: KIVI \cite{liu2024kivi} quantizes keys per-channel and values per-token while buffering recent tokens in an FP16 residual window; KVQuant \cite{hooper2024kvquant} moves key quantization pre-RoPE; QuaRot \cite{ashkboos2024quarot} and RotateKV \cite{su2025rotatekv} apply orthogonal Hadamard rotations to suppress outliers; TurboQuant \cite{zandieh2025turboquant} pairs random rotation with optimal Gaussian Lloyd--Max scalar quantizers; TaDA \cite{tada2025} and AnchorKV \cite{anchorkv2026} subtract channel means or exact anchor keys prior to residual coding; and FlagRot \cite{flagrot2026} introduces per-subblock selective rotation encoded with flag bits.
 
-In this technical paper, we formulate, analyze, and independently audit \emph{Predictive Basis Selection} (\texttt{predict\_select\_sink}, designated \texttt{PBS}), a strictly causal, zero-calibration 2-bit KV-cache coder that combines four clean primitives under a tight, exactly verified packed bit budget:
+In this technical paper, we formulate, analyze, and independently audit \emph{Predictive Basis Selection} (\texttt{predict\_\allowbreak{}select\_\allowbreak{}sink}, designated \texttt{PBS}), a strictly causal, zero-calibration 2-bit KV-cache coder that combines four clean primitives under a tight, exactly verified packed bit budget:
 \begin{enumerate}
   \item \textbf{Zero-bit pre-RoPE sink-key anchor prediction:} Canonical (pre-RoPE) FP16 sink keys at positions $1,2,3$ are already stored for attention-sink protection; their unweighted mean $\mu_K$ predicts every subsequent canonical key ($t \ge 4$) at zero additional storage cost.
   \item \textbf{Global Hadamard preconditioning and single-scale RMS normalization:} Both key residuals $k_t^{\mathrm{pre}} - \mu_K$ and uncentered values $v_t$ are transformed by the fixed normalized Sylvester matrix $H_{64}$ and divided by a single per-vector FP16 RMS scale.
@@ -51,7 +52,7 @@ In this technical paper, we formulate, analyze, and independently audit \emph{Pr
 \end{enumerate}
 
 \paragraph{Honest framing of novelty and scope.}
-Because every individual ingredient has published precedent in 2024--2026 KV-cache quantization literature, our independent cross-family confirmation audit explicitly classifies this contribution as \texttt{INCREMENTAL\_COMBINATION} (final verdict: \texttt{CONFIRM\_INCREMENTAL\_UTILITY}). Its value lies in a self-contained, zero-calibration synthesis, an exact bit-accounting theorem backed by a flat-byte bitstream verification, a mechanistic diagnosis of why post-RoPE Hadamard fails on models with strong pre-RoPE key DC offsets, and a pre-registered, bit-for-bit reproducible empirical evaluation against strong newly added fair rivals.
+Because every individual ingredient has published precedent in 2024--2026 KV-cache quantization literature, our independent cross-family confirmation audit explicitly classifies this contribution as \texttt{INCREMENTAL\_\allowbreak{}COMBINATION} (final verdict: \texttt{CONFIRM\_\allowbreak{}INCREMENTAL\_\allowbreak{}UTILITY}). Its value lies in a self-contained, zero-calibration synthesis, an exact bit-accounting theorem backed by a flat-byte bitstream verification, a mechanistic diagnosis of why post-RoPE Hadamard fails on models with strong pre-RoPE key DC offsets, and a pre-registered, bit-for-bit reproducible empirical evaluation against strong newly added fair rivals.
 
 \section{Problem Formulation and Causal Streaming Protocol}\label{sec:protocol}
 
@@ -77,7 +78,7 @@ All algorithm rules, bit formulas, and the locked evaluation plan were frozen in
 
 \section{Predictive Basis Selection Algorithm}\label{sec:method}
 
-We now specify the exact mathematical encoding and decoding procedure of \texttt{predict\_select\_sink}.
+We now specify the exact mathematical encoding and decoding procedure of \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink}.
 
 \subsection{Universal Fixed Transforms and Quantizer Constants}
 
@@ -127,29 +128,32 @@ Under orthogonal transformations, Euclidean reconstruction error is preserved: $
 
 \section{Exact Packed Bit-Accounting Theorem}\label{sec:bits}
 
-A frequent pitfall in low-bit KV-cache papers is omitting metadata, partial-group endpoints, or rotation-state storage from effective bit-width claims. We establish the exact packed bit count of \texttt{predict\_select\_sink} and all comparators at full context $N=512$, $d=64$ ($2 N d = 65{,}536$ total K and V scalars per KV head per layer).
+A frequent pitfall in low-bit KV-cache papers is omitting metadata, partial-group endpoints, or rotation-state storage from effective bit-width claims. We establish the exact packed bit count of \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} and all comparators at full context $N=512$, $d=64$ ($2 N d = 65{,}536$ total K and V scalars per KV head per layer).
 
 \begin{theorem}[Exact Packed Bit Budget]\label{thm:bits}
 Let $N = 512$, $d = 64$, and $S = 4$ attention sinks ($R = N - S = 508$ non-sink tokens per head per layer, $2 N d = 65{,}536$ total scalars). Under strict causal streaming with no FP16 residual tail and universal fixed public transforms ($H_{64}$ and the SHA-256 signed-$H_{16}$ codebook):
 \begin{enumerate}
-  \item[\emph{(i)}] \texttt{predict\_select\_sink} packs losslessly into exactly
+  \item[\emph{(i)}] \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} packs losslessly into exactly
   \begin{equation}\label{eq:pss-bits}
-    B_{\mathrm{PSS}} = \underbrace{2 \cdot 4 \cdot 64 \cdot 16}_{8{,}192\text{ (FP16 sinks)}} + \underbrace{2 \cdot 508 \cdot 64 \cdot 2}_{130{,}048\text{ (2-bit payload)}} + \underbrace{2 \cdot 508 \cdot 16}_{16{,}256\text{ (FP16 RMS)}} + \underbrace{2 \cdot 508 \cdot 4 \cdot 4}_{16{,}256\text{ (4-bit selectors)}} = 170{,}752\text{ bits},
+    \begin{aligned}
+    B_{\mathrm{PSS}} &= \underbrace{2 \cdot 4 \cdot 64 \cdot 16}_{8{,}192\text{ (FP16 sinks)}} + \underbrace{2 \cdot 508 \cdot 64 \cdot 2}_{130{,}048\text{ (2-bit payload)}} \\
+    &\quad + \underbrace{2 \cdot 508 \cdot 16}_{16{,}256\text{ (FP16 RMS)}} + \underbrace{2 \cdot 508 \cdot 4 \cdot 4}_{16{,}256\text{ (4-bit selectors)}} = 170{,}752\text{ bits},
+    \end{aligned}
   \end{equation}
   equivalently $21{,}344\text{ bytes}$ or $170{,}752 / 65{,}536 = 2.60546875\text{ bpe}$.
-  \item[\emph{(ii)}] Sink-protected KIVI rivals (\texttt{kivi\_sink}, \texttt{hadamard\_kivi\_sink}, \texttt{pre\_kivi\_sink}, \texttt{pre\_anchor\_kivi\_sink}, \texttt{pre\_hadamard\_kivi\_sink}) require exactly
+  \item[\emph{(ii)}] Sink-protected KIVI rivals (\texttt{kivi\_\allowbreak{}sink}, \texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}, \texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink}, \texttt{pre\_\allowbreak{}anchor\_\allowbreak{}kivi\_\allowbreak{}sink}, \texttt{pre\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}) require exactly
   \begin{equation}\label{eq:kivi-bits}
     B_{\mathrm{KIVI+sink}} = 8{,}192 + 130{,}048 + \underbrace{8 \cdot 64 \cdot 32}_{16{,}384\text{ (K min/max)}} + \underbrace{508 \cdot 32}_{16{,}256\text{ (V min/max)}} = 170{,}880\text{ bits},
   \end{equation}
   equivalently $21{,}360\text{ bytes}$ or $170{,}880 / 65{,}536 = 2.607421875\text{ bpe}$.
-  \item[\emph{(iii)}] Consequently, $B_{\mathrm{PSS}} = B_{\mathrm{KIVI+sink}} - 128 < B_{\mathrm{KIVI+sink}}$ ($2.60546875 < 2.607421875\text{ bpe}$), while the matched-bit two-scale fixed-basis ablation \texttt{predict\_fixed\_2scale\_sink} uses the exact same $B = 170{,}752\text{ bits} = 2.60546875\text{ bpe}$.
+  \item[\emph{(iii)}] Consequently, $B_{\mathrm{PSS}} = B_{\mathrm{KIVI+sink}} - 128 < B_{\mathrm{KIVI+sink}}$ ($2.60546875 < 2.607421875\text{ bpe}$), while the matched-bit two-scale fixed-basis ablation \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink} uses the exact same $B = 170{,}752\text{ bits} = 2.60546875\text{ bpe}$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Each of the $S=4$ sink positions stores one $64$-D canonical FP16 key and one $64$-D FP16 value: $2 \cdot 4 \cdot 64 \cdot 16 = 8{,}192$ bits. Each of the $R=508$ non-sink positions stores $2 \cdot 64 = 128$ two-bit Lloyd--Max codes: $508 \cdot 256 = 130{,}048$ bits. For \texttt{predict\_select\_sink}, each non-sink K residual and each non-sink V vector stores one 16-bit FP16 RMS scale ($2 \cdot 508 \cdot 16 = 16{,}256$ bits) and four 4-bit basis indices ($2 \cdot 508 \cdot 16 = 16{,}256$ bits). The anchor $\mu_K$ is reconstructed deterministically from the stored canonical FP16 sink keys $1$--$3$ with $0$ extra bits, and $H_{64}$, $\{B_i\}_{i=0}^{15}$, and $Q_2$ are fixed universal constants with $0$ per-cache bits. Summing gives $8{,}192 + 130{,}048 + 16{,}256 + 16{,}256 = 170{,}752\text{ bits} = 21{,}344\text{ bytes}$.
+Each of the $S=4$ sink positions stores one $64$-D canonical FP16 key and one $64$-D FP16 value: $2 \cdot 4 \cdot 64 \cdot 16 = 8{,}192$ bits. Each of the $R=508$ non-sink positions stores $2 \cdot 64 = 128$ two-bit Lloyd--Max codes: $508 \cdot 256 = 130{,}048$ bits. For \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink}, each non-sink K residual and each non-sink V vector stores one 16-bit FP16 RMS scale ($2 \cdot 508 \cdot 16 = 16{,}256$ bits) and four 4-bit basis indices ($2 \cdot 508 \cdot 16 = 16{,}256$ bits). The anchor $\mu_K$ is reconstructed deterministically from the stored canonical FP16 sink keys $1$--$3$ with $0$ extra bits, and $H_{64}$, $\{B_i\}_{i=0}^{15}$, and $Q_2$ are fixed universal constants with $0$ per-cache bits. Summing gives $8{,}192 + 130{,}048 + 16{,}256 + 16{,}256 = 170{,}752\text{ bits} = 21{,}344\text{ bytes}$.
 
-For sink-protected KIVI rivals, keys are grouped per channel across $\lceil 512/64 \rceil = 8$ absolute 64-token time blocks (including the shortened first block covering positions $4$--$63$), each storing FP16 min and max (32 bits) per channel: $8 \cdot 64 \cdot 32 = 16{,}384$ bits. Values are grouped per token, each storing FP16 min and max (32 bits): $508 \cdot 32 = 16{,}256$ bits. Summing gives $8{,}192 + 130{,}048 + 16{,}384 + 16{,}256 = 170{,}880\text{ bits} = 21{,}360\text{ bytes}$. Finally, \texttt{predict\_fixed\_2scale\_sink} replaces the 16 selector bits per vector with a second 16-bit FP16 RMS scale (one per 32-D half), giving $8{,}192 + 130{,}048 + 2 \cdot 508 \cdot 32 = 170{,}752$ bits.
+For sink-protected KIVI rivals, keys are grouped per channel across $\lceil 512/64 \rceil = 8$ absolute 64-token time blocks (including the shortened first block covering positions $4$--$63$), each storing FP16 min and max (32 bits) per channel: $8 \cdot 64 \cdot 32 = 16{,}384$ bits. Values are grouped per token, each storing FP16 min and max (32 bits): $508 \cdot 32 = 16{,}256$ bits. Summing gives $8{,}192 + 130{,}048 + 16{,}384 + 16{,}256 = 170{,}880\text{ bits} = 21{,}360\text{ bytes}$. Finally, \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink} replaces the 16 selector bits per vector with a second 16-bit FP16 RMS scale (one per 32-D half), giving $8{,}192 + 130{,}048 + 2 \cdot 508 \cdot 32 = 170{,}752$ bits.
 \end{proof}
 
 Table~\ref{tab:bits} summarizes the exact bit breakdown across all formats. During independent cross-family confirmation, an independent flat-byte bitstream packer/unpacker serialized all FP16 sinks, 2-bit payloads, FP16 RMS scales, and 4-bit selector indices into a contiguous buffer of exactly $21{,}344\text{ bytes}$ ($170{,}752\text{ bits}$) per KV head per layer and decoded strictly from that byte stream, matching the archived fake-quantization tensors with $0.0$ maximum absolute difference.
@@ -158,23 +162,24 @@ Table~\ref{tab:bits} summarizes the exact bit breakdown across all formats. Duri
 \centering
 \caption{Exact packed bit accounting per KV head per layer at $N=512$, $d=64$ ($65{,}536$ total K+V scalars). Universal fixed constants require $0$ bits.}
 \label{tab:bits}
-\small
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Method & FP16 Sinks & 2-Bit Payload & K Meta & V Meta & Selectors & Total Bits & BPE \\
+Method & \shortstack{FP16\\Sinks} & \shortstack{2-Bit\\Payload} & K Meta & V Meta & Selectors & Total Bits & BPE \\
 \midrule
 \texttt{fp16} / \texttt{control} & --- & --- & --- & --- & --- & 1,048,576 & 16.000000 \\
-\texttt{rtn\_group} / \texttt{kivi} & 0 & 131,072 & 16,384 & 16,384 & 0 & 163,840 & 2.500000 \\
-\texttt{kivi\_sink} / \texttt{pre\_kivi\_sink}$^\dagger$ & 8,192 & 130,048 & 16,384 & 16,256 & 0 & 170,880 & 2.607422 \\
-\texttt{gaussian\_sink} / \texttt{predict\_fixed\_sink} & 8,192 & 130,048 & 8,128 & 8,128 & 0 & 154,496 & 2.357422 \\
-\texttt{predict\_fixed\_2scale\_sink} (Matched) & 8,192 & 130,048 & 16,256 & 16,256 & 0 & 170,752 & 2.605469 \\
-\texttt{predict\_select\_K\_fixed\_V} / \texttt{...\_V} & 8,192 & 130,048 & 8,128 & 8,128 & 8,128 & 162,624 & 2.481445 \\
-\textbf{\texttt{predict\_select\_sink} (PBS)} & \textbf{8,192} & \textbf{130,048} & \textbf{8,128} & \textbf{8,128} & \textbf{16,256} & \textbf{170,752} & \textbf{2.605469} \\
+\texttt{rtn\_\allowbreak{}group} / \texttt{kivi} & 0 & 131,072 & 16,384 & 16,384 & 0 & 163,840 & 2.500000 \\
+\texttt{kivi\_\allowbreak{}sink} / \texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink}$^\dagger$ & 8,192 & 130,048 & 16,384 & 16,256 & 0 & 170,880 & 2.607422 \\
+\texttt{gaussian\_\allowbreak{}sink} / \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink} & 8,192 & 130,048 & 8,128 & 8,128 & 0 & 154,496 & 2.357422 \\
+\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink} (Matched) & 8,192 & 130,048 & 16,256 & 16,256 & 0 & 170,752 & 2.605469 \\
+\texttt{predict\_\allowbreak{}select\_\allowbreak{}K\_\allowbreak{}fixed\_\allowbreak{}V} / \texttt{...\_\allowbreak{}V} & 8,192 & 130,048 & 8,128 & 8,128 & 8,128 & 162,624 & 2.481445 \\
+\textbf{\texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} (PBS)} & \textbf{8,192} & \textbf{130,048} & \textbf{8,128} & \textbf{8,128} & \textbf{16,256} & \textbf{170,752} & \textbf{2.605469} \\
 \bottomrule
 \end{tabular}
 
 \vspace{0.3em}
-{\footnotesize $^\dagger$Same $170{,}880$-bit budget applies to \texttt{hadamard\_kivi\_sink}, \texttt{shift\_sink}, \texttt{variance\_sink}, \texttt{pre\_hadamard\_kivi\_sink}, \texttt{pre\_anchor\_kivi\_sink}, and \texttt{pre\_anchor\_hadamard\_kivi\_sink}.}
+{\footnotesize $^\dagger$Same $170{,}880$-bit budget applies to \texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}, \texttt{shift\_\allowbreak{}sink}, \texttt{variance\_\allowbreak{}sink}, \texttt{pre\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}, \texttt{pre\_\allowbreak{}anchor\_\allowbreak{}kivi\_\allowbreak{}sink}, and \texttt{pre\_\allowbreak{}anchor\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}.}
 \end{table}
 
 \section{Experimental Evaluation and Independent Confirmation}\label{sec:experiments}
@@ -190,34 +195,35 @@ All experiments ran locally at $\$0.00$ spend on an NVIDIA GeForce RTX 3050 Lapt
 
 \subsection{DEV Split Results and Diagnostic Audit (\texttt{SmolLM2-135M})}
 
-Table~\ref{tab:dev} reports the complete DEV results on \texttt{SmolLM2-135M}. Two candidate attempts were evaluated under the pre-registered DEV protocol: \texttt{variance\_sink} (which subtracts half the estimated logit noise variance from past non-sink logits in Hadamard KIVI) and \texttt{predict\_select\_sink}. While \texttt{variance\_sink} improved over \texttt{hadamard\_kivi\_sink} ($27.116894$ vs.\ $28.437305$ PPL), it lost to the stronger controls (\texttt{pre\_kivi\_sink} and \texttt{predict\_fixed\_sink}) on all 16 blocks and was stopped on DEV. In contrast, \texttt{predict\_select\_sink} achieved $18.458840$ PPL ($+2.483871$ excess), reducing excess PPL by $59.00\%$ ($58.999864\%$) relative to the strongest DEV control \texttt{predict\_fixed\_sink} ($22.033171$ PPL, $+6.058202$ excess) with $16/16$ paired block wins, clearing the pre-registered DEV gate.
+Table~\ref{tab:dev} reports the complete DEV results on \texttt{SmolLM2-135M}. Two candidate attempts were evaluated under the pre-registered DEV protocol: \texttt{variance\_\allowbreak{}sink} (which subtracts half the estimated logit noise variance from past non-sink logits in Hadamard KIVI) and \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink}. While \texttt{variance\_\allowbreak{}sink} improved over \texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink} ($27.116894$ vs.\ $28.437305$ PPL), it lost to the stronger controls (\texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink} and \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink}) on all 16 blocks and was stopped on DEV. In contrast, \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} achieved $18.458840$ PPL ($+2.483871$ excess), reducing excess PPL by $59.00\%$ ($58.999864\%$) relative to the strongest DEV control \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink} ($22.033171$ PPL, $+6.058202$ excess) with $16/16$ paired block wins, clearing the pre-registered DEV gate.
 
 \begin{table}[t]
 \centering
-\caption{Complete DEV evaluation on \texttt{SmolLM2-135M} (WikiText-2 raw validation, 16 disjoint 512-token blocks, $8{,}176$ predictions). Excess PPL is relative to \texttt{fp16} ($15.974969$). PBS (\texttt{predict\_select\_sink}) beats every rival on $16/16$ blocks.}
+\caption{Complete DEV evaluation on \texttt{SmolLM2-135M} (WikiText-2 raw validation, 16 disjoint 512-token blocks, $8{,}176$ predictions). Excess PPL is relative to \texttt{fp16} ($15.974969$). PBS (\texttt{predict\_\allowbreak{}select\_\allowbreak{}sink}) beats every rival on $16/16$ blocks.}
 \label{tab:dev}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Method & BPE & Corpus PPL & Excess PPL & PBS Excess Red. & PBS Wins \\
 \midrule
 \texttt{fp16} & 16.0000 & 15.974969 & $+0.000000$ & --- & --- \\
 \texttt{control} (identity hook) & 16.0000 & 15.974969 & $+0.000000$ & --- & --- \\
-\texttt{rtn\_group} & 2.5000 & 1224.481414 & $+1208.506445$ & 99.79\% & 16/16 \\
+\texttt{rtn\_\allowbreak{}group} & 2.5000 & 1224.481414 & $+1208.506445$ & 99.79\% & 16/16 \\
 \texttt{kivi} & 2.5000 & 52.819697 & $+36.844728$ & 93.26\% & 16/16 \\
-\texttt{kivi\_sink} & 2.6074 & 35.491009 & $+19.516040$ & 87.27\% & 16/16 \\
-\texttt{gaussian\_sink} & 2.3574 & 35.459245 & $+19.484276$ & 87.25\% & 16/16 \\
-\texttt{shift\_sink} & 2.6074 & 28.897706 & $+12.922737$ & 80.78\% & 16/16 \\
-\texttt{hadamard\_kivi\_sink} & 2.6074 & 28.437305 & $+12.462336$ & 80.07\% & 16/16 \\
-\texttt{variance\_sink} (Attempt 1, stopped) & 2.6074 & 27.116894 & $+11.141925$ & 77.71\% & 16/16 \\
-\texttt{pre\_kivi\_sink} & 2.6074 & 25.121835 & $+9.146866$ & 72.84\% & 16/16 \\
-\texttt{predict\_fixed\_sink} (Best DEV rival) & 2.3574 & 22.033171 & $+6.058202$ & \textbf{59.00\%} & \textbf{16/16} \\
-\textbf{\texttt{predict\_select\_sink} (PBS)} & \textbf{2.6055} & \textbf{18.458840} & $\mathbf{+2.483871}$ & --- & --- \\
+\texttt{kivi\_\allowbreak{}sink} & 2.6074 & 35.491009 & $+19.516040$ & 87.27\% & 16/16 \\
+\texttt{gaussian\_\allowbreak{}sink} & 2.3574 & 35.459245 & $+19.484276$ & 87.25\% & 16/16 \\
+\texttt{shift\_\allowbreak{}sink} & 2.6074 & 28.897706 & $+12.922737$ & 80.78\% & 16/16 \\
+\texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink} & 2.6074 & 28.437305 & $+12.462336$ & 80.07\% & 16/16 \\
+\texttt{variance\_\allowbreak{}sink} (Attempt 1, stopped) & 2.6074 & 27.116894 & $+11.141925$ & 77.71\% & 16/16 \\
+\texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink} & 2.6074 & 25.121835 & $+9.146866$ & 72.84\% & 16/16 \\
+\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink} (Best DEV rival) & 2.3574 & 22.033171 & $+6.058202$ & \textbf{59.00\%} & \textbf{16/16} \\
+\textbf{\texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} (PBS)} & \textbf{2.6055} & \textbf{18.458840} & $\mathbf{+2.483871}$ & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A pre-attempt diagnostic audit on \texttt{SmolLM2-135M} (\texttt{hadamard\_kivi\_sink}) motivated the design: quantizing only K yielded $23.980665$ PPL whereas quantizing only V yielded $17.512344$ PPL (non-additive interaction to $28.437305$ PPL when both are quantized). On the first 4 DEV blocks (FP16 reference $13.166069$), quantizing one layer at a time showed that the top 6 layers (0-based indices 1, 23, 16, 19, 22, 18) accounted for only $41.45\%$ of positive isolated excess, ruling out naive per-layer bit concentration. Teacher-forced distortion on \texttt{hadamard\_kivi\_sink} showed positive logit bias ($0.2631$ on positions 5--127; $0.1445$ on positions 128--511), substantial logit variance ($1.4758$ and $1.7963$), decoded V error norm ($2.9109$ and $3.0293$), and positive entropy shift ($+0.0490$ and $+0.1070$ nats), with similar logit MSE across high- vs.\ low-norm keys ($1.7308$ vs.\ $1.8173$).
+A pre-attempt diagnostic audit on \texttt{SmolLM2-135M} (\texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}) motivated the design: quantizing only K yielded $23.980665$ PPL whereas quantizing only V yielded $17.512344$ PPL (non-additive interaction to $28.437305$ PPL when both are quantized). On the first 4 DEV blocks (FP16 reference $13.166069$), quantizing one layer at a time showed that the top 6 layers (0-based indices 1, 23, 16, 19, 22, 18) accounted for only $41.45\%$ of positive isolated excess, ruling out naive per-layer bit concentration. Teacher-forced distortion on \texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink} showed positive logit bias ($0.2631$ on positions 5--127; $0.1445$ on positions 128--511), substantial logit variance ($1.4758$ and $1.7963$), decoded V error norm ($2.9109$ and $3.0293$), and positive entropy shift ($+0.0490$ and $+0.1070$ nats), with similar logit MSE across high- vs.\ low-norm keys ($1.7308$ vs.\ $1.8173$).
 
 \subsection{Locked Split Results and Missing-Rival Stress Tests (\texttt{Qwen2.5-0.5B}, Blocks 0--31)}
 
@@ -227,81 +233,83 @@ Table~\ref{tab:locked} presents the complete locked evaluation on \texttt{Qwen2.
 \centering
 \caption{Complete Locked evaluation on \texttt{Qwen2.5-0.5B} (WikiText-2 raw test, blocks 0--31, $16{,}352$ predictions). Rows marked~$^\star$ were added during independent cross-family confirmation to test missing pre-RoPE, anchor-centered, matched-bit, and K/V-ablation rivals. All 5 reproduced producer methods matched to $0.00\times 10^{0}$ max NLL difference.}
 \label{tab:locked}
-\small
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lrrrrrl@{}}
 \toprule
-Method & BPE & Corpus PPL & Excess PPL & PBS Excess Red. & PBS Wins & Loss Idx \\
+Method & BPE & Corpus PPL & Excess PPL & \shortstack{PBS Excess\\Red.} & \shortstack{PBS\\Wins} & Loss Idx \\
 \midrule
 \texttt{fp16} & 16.0000 & 15.988492 & $+0.000000$ & --- & --- & --- \\
 \texttt{control} (identity hook) & 16.0000 & 15.988492 & $+0.000000$ & --- & --- & --- \\
-\texttt{rtn\_group} & 2.5000 & 4531.076903 & $+4515.088411$ & 99.89\% & 32/32 & $\emptyset$ \\
-\texttt{gaussian\_sink} & 2.3574 & 630.228405 & $+614.239913$ & 99.22\% & 32/32 & $\emptyset$ \\
-\texttt{hadamard\_kivi\_sink} (Post-RoPE) & 2.6074 & 333.570661 & $+317.582169$ & 98.48\% & 32/32 & $\emptyset$ \\
-\texttt{shift\_sink} & 2.6074 & 317.166794 & $+301.178302$ & 98.40\% & 32/32 & $\emptyset$ \\
+\texttt{rtn\_\allowbreak{}group} & 2.5000 & 4531.076903 & $+4515.088411$ & 99.89\% & 32/32 & $\emptyset$ \\
+\texttt{gaussian\_\allowbreak{}sink} & 2.3574 & 630.228405 & $+614.239913$ & 99.22\% & 32/32 & $\emptyset$ \\
+\texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink} (Post-RoPE) & 2.6074 & 333.570661 & $+317.582169$ & 98.48\% & 32/32 & $\emptyset$ \\
+\texttt{shift\_\allowbreak{}sink} & 2.6074 & 317.166794 & $+301.178302$ & 98.40\% & 32/32 & $\emptyset$ \\
 \texttt{kivi} & 2.5000 & 77.839453 & $+61.850961$ & 92.22\% & 32/32 & $\emptyset$ \\
-\texttt{pre\_anchor\_hadamard\_kivi\_sink}$^\star$ & 2.6074 & 34.316745 & $+18.328252$ & 73.73\% & 31/32 & $\{31\}$ \\
-\texttt{pre\_hadamard\_kivi\_sink}$^\star$ & 2.6074 & 33.731894 & $+17.743401$ & 72.86\% & 31/32 & $\{31\}$ \\
-\texttt{kivi\_sink} & 2.6074 & 33.589252 & $+17.600759$ & 72.64\% & 31/32 & $\{31\}$ \\
-\texttt{predict\_fixed\_sink} & 2.3574 & 26.101755 & $+10.113262$ & 52.39\% & 31/32 & $\{31\}$ \\
-\texttt{predict\_fixed\_2scale\_sink}$^\star$ (Matched) & 2.6055 & 25.087981 & $+9.099488$ & \textbf{47.09\%} & \textbf{31/32} & $\{31\}$ \\
-\texttt{predict\_fixed\_K\_select\_V}$^\star$ (Ablation) & 2.4814 & 24.113523 & $+8.125031$ & 40.74\% & 30/32 & $\{5, 31\}$ \\
-\texttt{pre\_kivi\_sink} (Producer best rival) & 2.6074 & 23.738608 & $+7.750116$ & \textbf{37.87\%} & \textbf{30/32} & $\{5, 31\}$ \\
-\texttt{pre\_anchor\_kivi\_sink}$^\star$ (Anchor rival) & 2.6074 & 23.336090 & $+7.347598$ & \textbf{34.47\%} & \textbf{30/32} & $\{5, 31\}$ \\
-\texttt{predict\_select\_K\_fixed\_V}$^\star$ (Ablation) & 2.4814 & 22.026889 & $+6.038397$ & 20.26\% & 29/32 & $\{17,20,31\}$ \\
-\textbf{\texttt{predict\_select\_sink} (PBS)} & \textbf{2.6055} & \textbf{20.803387} & $\mathbf{+4.814895}$ & --- & --- & --- \\
+\texttt{pre\_\allowbreak{}anchor\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}$^\star$ & 2.6074 & 34.316745 & $+18.328252$ & 73.73\% & 31/32 & $\{31\}$ \\
+\texttt{pre\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}$^\star$ & 2.6074 & 33.731894 & $+17.743401$ & 72.86\% & 31/32 & $\{31\}$ \\
+\texttt{kivi\_\allowbreak{}sink} & 2.6074 & 33.589252 & $+17.600759$ & 72.64\% & 31/32 & $\{31\}$ \\
+\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink} & 2.3574 & 26.101755 & $+10.113262$ & 52.39\% & 31/32 & $\{31\}$ \\
+\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink}$^\star$ (Matched) & 2.6055 & 25.087981 & $+9.099488$ & \textbf{47.09\%} & \textbf{31/32} & $\{31\}$ \\
+\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}K\_\allowbreak{}select\_\allowbreak{}V}$^\star$ (Ablation) & 2.4814 & 24.113523 & $+8.125031$ & 40.74\% & 30/32 & $\{5, 31\}$ \\
+\texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink} (Producer best rival) & 2.6074 & 23.738608 & $+7.750116$ & \textbf{37.87\%} & \textbf{30/32} & $\{5, 31\}$ \\
+\texttt{pre\_\allowbreak{}anchor\_\allowbreak{}kivi\_\allowbreak{}sink}$^\star$ (Anchor rival) & 2.6074 & 23.336090 & $+7.347598$ & \textbf{34.47\%} & \textbf{30/32} & $\{5, 31\}$ \\
+\texttt{predict\_\allowbreak{}select\_\allowbreak{}K\_\allowbreak{}fixed\_\allowbreak{}V}$^\star$ (Ablation) & 2.4814 & 22.026889 & $+6.038397$ & 20.26\% & 29/32 & $\{17,20,31\}$ \\
+\textbf{\texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} (PBS)} & \textbf{2.6055} & \textbf{20.803387} & $\mathbf{+4.814895}$ & --- & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Key findings on the locked split:
 \begin{enumerate}
-  \item \textbf{Pre-registered gate passed with margin:} Against the strongest producer rival \texttt{pre\_kivi\_sink} ($23.738608$ PPL), \texttt{predict\_select\_sink} ($20.803387$ PPL) cuts excess PPL by $37.87\%$ ($37.873251\%$, gate $\ge 25\%$) and wins $30/32$ blocks ($93.75\%$, gate $\ge 80\%$), with mean paired NLL advantage $0.131987$ nats/token (descriptive block bootstrap 95\% CI $[0.054577, 0.189583]$).
-  \item \textbf{Exact independent reproduction:} Independent re-execution reproduced all 32 per-block NLLs for \texttt{fp16}, \texttt{hadamard\_kivi\_sink}, \texttt{pre\_kivi\_sink}, \texttt{predict\_fixed\_sink}, and \texttt{predict\_select\_sink} with $0.00\times 10^{0}$ maximum absolute difference.
-  \item \textbf{Survives stronger newly added fair rivals:} Adding 3-sink pre-RoPE anchor centering to KIVI (\texttt{pre\_anchor\_kivi\_sink}, $23.336090$ PPL) produces a strictly stronger rival than \texttt{pre\_kivi\_sink}, yet \texttt{predict\_select\_sink} still reduces excess PPL by $34.47\%$ with $30/32$ wins (mean NLL advantage $0.114885$ nats/token), still clearing both pre-registered gates.
-  \item \textbf{Beats bit-matched alternative allocation of the 16 selector bits:} Spending the exact same 16 extra bits/vector on a second FP16 RMS scale (two 32-D halves, \texttt{predict\_fixed\_2scale\_sink}, exact $170{,}752$ bits) improves over \texttt{predict\_fixed\_sink} ($26.101755 \to 25.087981$ PPL), but \texttt{predict\_select\_sink} beats it by $47.09\%$ excess PPL reduction ($31/32$ wins).
-  \item \textbf{Both K and V basis selection contribute:} Relative to \texttt{predict\_fixed\_sink} ($26.101755$), enabling 16-way basis selection on V alone (\texttt{predict\_fixed\_K\_select\_V}) reduces PPL by $1.988232$ to $24.113523$; enabling it on K alone (\texttt{predict\_select\_K\_fixed\_V}) reduces PPL by $4.074865$ to $22.026889$; enabling both reduces PPL by $5.298367$ to $20.803387$.
+  \item \textbf{Pre-registered gate passed with margin:} Against the strongest producer rival \texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink} ($23.738608$ PPL), \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} ($20.803387$ PPL) cuts excess PPL by $37.87\%$ ($37.873251\%$, gate $\ge 25\%$) and wins $30/32$ blocks ($93.75\%$, gate $\ge 80\%$), with mean paired NLL advantage $0.131987$ nats/token (descriptive block bootstrap 95\% CI $[0.054577, 0.189583]$).
+  \item \textbf{Exact independent reproduction:} Independent re-execution reproduced all 32 per-block NLLs for \texttt{fp16}, \texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}, \texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink}, \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink}, and \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} with $0.00\times 10^{0}$ maximum absolute difference.
+  \item \textbf{Survives stronger newly added fair rivals:} Adding 3-sink pre-RoPE anchor centering to KIVI (\texttt{pre\_\allowbreak{}anchor\_\allowbreak{}kivi\_\allowbreak{}sink}, $23.336090$ PPL) produces a strictly stronger rival than \texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink}, yet \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} still reduces excess PPL by $34.47\%$ with $30/32$ wins (mean NLL advantage $0.114885$ nats/token), still clearing both pre-registered gates.
+  \item \textbf{Beats bit-matched alternative allocation of the 16 selector bits:} Spending the exact same 16 extra bits/vector on a second FP16 RMS scale (two 32-D halves, \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink}, exact $170{,}752$ bits) improves over \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink} ($26.101755 \to 25.087981$ PPL), but \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} beats it by $47.09\%$ excess PPL reduction ($31/32$ wins).
+  \item \textbf{Both K and V basis selection contribute:} Relative to \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink} ($26.101755$), enabling 16-way basis selection on V alone (\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}K\_\allowbreak{}select\_\allowbreak{}V}) reduces PPL by $1.988232$ to $24.113523$; enabling it on K alone (\texttt{predict\_\allowbreak{}select\_\allowbreak{}K\_\allowbreak{}fixed\_\allowbreak{}V}) reduces PPL by $4.074865$ to $22.026889$; enabling both reduces PPL by $5.298367$ to $20.803387$.
 \end{enumerate}
 
 \subsection{Mechanistic Diagnosis of Post-RoPE Hadamard Collapse}
 
-On \texttt{Qwen2.5-0.5B}, \texttt{hadamard\_kivi\_sink} collapsed to $333.570661$ PPL (and uncentered \texttt{gaussian\_sink} to $630.228405$ PPL), raising the question of whether an implementation bug affected the Hadamard baselines. Independent key-distribution diagnostics ruled out any bug: \texttt{rope(raw, cos, sin)} matched Hugging Face's post-RoPE keys to $0.00\times 10^{0}$ max error, and both $H_{64}$ and $\{B_i\}$ satisfied orthogonality to $0.0$ max error. Instead, \texttt{Qwen2.5-0.5B} exhibits massive pre-RoPE channel-wise key DC offsets: across layers and heads, the mean pre-RoPE DC norm is $38.6968$ versus a token-variation standard-deviation norm of $9.0345$ (post-RoPE: DC norm $36.7830$, std norm $13.5396$). Subtracting the 3-sink canonical anchor $\mu_K$ reduces mean key RMS by $3.50\times$ (exact ratio $3.496521$, from $5.123259$ down to $1.465245$). Applying $H_{64}$ \emph{post-RoPE} mixes rotary-modulated DC sinusoids into all 64 channels, destroying time-block KIVI's channel stationarity. Moving $H_{64}$ pre-RoPE (\texttt{pre\_hadamard\_kivi\_sink}) immediately recovers nearly $10\times$ perplexity ($333.570661 \to 33.731894$ PPL), yet \texttt{predict\_select\_sink} still reduces excess PPL by $72.86\%$ ($31/32$ wins) over \texttt{pre\_hadamard\_kivi\_sink}.
+On \texttt{Qwen2.5-0.5B}, \texttt{hadamard\_\allowbreak{}kivi\_\allowbreak{}sink} collapsed to $333.570661$ PPL (and uncentered \texttt{gaussian\_\allowbreak{}sink} to $630.228405$ PPL), raising the question of whether an implementation bug affected the Hadamard baselines. Independent key-distribution diagnostics ruled out any bug: \texttt{rope(raw, cos, sin)} matched Hugging Face's post-RoPE keys to $0.00\times 10^{0}$ max error, and both $H_{64}$ and $\{B_i\}$ satisfied orthogonality to $0.0$ max error. Instead, \texttt{Qwen2.5-0.5B} exhibits massive pre-RoPE channel-wise key DC offsets: across layers and heads, the mean pre-RoPE DC norm is $38.6968$ versus a token-variation standard-deviation norm of $9.0345$ (post-RoPE: DC norm $36.7830$, std norm $13.5396$). Subtracting the 3-sink canonical anchor $\mu_K$ reduces mean key RMS by $3.50\times$ (exact ratio $3.496521$, from $5.123259$ down to $1.465245$). Applying $H_{64}$ \emph{post-RoPE} mixes rotary-modulated DC sinusoids into all 64 channels, destroying time-block KIVI's channel stationarity. Moving $H_{64}$ pre-RoPE (\texttt{pre\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}) immediately recovers nearly $10\times$ perplexity ($333.570661 \to 33.731894$ PPL), yet \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} still reduces excess PPL by $72.86\%$ ($31/32$ wins) over \texttt{pre\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink}.
 
 \subsection{Independent Fresh Unseen Generalization (\texttt{Qwen2.5-0.5B}, Blocks 32--47)}
 
-To verify that locked-split gains do not reflect sample luck on blocks 0--31, the independent confirmation audit evaluated blocks 32--47 of \texttt{wikitext-2-raw-v1/test} ($16 \times 512$ tokens, never touched during development or the locked run). Table~\ref{tab:fresh} shows that \texttt{predict\_select\_sink} achieves $21.300066$ PPL ($+3.868822$ excess over FP16 $17.431244$), winning $16/16$ blocks against every single rival: $48.76\%$ excess PPL reduction vs.\ \texttt{pre\_kivi\_sink} ($24.982252$), $56.62\%$ vs.\ exact bit-matched \texttt{predict\_fixed\_2scale\_sink} ($26.350423$), and $80.52\%$ vs.\ \texttt{pre\_hadamard\_kivi\_sink} ($37.288673$).
+To verify that locked-split gains do not reflect sample luck on blocks 0--31, the independent confirmation audit evaluated blocks 32--47 of \texttt{wikitext-2-raw-v1/test} ($16 \times 512$ tokens, never touched during development or the locked run). Table~\ref{tab:fresh} shows that \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} achieves $21.300066$ PPL ($+3.868822$ excess over FP16 $17.431244$), winning $16/16$ blocks against every single rival: $48.76\%$ excess PPL reduction vs.\ \texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink} ($24.982252$), $56.62\%$ vs.\ exact bit-matched \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink} ($26.350423$), and $80.52\%$ vs.\ \texttt{pre\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink} ($37.288673$).
 
 \begin{table}[t]
 \centering
-\caption{Independent fresh unseen generalization on \texttt{Qwen2.5-0.5B} (WikiText-2 raw test, blocks 32--47, $8{,}176$ predictions). PBS (\texttt{predict\_select\_sink}) wins $16/16$ blocks against every rival.}
+\caption{Independent fresh unseen generalization on \texttt{Qwen2.5-0.5B} (WikiText-2 raw test, blocks 32--47, $8{,}176$ predictions). PBS (\texttt{predict\_\allowbreak{}select\_\allowbreak{}sink}) wins $16/16$ blocks against every rival.}
 \label{tab:fresh}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Method & BPE & Corpus PPL & Excess PPL & PBS Excess Red. & PBS Wins \\
 \midrule
 \texttt{fp16} & 16.0000 & 17.431244 & $+0.000000$ & --- & --- \\
-\texttt{pre\_hadamard\_kivi\_sink} & 2.6074 & 37.288673 & $+19.857429$ & 80.52\% & 16/16 \\
-\texttt{pre\_anchor\_hadamard\_kivi\_sink} & 2.6074 & 36.044469 & $+18.613224$ & 79.21\% & 16/16 \\
-\texttt{predict\_fixed\_sink} & 2.3574 & 27.755715 & $+10.324470$ & 62.53\% & 16/16 \\
-\texttt{predict\_fixed\_2scale\_sink} (Matched) & 2.6055 & 26.350423 & $+8.919179$ & \textbf{56.62\%} & \textbf{16/16} \\
-\texttt{pre\_kivi\_sink} & 2.6074 & 24.982252 & $+7.551008$ & \textbf{48.76\%} & \textbf{16/16} \\
-\textbf{\texttt{predict\_select\_sink} (PBS)} & \textbf{2.6055} & \textbf{21.300066} & $\mathbf{+3.868822}$ & --- & --- \\
+\texttt{pre\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink} & 2.6074 & 37.288673 & $+19.857429$ & 80.52\% & 16/16 \\
+\texttt{pre\_\allowbreak{}anchor\_\allowbreak{}hadamard\_\allowbreak{}kivi\_\allowbreak{}sink} & 2.6074 & 36.044469 & $+18.613224$ & 79.21\% & 16/16 \\
+\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}sink} & 2.3574 & 27.755715 & $+10.324470$ & 62.53\% & 16/16 \\
+\texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink} (Matched) & 2.6055 & 26.350423 & $+8.919179$ & \textbf{56.62\%} & \textbf{16/16} \\
+\texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink} & 2.6074 & 24.982252 & $+7.551008$ & \textbf{48.76\%} & \textbf{16/16} \\
+\textbf{\texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} (PBS)} & \textbf{2.6055} & \textbf{21.300066} & $\mathbf{+3.868822}$ & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Honest Novelty Classification and Limitations}\label{sec:novelty}
 
-\subsection{Prior-Art Overlap and \texttt{INCREMENTAL\_COMBINATION} Classification}
+\subsection{Prior-Art Overlap and \texttt{INCREMENTAL\_\allowbreak{}COMBINATION} Classification}
 
-We explicitly classify the methodological novelty of \texttt{predict\_select\_sink} as \texttt{INCREMENTAL\_COMBINATION} (matching the independent confirmation verdict \texttt{CONFIRM\_INCREMENTAL\_UTILITY}). All four components of the encoder have clear precedents in the 2024--2026 KV-cache quantization literature, including KIVI \cite{liu2024kivi}, KVQuant \cite{hooper2024kvquant}, QuaRot \cite{ashkboos2024quarot}, QJL \cite{zandieh2024qjl}, PolarQuant \cite{han2025polarquant}, GEAR \cite{kang2024gear}, MiKV \cite{yang2024mikv}, ZipCache \cite{he2024zipcache}, Atom \cite{zhao2024atom}, SmoothQuant \cite{xiao2023smoothquant}, RotateKV \cite{su2025rotatekv}, TurboQuant \cite{zandieh2025turboquant}, TaDA \cite{tada2025}, AnchorKV \cite{anchorkv2026}, FlagRot \cite{flagrot2026}, and OptR \cite{optr2026}. Table~\ref{tab:prior-art} details the closest overlaps and exact technical distinctions.
+We explicitly classify the methodological novelty of \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} as \texttt{INCREMENTAL\_\allowbreak{}COMBINATION} (matching the independent confirmation verdict \texttt{CONFIRM\_\allowbreak{}INCREMENTAL\_\allowbreak{}UTILITY}). All four components of the encoder have clear precedents in the 2024--2026 KV-cache quantization literature, including KIVI \cite{liu2024kivi}, KVQuant \cite{hooper2024kvquant}, QuaRot \cite{ashkboos2024quarot}, QJL \cite{zandieh2024qjl}, PolarQuant \cite{han2025polarquant}, GEAR \cite{kang2024gear}, MiKV \cite{yang2024mikv}, ZipCache \cite{he2024zipcache}, Atom \cite{zhao2024atom}, SmoothQuant \cite{xiao2023smoothquant}, RotateKV \cite{su2025rotatekv}, TurboQuant \cite{zandieh2025turboquant}, TaDA \cite{tada2025}, AnchorKV \cite{anchorkv2026}, FlagRot \cite{flagrot2026}, and OptR \cite{optr2026}. Table~\ref{tab:prior-art} details the closest overlaps and exact technical distinctions.
 
 \begin{table}[t]
 \centering
-\caption{Closest prior-art overlap and technical separation. Because each primitive is established in prior work, PBS is classified as a zero-calibration \texttt{INCREMENTAL\_COMBINATION}.}
+\caption{Closest prior-art overlap and technical separation. Because each primitive is established in prior work, PBS is classified as a zero-calibration \texttt{INCREMENTAL\_\allowbreak{}COMBINATION}.}
 \label{tab:prior-art}
 \small
-\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{2.6cm}p{4.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
 \toprule
 Prior Work & Core Mechanism & Overlap Level & Distinction of PBS \\
 \midrule
@@ -324,13 +332,13 @@ We highlight four concrete limitations that bound the claims of this paper:
 \begin{enumerate}
   \item \textbf{512-token context scope:} All DEV, locked, and fresh evaluations use 512-token WikiText-2 contexts. Neighboring blocks in WikiText-2 may share articles, and we make no claim regarding long-context ($>4\text{K}$) behavior, where a fixed 3-sink anchor $\mu_K$ from tokens $1$--$3$ could drift relative to distant keys.
   \item \textbf{Fake-quantization simulation (no fused CUDA kernel timing):} All evaluations simulate quantization in FP16/FP32 PyTorch eager attention. While Theorem~\ref{thm:bits} and the independent flat-byte bitstream packer prove that the packed representation fits in exactly $21{,}344$ bytes ($2.60546875$ bpe) with $0.0$ decode error, we do not implement or benchmark a fused CUDA dequantization/attention kernel, and the 16-way encoder search adds encoding compute relative to fixed-basis quantization.
-  \item \textbf{Single-block tail sensitivity (Block~31):} Across all 48 evaluated \texttt{Qwen2.5-0.5B} blocks (32 locked + 16 fresh), \texttt{predict\_select\_sink} suffered one large tail loss on locked Block~31 (beginning with \texttt{" and increased the overall length of the ships to 21"}): its NLL was $3.965451$ vs.\ $3.110812$ for \texttt{pre\_kivi\_sink} ($+0.854640$ NLL, or $+0.949875$ vs.\ \texttt{pre\_anchor\_kivi\_sink} at $3.015576$; the only other locked loss was a minor $+0.117526$ NLL on Block~5). When tokens $1$--$3$ are unrepresentative of the block's key distribution, fixed 3-sink anchoring can underperform per-channel min/max adaptation. Investigating a causal outlier guard or fallback for such blocks is left to future work.
-  \item \textbf{Model scale:} Experiments cover two small GQA models (\texttt{SmolLM2-135M} and \texttt{Qwen2.5-0.5B}). Behavior at 7B--70B scale remains to be tested.
+  \item \textbf{Single-block tail sensitivity (Block~31):} Across all 48 evaluated \texttt{Qwen2.5-0.5B} blocks (32 locked + 16 fresh), \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink} suffered one large tail loss on locked Block~31 (beginning with \texttt{" and increased the overall length of the ships to 21"}): its NLL was $3.965451$ vs.\ $3.110812$ for \texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink} ($+0.854640$ NLL, or $+0.949875$ vs.\ \texttt{pre\_\allowbreak{}anchor\_\allowbreak{}kivi\_\allowbreak{}sink} at $3.015576$; the only other locked loss was a minor $+0.117526$ NLL on Block~5). When tokens $1$--$3$ are unrepresentative of the block's key distribution, fixed 3-sink anchoring can underperform per-channel min/max adaptation. Investigating a causal outlier guard or fallback for such blocks is left to future work.
+  \item \raggedright \textbf{Model scale:} Experiments cover two small GQA models (\texttt{SmolLM2-135M} and \texttt{Qwen2.5-0.5B}). Behavior at 7B--70B scale remains to be tested.
 \end{enumerate}
 
 \section{Conclusion and Reproducibility}\label{sec:conclusion}
 
-We formulated and independently verified \texttt{predict\_select\_sink}, a zero-calibration, strictly causal 2-bit KV-cache coder combining pre-RoPE 3-sink key prediction with per-16D 16-way signed-$H_{16}$ basis selection. At an exactly verified $170{,}752$ bits per KV head per layer ($2.60546875$ bpe, strictly below sink-protected KIVI's $170{,}880$ bits), it delivers consistent excess-perplexity reductions across DEV ($59.00\%$, $16/16$ wins), locked test ($37.87\%$ vs.\ \texttt{pre\_kivi\_sink} and $34.47\%$ vs.\ newly added \texttt{pre\_anchor\_kivi\_sink}, $30/32$ wins; $47.09\%$ vs.\ bit-matched \texttt{predict\_fixed\_2scale\_sink}, $31/32$ wins), and fresh unseen blocks ($48.76\%$--$80.52\%$, $16/16$ wins against every rival).
+We formulated and independently verified \texttt{predict\_\allowbreak{}select\_\allowbreak{}sink}, a zero-calibration, strictly causal 2-bit KV-cache coder combining pre-RoPE 3-sink key prediction with per-16D 16-way signed-$H_{16}$ basis selection. At an exactly verified $170{,}752$ bits per KV head per layer ($2.60546875$ bpe, strictly below sink-protected KIVI's $170{,}880$ bits), it delivers consistent excess-perplexity reductions across DEV ($59.00\%$, $16/16$ wins), locked test ($37.87\%$ vs.\ \texttt{pre\_\allowbreak{}kivi\_\allowbreak{}sink} and $34.47\%$ vs.\ newly added \texttt{pre\_\allowbreak{}anchor\_\allowbreak{}kivi\_\allowbreak{}sink}, $30/32$ wins; $47.09\%$ vs.\ bit-matched \texttt{predict\_\allowbreak{}fixed\_\allowbreak{}2scale\_\allowbreak{}sink}, $31/32$ wins), and fresh unseen blocks ($48.76\%$--$80.52\%$, $16/16$ wins against every rival).
 
 \bibliographystyle{plain}
 \bibliography{references}

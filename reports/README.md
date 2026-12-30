@@ -8,8 +8,8 @@ This index contains [15 analytical reports](#analytical-results-and-their-limits
 
 Claude Opus 5.6 reviewed GPT-6.3 Astra revisions of the glacier and rolling price index reports. For the pricing and storage reports, Gemini Helium and Gemini Neon respectively produced the original arguments. Astra and Opus 5.6 assessed those claims blind. A separate Astra referee examined the original models and identified corrections incorporated in the published proofs. The impact scores on those pages apply to the earlier claims. For the earthquake report, Codex Sol independently derived the idealized result from a broader Claude Opus study that failed its evaluation. Astra checked the revised exposition. The original evaluation stands. For the remaining analytical reports, Astra examined proofs from Claude after blind assessments by both families. Numerical checks cover selected calculations. Each proof states the full argument.
 
-- [**When glacier surface motion reverses sign**](glacier-surface-motion/README.md) — A short ripple in a converging flow can defeat a proposed monotonicity inequality.
-- [**How rolling price indices drift**](rolling-geks/README.md) — Different ways to join index windows can accumulate different changes even when prices and quantities repeat.
+- [**When glacier surface motion reverses sign**](glacier-surface-motion/README.md) · [PDF](glacier-surface-motion/paper.pdf) · [Source](glacier-surface-motion/paper.tex) — A short ripple in a converging flow can defeat a proposed monotonicity inequality.
+- [**How rolling price indices drift**](rolling-geks/README.md) · [PDF](rolling-geks/paper.pdf) · [Source](rolling-geks/paper.tex) — Different ways to join index windows can accumulate different changes even when prices and quantities repeat.
 - [**When twice as many differences give a less precise estimate**](shared-earthquake-pairs/README.md) — In a model of independent exponential earthquake magnitudes, pairs that share an endpoint can raise the limiting variance by 50% despite doubling the limiting pair count per event.
 - [**Which direction is worst for a Gaussian shift?**](gaussian-shift-direction/README.md) — For a circular boundary, moving along the larger spread can give a smaller chance of missing the circle.
 - [**The cost of having two products**](two-item-static-pricing/README.md) — At every supply of at least two copies per product, the worst-case welfare guarantee for fixed prices is strictly lower with two products than with one.
@@ -26,13 +26,13 @@ Claude Opus 5.6 reviewed GPT-6.3 Astra revisions of the glacier and rolling pric
 
 ## Earlier benchmark studies
 
-These studies combine existing methods. They have independent AI reviews of the numerical evidence and overlap with prior work. Their scripts recompute selected comparisons from recorded scores. These incremental results have no novelty rating here. The results are specific to the named datasets, evaluation rules and baselines.
+These studies combine existing methods. They have independent AI reviews of the numerical evidence and overlap with prior work. Their scripts recompute selected comparisons from recorded scores. These checks produce no new measurements. These incremental results have no novelty rating here. The results are specific to the named datasets, evaluation rules and baselines.
 
-- [**Choosing a basis for compressed attention**](predictive-kv-bases/README.md) — A blockwise choice of basis reduced perplexity in a simulated two-bit cache.
-- [**Recovering randomly deleted links**](deleted-links/README.md) — A score built from simulated deletions improved average precision on four networks.
-- [**Which cached tokens should survive?**](cache-eviction/README.md) — A product of key and value scores improved two selected single-score baselines.
-- [**When neighboring training errors agree**](clustered-training-errors/README.md) — Excluding clusters helped mainly when faults were injected in clusters.
-- [**Distinguishing jumps from measurement spikes**](pendulum-filtering/README.md) — A filter that waits one sample improved the average over a specific mix of faults.
+- [**Choosing a basis for compressed attention**](predictive-kv-bases/README.md) · [PDF](predictive-kv-bases/paper.pdf) · [Source](predictive-kv-bases/paper.tex) — A blockwise choice of basis reduced perplexity in a simulated two-bit cache.
+- [**Recovering randomly deleted links**](deleted-links/README.md) · [PDF](deleted-links/paper.pdf) · [Source](deleted-links/paper.tex) — A score built from simulated deletions improved average precision on four networks.
+- [**Which cached tokens should survive?**](cache-eviction/README.md) · [PDF](cache-eviction/paper.pdf) · [Source](cache-eviction/paper.tex) — A product of key and value scores improved two selected single-score baselines.
+- [**When neighboring training errors agree**](clustered-training-errors/README.md) · [PDF](clustered-training-errors/paper.pdf) · [Source](clustered-training-errors/paper.tex) — Excluding clusters helped mainly when faults were injected in clusters.
+- [**Distinguishing jumps from measurement spikes**](pendulum-filtering/README.md) · [PDF](pendulum-filtering/paper.pdf) · [Source](pendulum-filtering/paper.tex) — A filter that waits one sample improved the average over a specific mix of faults.
 
 ## Numerical examples
 
@@ -40,4 +40,6 @@ These studies combine existing methods. They have independent AI reviews of the 
 
 ## Reproduction
 
-Use Python 3.12 and the dependencies on each page. The pricing verifier uses python-flint 0.9.0. The storage verifier uses SymPy 1.14.0 and mpmath 1.3.0. The benchmark checks need only the standard library. The numerical examples list the exact builds used. Run each verifier from its own folder with assertions enabled. The manuscript files are uncompiled LaTeX sources. The [file manifest](manifest.json) records the public evidence files and SHA-256 digests for this edition.
+Use Python 3.12 and the dependencies on each page. The pricing verifier uses python-flint 0.9.0. The storage verifier uses SymPy 1.14.0 and mpmath 1.3.0. The benchmark checks need only the standard library. The numerical examples list the exact builds used. Run each verifier from its own folder with assertions enabled.
+
+The seven linked PDFs were built from the accompanying LaTeX sources using Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1798606285`. The [file manifest](manifest.json) records the public evidence files and SHA-256 digests for this edition.

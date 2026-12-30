@@ -18,6 +18,6 @@ Only the flat 210 m profile at 4.5 m wavelength and 10 µm amplitude passed the 
 
 ## Evidence
 
-[Exact statement](claim.md) · [Proof](proof.md) · [Outside check](outside_check.md) · [Verifier](verify.py) · [Manuscript source](paper.tex) · [Prior work](prior.md)
+[Exact statement](claim.md) · [Proof](proof.md) · [Outside check](outside_check.md) · [Verifier](verify.py) · [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Prior work](prior.md)
 
 From this folder run `python -X utf8 -B verify.py` with Python 3.12 and NumPy, SciPy and SymPy. The script checks selected calculations. Human review and priority remain open.

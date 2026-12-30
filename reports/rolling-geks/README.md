@@ -18,6 +18,6 @@ The offline check reconstructs the cyclic bounds and resamples [category summari
 
 ## Evidence
 
-[Exact statement](claim.md) · [Proof](proof.md) · [Outside check](outside_check.md) · [Verifier](verify.py) · [Manuscript source](paper.tex) · [Prior work](prior.md)
+[Exact statement](claim.md) · [Proof](proof.md) · [Outside check](outside_check.md) · [Verifier](verify.py) · [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Prior work](prior.md)
 
 From this folder run `python -X utf8 -B verify.py` with Python 3.12 and NumPy and SciPy. The script checks selected calculations. Human review and priority remain open.
