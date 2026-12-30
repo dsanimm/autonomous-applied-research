@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{proposition}{Proposition}
+\newcommand{\stat}[2]{#2}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title{GeoProd: Query-Free KV-Cache Eviction with Pre-RoPE Key Diversity and Centered Value Deviation}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Which past tokens should a language model keep when the eviction policy
+cannot inspect the query or the attention matrix? We study GeoProd, a
+per-head product of angular distance from a pre-rotation key anchor and
+Euclidean distance from the resident value mean. At \stat{cap}{204} active slots
+per \stat{length}{1024} positions, GeoProd achieved \stat{lockp}{15.85509} perplexity on
+locked Qwen2.5-0.5B WikiText-2 blocks and recalled the leading digits on
+\stat{lockh}{35/64} delayed passkey probes. It reduced excess perplexity relative
+to full caching by \stat{keyred}{31.46}\% against a cached-key angular ranking and
+\stat{valred}{21.60}\% against a centered value ranking. An independent evaluation
+on disjoint blocks gave \stat{freshp}{14.25525} perplexity and \stat{freshh}{23/32}
+prefix hits. Requiring a digit boundary reduced the latter count to
+\stat{freshb}{19/32}. A product using raw value norms came close on both panels
+and won a small single-token diagnostic. An independent implementation
+stored a single key per position and reproduced the dual-key results at
+matched batch size. The evidence supports a useful combination of known
+scores under a logical token cap. It leaves the need for centering, priority
+and fused-kernel performance open.
+\end{abstract}
+
+\section{What the comparison can establish}
+
+A rare direction in key space can mark a token that a later query will
+select. Even then, dropping the token may have little effect if other
+values can replace its contribution. Conversely, a large value displacement
+matters little to a query that assigns the token negligible mass. These
+observations suggest measuring both properties. Neither tells us which
+query will arrive.
+
+Consider one attention output $o=\sum_i a_i v_i$. If the remaining logits
+are held fixed and $a_j<1$, deleting position $j$ and renormalizing yields
+\[
+ o_{-j}=\frac{o-a_jv_j}{1-a_j},\qquad
+ \norm{o-o_{-j}}=\frac{a_j}{1-a_j}\norm{v_j-o}.
+\]
+This identity motivates a distinction between selection and replacement
+cost. Under uniform weights the displacement is proportional to distance
+from the mean value, the score used by ValueDiff~\cite{valuediff}.
+GeoProd substitutes key dissimilarity for the unknown importance term.
+The result is a ranking heuristic. The identity gives no bound on future
+attention or on loss after repeated evictions.
+
+We study the streaming policy \texttt{kv\_geoprod} through three empirical
+questions. Does the product improve over individual
+signals at equal capacity? Does subtracting the value mean improve over
+a simpler magnitude multiplier? Can the policy run with one persistent
+key vector per slot? We distinguish the frozen comparison from subsequent
+tests because these questions have different answers. We also report the
+failed initial rule and the stronger retrieval result omitted from the
+locked comparison.
+
+\section{A streaming eviction rule}\label{sec:rule}
+
+\paragraph{Resident statistics.}
+Let $\mathcal C$ contain all resident positions in one layer and one KV
+head after attending to the current chunk. Write $k_j$ for the projected
+key before rotary position embedding (RoPE) and $v_j$ for the corresponding
+value. Define $u(x)=x/\norm{x}$ for nonzero vectors and $u(0)=0$. With
+$n=|\mathcal C|$, form
+\begin{align}
+ \hat k_j &= u(k_j), &
+ b &= u\left(n^{-1}\sum_{i\in\mathcal C}\hat k_i\right), &
+ \bar v &= n^{-1}\sum_{i\in\mathcal C} v_i . \label{eq:means}
+\end{align}
+GeoProd ranks eligible positions by decreasing
+\begin{equation}\label{eq:score}
+ s_j = \underbrace{\max(0,1-\hat k_j^\top b)}_{D_j}
+       \underbrace{\norm{v_j-\bar v}}_{M_j}.
+\end{equation}
+The implementation normalizes in floating point with a denominator
+floor and clips negative dissimilarities caused by roundoff. Protected
+tokens contribute to both means. A key parallel to the anchor has zero
+score in exact arithmetic for a unit anchor, regardless of value magnitude.
+A value at the mean likewise receives zero. A large score on one axis
+can offset a small positive score on the other. No learned weight, output
+projection or fitted mixing coefficient enters the rule.
+
+\paragraph{Coordinates and scale.}
+If $R_p$ rotates a key at absolute position $p$, post-rotation similarity
+between positions $i,j$ contains the factor $R_i^\top R_j$. Even two
+identical content vectors can therefore have distinct rotated directions.
+Equation~\eqref{eq:means} removes this explicit relative rotation from
+eviction while leaving ordinary rotary attention intact. Hidden states
+can still carry position information. Centering makes the ranking invariant
+to a common translation of all resident values. Scaling every value by a
+common positive constant scales every score equally. These properties
+describe the score at a fixed cache state. Across a rollout, policies
+select different states and hence different future anchors.
+
+\paragraph{Capacity and causal order.}
+An initial causal prefill occupies $B=\stat{cap}{204}$ slots. Each ordinary
+prompt step keeps \stat{sinks}{4} initial sinks, \stat{recent}{32} recent tokens and
+the best \stat{middle}{152} eligible middle tokens in chronological order.
+The resulting \stat{keep}{188} entries allow up to \stat{chunk}{16} incoming tokens
+without exceeding $B$. The peak is \stat{fraction}{19.92}\% of a
+\stat{length}{1024}-token block. Greedy generation can keep \stat{decode}{203}
+positions before a single append. The score arithmetic costs $O(Bd)$
+per head of width $d$ per eviction. Selection, index ordering, gathering
+and any rotation on read incur additional work.
+
+At each layer the causal mask prevents a query from reading later keys
+within its chunk. The layer produces its output before retention.
+Induction through layers then preserves the prefix dependence of every
+logit. Later tokens in the same completed chunk can influence which
+earlier slots survive into the next step. Token-by-token eviction
+therefore evaluates a different policy even at the same peak occupancy.
+
+\begin{proposition}[One-key representation]\label{prop:one}
+For orthogonal rotary maps and known absolute positions, either key
+representation suffices to compute both ordinary attention and
+Equation~\eqref{eq:score} in real arithmetic.
+\end{proposition}
+\begin{proof}
+From a stored canonical key $k_j$, compute $R_j k_j$ for attention.
+From a stored rotated key $z_j=R_j k_j$, compute
+$R_j^\top z_j=R_j^\top R_j k_j=k_j$ for ranking. Values are unchanged.
+The same scores and a common tie rule yield the same retained indices.
+Repeating at each step preserves the representation correspondence.
+\end{proof}
+Rounding can break the inverse identity. The independent implementation
+tested forward rotation on read. It did not invert stored half-precision
+rotations. Section~\ref{sec:system} separates this storage result from
+the memory use of the original experiment.
+
+\section{Evaluation design}
+
+\paragraph{Development and lock.}
+Development (DEV) used SmolLM2-360M on \stat{ndev}{16} WikiText-2 raw validation
+blocks. The local lock switched to Qwen2.5-0.5B and \stat{nlock}{32} test blocks.
+Each block starts a new cache and supplies \stat{predictions}{1023} next-token
+predictions. For block mean negative log-likelihood (NLL) $\ell_{m,i}$,
+define perplexity $P_m$, excess $E_m$ above full KV, and GeoProd's
+relative reduction against rival $m$ as
+\[
+ P_m=\exp\left(\frac{1}{N}\sum_{i=1}^N\ell_{m,i}\right),\qquad
+ E_m=P_m-P_{\rm full},\qquad R_m=100\,\frac{P_m-P_G}{E_m}.
+\]
+Here $G$ denotes GeoProd. We compute contrasts before rounding. A win
+means $\ell_{G,i}<\ell_{m,i}$. A negative reduction favors the rival.
+As an example, the locked improvement over the pre-rotation key-only
+rule is \stat{prered}{12.13}\% of excess PPL and \stat{rawpre}{1.27}\% of raw rival PPL.
+
+\paragraph{Delayed retrieval.}
+Each prompt splices a line announcing a five-digit passkey into contiguous
+prose, then asks for the key at the end. Depth cycles through
+\stat{depthlo}{10}\% to \stat{depthhi}{80}\% in equal steps. The original scorer strips
+the text decoded from \stat{greedy}{7} greedy tokens and accepts any string
+beginning with the key. We call this a \emph{prefix hit}. The locked
+seed was \stat{lockseed}{20260024}. The endpoint and its limitations matter
+because additional digits can change the answer while preserving the hit.
+
+\paragraph{Decision rule.}
+The lock required at least \stat{threshold}{15}\% excess-PPL reduction against
+each of KeyDiff, Value cosine, Value norm, Online center and ValueDiff.
+It also required matching or exceeding every listed query-free policy
+on prefix retrieval and strictly dominating KeyDiff. Component comparisons
+had a separate role. Applying this threshold to every ablation would
+change the question after scoring.
+
+\paragraph{Comparison policies.}
+KeyDiff uses negative cosine to the normalized mean of unit cached
+post-RoPE keys. Pre-key changes only the coordinates. ValueDiff ranks
+squared deviations from the resident mean, preserving the order of the
+norm. Online center stores the squared deviation from the preceding
+stream mean at write time. Value cosine uses a directional value anchor,
+and Value norm ranks squared magnitudes. Uncentered replaces $M_j$ by
+$\norm{v_j}$. Post product computes $D_j$ after rotation. Cosine product
+uses a value-direction factor. The sink-plus-recent policy spends the
+remaining capacity on recency. The local H2O implementation accumulates
+past attention. Age-normalized averages attention times value norm over
+eligible queries. These last two policies have access to attention weights
+and sit outside the query-free ranking.
+
+\section{Development and locked results}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{DEV on SmolLM2-360M. All policies in the freeze summary.
+Wins count GeoProd's lower-loss blocks out of \stat{ndev}{16}. Hits count each
+row's successful prefixes out of \stat{devtotal}{32}.}\label{tab:dev}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & PPL & Excess & $R$ (\%) & Wins & Hits \\
+\midrule
+Full KV & 9.46379 & 0.00000 & --- & --- & 32 \\
+Age-normalized & 9.83739 & 0.37360 & $-37.45$ & 4 & 0 \\
+GeoProd & 9.97730 & 0.51351 & --- & --- & 12 \\
+Self $\times$ center & 10.04183 & 0.57805 & $11.17$ & 12 & 12 \\
+Self-LOO & 10.07371 & 0.60993 & $15.81$ & 13 & 10 \\
+Uncentered & 10.07701 & 0.61322 & $16.26$ & 16 & 7 \\
+Pre-key & 10.08328 & 0.61949 & $17.11$ & 12 & 9 \\
+H2O & 10.09198 & 0.62820 & $18.26$ & 11 & 0 \\
+Cosine product & 10.09272 & 0.62894 & $18.35$ & 13 & 10 \\
+Self-similarity & 10.09864 & 0.63486 & $19.11$ & 14 & 14 \\
+Post product & 10.18755 & 0.72376 & $29.05$ & 16 & 6 \\
+KeyDiff & 10.30186 & 0.83807 & $38.73$ & 16 & 8 \\
+ValueDiff & 10.31545 & 0.85166 & $39.71$ & 15 & 0 \\
+Online center & 10.34948 & 0.88569 & $42.02$ & 16 & 0 \\
+DeltaErr & 10.50451 & 1.04072 & $50.66$ & 15 & 0 \\
+Value cosine & 10.59009 & 1.12630 & $54.41$ & 16 & 0 \\
+Value norm & 10.61546 & 1.15167 & $55.41$ & 16 & 0 \\
+Sink + recent & 10.75317 & 1.28939 & $60.17$ & 16 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What changed during development.}
+The first attempt, DeltaErr, ranked prediction residuals from an online
+key-to-value map updated by a causal delta rule. It missed every DEV
+passkey and lost on PPL to the simple online mean. The subsequent search
+included a more expensive self-similarity matrix, the row softmax of
+$\sqrt d\,\hat K\hat K^\top$. Self-similarity uses its diagonal,
+Self $\times$ center multiplies that diagonal by $M_j$, and Self-LOO
+uses displacement from the other values weighted by the renormalized
+off-diagonal row. GeoProd avoided the pairwise matrix.
+
+Table~\ref{tab:dev} shows why the unrestricted development claim fails.
+Self-similarity retrieved \stat{selfh}{14/32} versus GeoProd's \stat{devh}{12/32}
+at higher PPL. The freeze marked all-rival Pareto dominance true despite
+this trade-off. Self-similarity was absent from the locked panel. The
+DEV advantage over Uncentered also followed selection on these data.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Locked Qwen2.5-0.5B. Wins are out of \stat{nlock}{32}, hits out of
+\stat{locktotal}{64}. Full KV supplies the excess reference. The two attention-based
+rows remain visible to show the quality trade-off.}\label{tab:locked}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & PPL & Excess & $R$ (\%) & Wins & Hits \\
+\midrule
+Full KV & 14.37593 & 0.00000 & --- & --- & 64 \\
+Age-normalized & 15.34461 & 0.96868 & $-52.70$ & 4 & 0 \\
+GeoProd & 15.85509 & 1.47916 & --- & --- & 35 \\
+Uncentered & 15.89341 & 1.51748 & $2.53$ & 21 & 34 \\
+H2O & 16.03742 & 1.66149 & $10.97$ & 20 & 0 \\
+Pre-key & 16.05926 & 1.68334 & $12.13$ & 28 & 17 \\
+Post product & 16.17968 & 1.80375 & $18.00$ & 32 & 21 \\
+ValueDiff & 16.26271 & 1.88679 & $21.60$ & 29 & 0 \\
+Online center & 16.35232 & 1.97639 & $25.16$ & 30 & 1 \\
+DeltaErr & 16.44602 & 2.07009 & $28.55$ & 30 & 0 \\
+KeyDiff & 16.53392 & 2.15799 & $31.46$ & 31 & 11 \\
+Value norm & 16.66608 & 2.29016 & $35.41$ & 32 & 0 \\
+Sink + recent & 16.97449 & 2.59856 & $43.08$ & 30 & 0 \\
+Value cosine & 17.04595 & 2.67002 & $44.60$ & 32 & 5 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What survived the architecture change.}
+GeoProd had the lowest PPL and most prefix hits among the
+\stat{lockedqf}{11} listed query-free eviction policies. Its smallest reduction
+among required rivals was against ValueDiff. Moving from post-rotation
+to pre-rotation keys while holding the centered value factor fixed
+improved loss on every locked block. The stronger attention-based
+Age-normalized reference reached \stat{agep}{15.34461} PPL but recovered no keys.
+This comparison cannot establish a general advantage over policies
+with access to attention.
+
+\paragraph{Limits of the lock.}
+The freeze digest agrees with the start marker, output and
+\stat{artifacts}{7} named artifact hashes. The driver containing the locked scorer
+was outside that set. Its recorded modification time followed the start
+marker, and the runner allowed a repeat execution. The available records
+support the declared formula and chronology without authenticating the
+historical driver or establishing a unique run. The test blocks had
+also appeared in an earlier campaign. This was a local lock on a reused
+benchmark. The independent test below addresses source-token overlap
+within this experiment.
+
+\section{Independent evaluation on disjoint text}
+
+The independent reviewer first reconstructed all locked aggregates.
+A replay with the original implementation matched every candidate block
+loss and prefix flag. Comparator replays covered selected subsets.
+A separate implementation then evaluated the product and its closest
+controls using the same Qwen weights and tokenizer. The review added
+the remaining source-cache baselines and restored the omitted
+self-similarity policy as a supplementary check.
+
+\paragraph{Choosing the evaluation slice.}
+Zero-based test blocks \stat{overlap}{32--47} fell inside the prose used to
+construct locked probes. The review instead used blocks \stat{freshblocks}{96--111}
+for its main comparison, covering the half-open token interval
+$[\stat{start}{98304},\stat{end}{114688})$. Fresh probes used the following prose
+through exclusive offset \stat{last}{146496} and seed \stat{seed}{20261221}. Their
+keys were distinct from the locked keys. These ranges separate the source
+tokens used in this study. Adjacent blocks can still share articles,
+and both tests use the same model and corpus.
+
+\paragraph{Stronger controls.}
+Let $z$ standardize across all resident slots in a head with population
+standard deviation and a numerical floor. Additive ranks
+$z(-\hat k_j^\top b)+z(M_j^2)$. Additive (norm) uses $z(M_j)$ for the
+second summand. Squaring preserves a single-factor ranking but changes
+relative weights in a sum. KNorm favors small pre-rotation key norms by
+reciprocal ranking, a streaming adaptation of norm-based
+compression~\cite{knorm}. These comparisons ask whether the product
+improves prediction and retrieval over addition at the same slot limit.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Disjoint Qwen blocks. GeoProd wins are out of \stat{ndev}{16}.
+Both retrieval columns use the same \stat{freshtotal}{32} fresh probes.
+Boundary is a post-hoc diagnostic.}\label{tab:fresh}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & PPL & Wins & Prefix & Boundary \\
+\midrule
+Full KV & 12.71725 & --- & 32 & 32 \\
+GeoProd & 14.25525 & --- & 23 & 19 \\
+Uncentered & 14.33500 & 12 & 20 & 16 \\
+Additive & 14.36654 & 10 & 19 & 18 \\
+Self-similarity & 14.39177 & 11 & 14 & 14 \\
+Additive (norm) & 14.39700 & 13 & 20 & 18 \\
+Pre-key & 14.44234 & 12 & 7 & 6 \\
+Post product & 14.61590 & 16 & 20 & 16 \\
+ValueDiff & 14.85990 & 16 & 1 & 1 \\
+KeyDiff & 14.90666 & 16 & 4 & 2 \\
+Online center & 14.92504 & 16 & 1 & 1 \\
+DeltaErr & 14.97385 & 16 & 0 & 0 \\
+Value cosine & 15.19419 & 16 & 1 & 1 \\
+Value norm & 15.25555 & 16 & 0 & 0 \\
+Sink + recent & 15.29884 & 16 & 0 & 0 \\
+KNorm & 16.47293 & 16 & 0 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+GeoProd led the \stat{freshqf}{15} tested query-free policies on both fresh
+PPL and prefix hits (Table~\ref{tab:fresh}). Uncentered was the closest
+PPL rival. Several methods approached the same prefix count with quite
+different perplexities. The lower full-cache PPL on this slice also
+shows why absolute changes from the locked panel cannot be attributed
+to the eviction policy.
+
+\section{Paired evidence and component attribution}\label{sec:paired}
+
+For each rival we resample whole paired blocks with replacement, taking
+the mean of $\ell_{m,i}-\ell_{G,i}$ on each draw. Table~\ref{tab:pairs}
+uses the review's percentile intervals from \stat{draws}{20000} draws with seed
+\stat{bootseed}{2424}. For candidate-only and rival-only prefix hits $b,c$, the
+exact two-sided McNemar probability is
+\[
+ p=\min\left\{1,\;2^{1-b-c}\sum_{k=0}^{\min(b,c)}
+                      {b+c\choose k}\right\}.
+\]
+The intervals and probabilities are exploratory. They assume exchangeability
+at the resampling or pairing unit and carry no multiplicity correction.
+Contiguous text and repeated probe templates limit that interpretation.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Mean NLL gain in nats per prediction, paired block bootstrap
+intervals, discordant prefix counts and exact McNemar tests. Positive
+gain favors GeoProd. L denotes locked data and F denotes fresh data.}\label{tab:pairs}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Set & Rival & Gain & \stat{level}{95}\% interval & $b/c$ & $p$ \\
+\midrule
+L & KeyDiff & $0.041924$ & $[0.033676, 0.050489]$ & 27/3 & 8.4303e-06 \\
+L & ValueDiff & $0.025385$ & $[0.017994, 0.034001]$ & 35/0 & 5.8208e-11 \\
+L & Pre-key & $0.012796$ & $[0.006614, 0.020021]$ & 21/3 & 0.00027716 \\
+L & Post product & $0.020266$ & $[0.017141, 0.023280]$ & 16/2 & 0.0013123 \\
+L & Uncentered & $0.002414$ & $[-0.000463, 0.005124]$ & 7/6 & 1 \\
+L & H2O & $0.011434$ & $[-0.000235, 0.023560]$ & 35/0 & 5.8208e-11 \\
+F & Pre-key & $0.013039$ & $[0.005957, 0.020104]$ & 16/0 & 3.0518e-05 \\
+F & Post product & $0.024984$ & $[0.018382, 0.031913]$ & 4/1 & 0.375 \\
+F & ValueDiff & $0.041541$ & $[0.030748, 0.054869]$ & 22/0 & 4.7684e-07 \\
+F & Uncentered & $0.005579$ & $[0.001472, 0.009668]$ & 4/1 & 0.375 \\
+F & Additive & $0.007777$ & $[0.003508, 0.012355]$ & 5/1 & 0.21875 \\
+F & Additive (norm) & $0.009895$ & $[0.004458, 0.015779]$ & 5/2 & 0.45312 \\
+F & KNorm & $0.144593$ & $[0.124550, 0.164484]$ & 23/0 & 2.3842e-07 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Key coordinates and value weighting.}
+Pre-key isolates dropping the value factor. Post product isolates
+switching coordinates while retaining that factor. Both contrasts have
+positive lower bounds on both slices. Against Post product the fresh
+retrieval difference rests on very few discordant pairs. Against H2O
+the locked NLL interval spans zero even though retrieval separates
+the two policies. The comparisons support different conclusions for
+the two endpoints.
+
+\paragraph{How much does centering explain?}
+On the lock, the raw-norm product recovered \stat{share}{81.2}\% of the
+observed PPL improvement over Pre-key, calculated as
+$(P_{\rm pre}-P_{\rm unc})/(P_{\rm pre}-P_G)$. The remaining
+\stat{uncred}{2.53}\% reduction in Uncentered's excess PPL came with only
+\stat{uncloss}{7/6} discordant prefix wins/losses. The producer's paired
+centering interval was $[\stat{prodlo}{-0.000601},\stat{prodhi}{0.005106}]$.
+It and the independently resampled interval both span zero.
+This accounts for the producer audit's \texttt{FAIL\_TRAP}.
+The fresh NLL interval favors centering, but the fresh prefix comparison
+remains imprecise. These data establish neither necessity nor equivalence.
+
+The fresh comparison against Additive supports a mean loss difference
+under the tested schedule. It cannot identify a multiplicative
+interaction. The locked panel lacks a post-rotation raw-norm product
+and a shuffled-value control. A policy changes its own future resident
+set, so the comparison measures the complete rollout, including feedback
+through subsequent attention.
+
+\paragraph{What counts as a recovered key?}
+The first fresh key was \texttt{\stat{truth}{16144}}. GeoProd produced
+\texttt{\stat{prediction}{161444}}, a prefix success. A post-hoc boundary check
+requires end of output or a non-digit immediately after the key.
+Punctuation remains acceptable. On the locked replay this changes
+GeoProd from \stat{lockh}{35/64} to \stat{lockb}{33/64} and Uncentered from
+\stat{unch}{34/64} to \stat{uncb}{24/64} (paired $p=\stat{bp}{0.035156}$).
+On fresh probes the boundary counts are \stat{freshb}{19/32} and
+\stat{freshub}{16/32} ($p=\stat{fbp}{0.453125}$). The nominal locked difference
+under this alternative rule lacks precise replication. The original
+prefix score remains the frozen endpoint.
+
+The locked prompts use conspicuous wording and individual digit tokens.
+No digit is directly protected by the sink or final recency window.
+Depth changes alignment with eviction steps, and only \stat{perdepth}{4}
+fresh examples occur at each depth. A policy may preserve template
+outliers or contextual traces. The recorded survival statistic includes
+template tokens and is collected after the final prompt attention.
+It cannot show whether the digits themselves survived when the question
+was answered. The producer stored flags without decoded strings or
+individual prompt hashes. The boundary analysis uses replayed strings.
+A harder test would introduce format-matched distractors and specify
+full-answer scoring before generation.
+
+\section{Storage, numerical parity and cadence}\label{sec:system}
+
+\paragraph{What FlashAttention compatibility means here.}
+The scorer consumes keys and values without reading queries or attention
+probabilities. It could operate at the boundary of a kernel that does
+not expose its attention matrix. The actual forward pass used eager
+attention and materialized weights. The uncompressed hook matched the
+unmodified model's PPL on both splits. A truncation at \stat{prefix}{508} tokens
+preserved earlier logits. On the first locked block the reviewer also
+changed the suffix after \stat{suffix}{509} tokens inside a chunk. Earlier logits
+and pre-rotation keys matched exactly, while later outputs changed.
+These controls support the implementation's causal order. No fused
+FlashAttention integration, latency benefit or peak process memory
+measurement follows.
+
+\paragraph{The extra key in the producer.}
+The evaluated GeoProd cache stored both rotated and canonical keys.
+At the cap, the extra FP16 vector payload per sequence per layer is
+\[
+ \stat{cap}{204}\times \stat{heads}{2}\ \text{KV heads}\times \stat{width}{64}\ \text{channels}
+ \times \stat{bytes}{2}\ \text{bytes} = \stat{layerbytes}{52224}\ \text{bytes}.
+\]
+Across \stat{layers}{24} layers this adds \stat{allbytes}{1253376} bytes per sequence,
+or \stat{extra}{50}\% over a single key and value at equal occupancy. This
+accounting excludes positions, workspace and allocator overhead.
+The freeze describes a representation that avoids this extra tensor.
+The producer retained it throughout evaluation.
+
+\paragraph{Independent one-key check.}
+The independent implementation retains canonical keys, values and
+absolute indices between steps and rotates keys on read. It implements
+the causal mask, attention, ranking, loss and greedy generation separately.
+The first \stat{controln}{2} locked candidate block losses and \stat{controlk}{8}
+probe flags agreed exactly with the producer. The unrestricted chunked
+full-cache path differed slightly from the one-pass reference. The
+supplementary locked evaluation in Table~\ref{tab:batch} uses a common
+batch size of \stat{batch}{16} for the candidate and new rivals.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{One-key locked comparison at batch \stat{batch}{16}. Both counts
+are out of \stat{locktotal}{64}. This retrospective panel is separate from
+Table~\ref{tab:locked}.}\label{tab:batch}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & PPL & Prefix & Boundary \\
+\midrule
+GeoProd & 15.84991 & 35 & 31 \\
+Additive & 15.91300 & 26 & 22 \\
+KNorm & 17.83026 & 0 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At the same batch size the original dual-key implementation matched
+all \stat{nlock}{32} one-key losses and \stat{locktotal}{64} decoded answers exactly.
+Against the original lock the largest absolute block NLL difference
+was \stat{maxdiff}{0.0067108}. The dual-key probe replay at batch \stat{smallbatch}{8}
+recovered all original flags. Changing batch size changed
+\stat{strings}{15} strings and flipped \stat{flips}{4} success flags, which canceled
+in the total. Even the unchanged prefix count masks a different set
+of successes. This comparison supports eliminating the second
+persistent key tensor without establishing bitwise inverse rotation
+or equal end-to-end memory use.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Perplexity on the same two locked blocks under different
+eviction schedules. Each run begins with the same causal prefill.}\label{tab:cadence}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Policy & Chunk \stat{chunk}{16} & Chunk \stat{single}{1} \\
+\midrule
+GeoProd & 15.26026 & 15.14363 \\
+Uncentered & 15.08420 & 14.93382 \\
+Additive & 15.27808 & 15.08765 \\
+KNorm & 18.69982 & 18.77379 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{A counterexample under single-token updates.}
+After prefill the single-token diagnostic makes \stat{updates}{820} appends
+and keeps \stat{singlemid}{167} eligible middle positions between steps.
+On locked blocks \stat{pairblocks}{0--1}, Uncentered wins in aggregate under both
+schedules. Additive also passes GeoProd under single-token updates
+(Table~\ref{tab:cadence}). Each rival wins one of the two single-token
+blocks. This pair refutes universal superiority and is too small to
+estimate an average cadence effect.
+
+\section{Prior work and scope of the result}
+
+The literature audit inspected \stat{papers}{23} full arXiv HTML papers.
+KeyDiff's normalized-key anchor~\cite{keydiff} yields the same angular
+ordering as $D_j$ on the same keys. Its main experiments also use
+an unnormalized-key mean. The paper leaves rotary coordinates
+unspecified. Our cached-key baseline follows the normalized derivation,
+and Pre-key isolates the coordinate choice. ValueDiff~\cite{valuediff}
+supplies the centered distance directly and discusses combining key
+and value geometry. AnchorKV and TriAttention already exploit
+pre-rotation structure in other compression schemes~\cite{anchorkv,triattention}.
+These comparisons use local streaming adaptations under common
+reserves and cadence.
+
+CurDKV multiplies query-independent key and value leverage
+scores~\cite{curdkv}. VaSE-DKV carries this product into periodic
+eviction~\cite{vase}. MixKV and ECOKV combine diversity and importance
+additively with head-dependent weighting~\cite{mixkv,ecokv}. The present
+experiment does not benchmark those complete algorithms. The broad
+idea of multiplying key and value signals has clear precedent.
+
+A closer lead is \href{https://openreview.net/forum?id=q0v873znM2}{VG-Evict},
+ICLR \stat{iclr}{2027} submission \#\stat{submission}{44221}. Public snippets and a
+\href{https://acceptodds.com/papers/iclr2027-44221}{mirrored abstract}
+describe KeyDiff geometry multiplied by output-projected value magnitude.
+The primary submission was inaccessible to the audit (HTTP \stat{http}{403}).
+Its exact rotary coordinates, equations and ablations remain unverified.
+The literature assessment, \texttt{PARTIAL\_OVERLAP\_NARROW\_NOVELTY},
+leaves open only the specific combination of pre-rotation angular
+distance, unprojected centered magnitude and direct multiplication.
+The producer's \texttt{NEEDS\_SINGLE\_FIX} disposition retains an
+unresolved priority check. We make no priority claim.
+
+\section{Conclusion}
+
+The independent cross-family review of GeoProd by Codex Astra assessed the
+Gemini Neon experiment as
+\texttt{CONFIRM\_INCREMENTAL\_UTILITY}. The separate red-team assessment
+was \texttt{PARK\_AS\_UTILITY}. Both support a limited result.
+Under a fixed token budget on short WikiText-2 blocks, weighting
+pre-rotation key diversity by value magnitude improved on the individual
+signals. The winner among nearby combinations depended on the slice
+and schedule. The next useful comparison would fix a one-key layout,
+batch size and full-answer metric in advance, then test a new model
+and corpus against raw-norm, projected-value and additive rivals.
+Fused-backend parity, bytes and latency require separate measurements.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

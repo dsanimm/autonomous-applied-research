@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+
+\title{When rolling GEKS splices disagree\\Exact cycle drift and a scanner-data comparison}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A rolling window drops one period and gains another. Cancelling their
+shared links gives exact drift rates for reversible bilateral indices
+on periodic data. A two-product example makes every fixed mixture of
+lags unbounded. We derive sharp bounds under a specified storage rule.
+Two predictions failed in 18 fresh categories at one historical retailer.
+Typical absolute annual differences between movement and recalculated
+mean were 0.105 and 0.110 log points for 13 and 25 months. The ranges
+across seven methods were substantially wider. Those differences measure
+sensitivity and cannot identify cumulative drift or rank bias in stores.
+\end{abstract}
+
+\section{Two boundary comparisons}
+Let $P(a,b)=-P(b,a)$ denote a bilateral log index. For a window
+$I_t=\{t-W+1,\ldots,t\}$ of $W\ge2$ months define
+\[
+ G_t(a,b)=W^{-1}\sum_{k\in I_t}(P(a,k)+P(k,b)),\qquad
+ F_t=\sum_{k\in I_t}P(k,t).
+\]
+Write $x_t$ for the released log level. For lag $1\le m<W$, a
+recalculated splice adds $d_t(m)=G_t(t-m,t)-G_{t-1}(t-m,t-1)$
+to $x_{t-1}$. Movement uses 1, window uses $W-1$, half uses
+$(W-1)/2$ for odd $W$, and mean averages the increments uniformly.
+A published link uses $x_{t-m}+G_t(t-m,t)$ instead. We consider its
+window, half and uniform mean versions. All start with direct GEKS
+in the first window.
+
+\begin{theorem}
+For arbitrary data,
+\[
+ Wd_t(m)=P(t-m,t)+P(t-W,t-m)+F_t-F_{t-1}.
+\]
+For exactly repeating inputs of period $L$ let
+$S_j=\sum_{t=1}^L P(t-j,t)$. The recalculated log changes per cycle are
+\[
+ D(m)=\frac{S_m+S_{W-m}}W,\qquad
+ D_*=\frac{2}{W(W-1)}\sum_{j=1}^{W-1}S_j
+\]
+for a single lag and the mean respectively. The published window
+and half moving averages and the triangular average of the published
+mean also change by $D_*$ per cycle once the links apply.
+\end{theorem}
+\begin{proof}
+In the two sums of $P(t-m,k)$ the common periods cancel.
+Reverse the dropped comparison to obtain the identity.
+The $F$ difference telescopes over a cycle, giving $D(m)$ by shifting
+the second sum. Averaging gives $D_*$. In particular $D(1)=D(W-1)$.
+For any inputs with $|P|\le R$, summing from a common starting level
+bounds the movement--window level difference by $2R$. The two sums
+shift by one and $W-1$ places, costing at most $2R+2(W-1)R$ before
+division by $W$.
+
+Let $A(m)=\sum_{t=1}^L G_t(t-m,t)$. Since $A(0)=0$ and
+$A(m)-A(m-1)=D(m)$, we have $A(m)=\sum_{i=1}^mD(i)$.
+For published weights $w_m\ge0$ summing to one put
+$Z_t=\sum_{i=0}^{W-2}(\sum_{m>i}w_m)x_{t-i}$.
+Its first difference is $x_t-\sum_m w_m x_{t-m}$.
+The normalized average thus rises by
+$\sum_m w_m A(m)/\sum_m m w_m$ per cycle.
+For a single lag this is $A(m)/m$. Pairing $i$ with $W-i$
+gives $D_*$ for window and half. For uniform weights the average is
+triangular, newest weight largest, and
+$\sum_m A(m)=\sum_i(W-i)(S_i+S_{W-i})/W=\sum_i S_i$.
+\end{proof}
+
+Individual fixed-lag months can follow different trends in residue
+classes modulo $\gcd(m,L)$. For published mean, subtract a linear
+trend and a periodic solution. Such a solution exists by resolving the
+periodic forcing into Fourier modes. With $N=W-1$,
+$z^N-N^{-1}\sum_{j=0}^{N-1}z^j$ has a simple root at 1 and all others
+strictly inside the unit circle by the triangle inequality. Only the
+constant forcing needs a linear term. The remainder tends to a constant.
+
+Reversal gives $S_{-j}=-S_j$ and $S_{j+L}=S_j$. If $L\mid W$,
+all $D(m)$ vanish. If $L\mid(W-1)$, then $D_*=0$ and movement and
+window retain $S_1/W$ of log change per cycle, including annual
+repetition at $W=13,25$. The published half need not repeat across
+the first join. Once both updates apply, the two half links cancel
+because the window contains complete cycles plus the current residue
+and the endpoints exchange roles.
+
+\section{An unbounded periodic example}
+For two products take constant second price, first log price
+$\ell_t=a\cos(2\pi t/L)$ and first expenditure share
+$s_t=1/2-b\cos(2\pi t/L-\phi)$ with $a>0$, $0<b<1/2$.
+Divide shares by prices to obtain positive quantities at unit spending.
+For T\"ornqvist, $P(t-j,t)=(s_{t-j}+s_t)(\ell_t-\ell_{t-j})/2$.
+The same-date terms cancel in the cycle sum. The double frequencies
+sum to zero for $L\ge3$, giving
+\[
+ S_j=\tfrac12\sum_t(s_{t-j}\ell_t-s_t\ell_{t-j})
+ =\tfrac12 abL\sin\phi\sin(2\pi j/L).
+\]
+For any fixed $W$, choose $0<\phi<\pi$ and $L\ge\max(3,2W-1)$.
+Every $S_j$ for $1\le j<W$ is positive. Every fixed convex mixture
+of recalculated lags rises without bound. Every published mixture
+has an unbounded normalized average and hence an unbounded sequence.
+Changing the phase sign reverses the log trends. Positivity of
+\emph{all} these $S_j$ needs at least 25 and 49 months respectively
+for $W=13,25$. For shorter cycles either $S_L=0$ occurs or the two
+lags bracketing $L/2$ cancel. This restriction concerns simultaneous
+lag signs.
+
+For a fixed product set with each log price in an interval of length
+$\Delta$, center each price in its interval. The centering constants
+cancel in the cross terms. Since shares sum to one, $|S_j|\le L\Delta/2$,
+giving an absolute per-period rate at most $\Delta/W$ for recalculated
+splices and the stated mean group.
+
+\section{Sharp bounds with storage}
+Use regular prices 1 and quantities $b,1-b$. Every $L$ months the first
+price falls to $1-d$ for month zero. Purchases are $b(1+kr)$ then
+$b(1-r)$ in months $1,\ldots,k$ and $b$ thereafter. Consumption stays
+constant. Define
+\[
+ I(j)=\mathbf1_{\{1,\ldots,k\}}(j\bmod L),\quad u(j)=I(j)-I(-j),
+ \quad C=\frac{-\log(1-d)\,rb(1-b)}{2(1-rb)}.
+\]
+Only comparisons into and out of the sale contribute. The sale share
+cancels, and depleted share is $b(1-r)/(1-rb)$, so $S_j=-Cu(j)$.
+Annualized log points ($1200D/L$) are $-1200C$ times
+\[
+ f_m=\frac{u(m)+u(W-m)}{WL},\qquad
+ f_*=\frac{2\sum_{j=1}^{W-1}u(j)}{W(W-1)L}.
+\]
+These are full-cycle rates. An individual trailing year can differ.
+
+\begin{proposition}
+For $3\le L\le12$, $1\le k\le\min(3,L-1)$ integral,
+$d\in[.1,.4]$, $r\in[.25,.75]$ and $b\in[.05,.5]$, the sharp
+absolute factors for movement, half and mean are
+$(2/65,2/65,1/195)$ at 13 and $(1/75,1/75,1/700)$ at 25.
+All absolute maxima of the rates are attained downwards with
+$C=.15\log(5/3)$.
+\end{proposition}
+\begin{proof}
+$C$ increases with $d,r$ and the share derivative has sign
+$1-2b+rb^2>0$. For the single lags the numerator is at most two
+in magnitude. At 13 it is at most one for $L=3,4$ (also $u(6)=0$
+at 4). At 25 it is at most one for $L=3,4,6$ and zero for $L=5$.
+The respective witnesses are $(L,k)=(5,2),(3,1)$.
+For the mean, $u$ has matching initial positive and terminal negative
+runs of length $a=\min(k,L-1-k)$. With $q=(W-1)\bmod L$ its partial
+sum is $\min(a,q,L-1-q)$. Divided by $L$, at 13 this is zero for
+$3,4,6$, at most $2/5$ at 5, $1/7$ at 7 and $3/8$ thereafter.
+At 25 it vanishes through 6 and is at most $3/L$ thereafter.
+Equality occurs at $(5,2)$ and $(7,3)$ respectively.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{13 months}&\multicolumn{2}{c}{25 months}\\
+Absolute annualized drift&Median (10--90\%)&Max&Median (10--90\%)&Max\\
+\midrule
+Movement and window&.094 (0--.498)&2.829&.035 (0--.212)&1.226\\
+Recalculated half&.049 (0--.441)&2.829&.025 (0--.212)&1.226\\
+Mean group&.007 (0--.068)&.472&.000 (0--.014)&.131\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 1,392 equally weighted settings per window cross the 29 shapes
+with $d=.1,.2,.3,.4$, $r=.25,.5,.75$ and $b=.05,.10,.25,.50$.
+They measure parameter sensitivity. At 25 the mean group has 816 zeros.
+Only recalculated half can rise, in 11 of 29 shapes at 13 (up to
+$+1.77$) and 4 at 25. At $W=13,L=5,k=2$ all seven rates are negative.
+Direct recurrence controls at $b=.25,d=.3,r=.5$ and zero advance
+agree within $4.2\cdot10^{-17}$ log units per cycle.
+
+\section{What the scanner comparison can test}
+Use log points, 100 times a natural log change. Average the last 12
+log levels for each method. Let $A$ average movement and recalculated
+window, $B$ average recalculated mean and the three published methods,
+and $g=A-B$. Recalculated half belongs to neither group. At 13 months
+the predictions were a range within $B$ below $|g|$ (P1), agreement
+of the sign of $g$ with monthly chain minus full GEKS (P2), and
+movement and window within $|g|$ of each other (P3). P4 required a
+strictly smaller median $|g|$ at 25 months.
+
+\paragraph{A counterexample to P2.}
+At $W=13,L=7,k=2$, $u(1)=1$, $u(12)=-1$ and the partial sum is 1.
+Movement and window have zero drift, the mean group has $-C/78$
+and the chain has $-C$. Both published lags are coprime to 7, so
+each visits all phases. Full GEKS agrees at identical endpoints.
+Even with last-year averaging, the gap eventually becomes positive
+while the chain discrepancy is negative.
+
+\paragraph{Earlier eight.}
+The registered loader failed on blank cracker fields. A replacement
+found missing months. Compressing October--December 1994 away gave
+6/8 on each of P1--P3 and median gaps .345 and .212, a post-change
+pass. Omitting crackers gave 5, 6 and 5 successes and .192 versus .291.
+The original test was incomplete and supplies no validation.
+
+\paragraph{Fresh categories.}
+We used all 19 remaining Dominick's movement archives \cite{K}.
+Aggregate valid positive sales with OK equal to one across stores by
+UPC and month of the week's fourth day. Divide sales value by units.
+For each bilateral use the common products, renormalize expenditure
+shares separately in each month and average the two shares as weights
+on log price relatives (T\"ornqvist). Take the longest consecutive
+span (earliest tie), requiring 48 months and a match in every month
+pair. Shampoo had only 37 months. The other 18 spanned 59--93 months.
+These categories share a retailer and years with earlier data.
+The joint rule required at least 12 categories, 75\% on each of
+P1--P3 and a pass on P4. With 14 successes needed, P1 passed at
+15/18 (95\% Wilson interval 61--94\%). P2 and P3 each failed at
+12/18 (44--84\%). P4 passed by point estimate, .374 to .283.
+The paired change was $-.091$ ($-.345$ to $+.194$), with 10/18
+shrinking. On continuously sold products P2 fell to 9/18, P3 stayed
+at 12/18 and P4 failed at $+.0005$ ($-.163$ to $+.111$).
+
+\paragraph{Annual changes.}
+From month 37 onward compare $100(x_t-x_{t-12})$ on identical dates.
+Take medians over dates then categories. Parentheses give 95\%
+percentile intervals from 10,000 whole-category resamples (seed 4204).
+The last line takes paired category differences before aggregation.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Annual log points&13 months&25 months\\
+\midrule
+Absolute movement minus mean&.105 (.088--.229)&.110 (.046--.137)\\
+Seven-method range&.540 (.354--.733)&.647 (.506--.887)\\
+Excluding recalculated half&.514 (.327--.677)&.632 (.506--.880)\\
+Seven, continuous items&.402 (.256--.696)&.356 (.247--.670)\\
+All less continuous range&.117 (.066--.177)&.264 (.140--.399)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Continuous items covered a median 52\% of spending. Selection and
+turnover may both matter. Peaks were 4.428 and 4.450, versus 4.543
+and 6.755 on continuous items. Published window was a peak endpoint
+in 15/18 and 17/18 categories in a post hoc check. This does not
+explain the median. The seven-method median rose in 15/18 categories
+at 25 months even as the end-level P4 passed.
+
+Both movement--mean intervals straddle the assumed .10 tolerance.
+The seven-method lower endpoints exceed it, warranting a local check
+at that tolerance when all seven are candidates. At .50, a post hoc
+comparison, both pairwise intervals lie below the margin and only
+the 25-month range clears it. Official percentage-point criteria for
+changes in any period \cite{C,EU} do not prescribe our median threshold.
+These intervals describe stability within one chain. Shared shocks,
+selection and multiple comparisons limit interpretation. Purchases
+do not reveal inventories. Retrospective full GEKS uses future data
+and provides no ground truth for bias or headline inflation.
+
+For completeness the table gives median absolute annual differences
+from that retrospective comparator, using the same aggregation and
+resampling. A large range across methods need not imply a large
+difference between their median distances from this comparator.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Absolute difference from full GEKS&13 months&25 months\\
+\midrule
+Movement&.565 (.375--.761)&.421 (.317--.555)\\
+Recalculated window&.546 (.347--.842)&.422 (.324--.552)\\
+Recalculated half&.661 (.325--.867)&.378 (.310--.609)\\
+Recalculated mean&.536 (.313--.778)&.416 (.304--.554)\\
+Published window&.516 (.358--.771)&.678 (.451--.904)\\
+Published half&.545 (.398--.786)&.444 (.292--.597)\\
+Published mean&.551 (.314--.792)&.405 (.323--.555)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Relation to earlier work}
+Splice design and averaging have precedents \cite{DF,C21}.
+Von Auer's stockpiling simulations \cite{A} already give close
+movement and window results ($-0.80\%$ and $-0.78\%$ in the
+overshooting column labelled 12). Our cycle equality does not explain
+that finite endpoint difference. Fox, Levell and O'Connell \cite{F}
+found small differences in signed median monthly comparisons over
+178 categories and 96 months, and little association with promotion
+frequency. Our absolute annual comparison measures a different quantity.
+Priority for the exact identities and bounds remains unresolved.
+
+\begin{thebibliography}{9}
+\bibitem{DF} W. E. Diewert and K. J. Fox, \href{https://doi.org/10.1080/07350015.2020.1816176}{multilateral index extensions}, 2022.
+\bibitem{C21} A. Chessa, \href{https://unece.org/sites/default/files/2021-05/Session_1_Netherlands_Paper.pdf}{splice methods}, 2021, Sections 3.2--3.4.
+\bibitem{A} L. von Auer, \href{https://www.econstor.eu/bitstream/10419/313732/1/ROIW_ROIW12682.pdf}{chain drift study}, 2025, Table 3.
+\bibitem{F} K. Fox, P. Levell and M. O'Connell, \href{https://martinoconnell85.github.io/Mywebsite/Multilateralprices_JBES2025.pdf}{multilateral price comparisons}, Section 5.
+\bibitem{C} A. Chessa, \href{https://www.isi-next.org/media/abstracts/ottawa-2023_772473ea5ae1bbe86bed356779241963.pdf}{Ottawa Group paper}, 2023, p.~20.
+\bibitem{EU} \href{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0792}{Regulation (EU) 2016/792}, Article 2(21).
+\bibitem{K} Kilts Center for Marketing, University of Chicago Booth School of Business,
+\href{https://www.chicagobooth.edu/research/kilts/research-data/dominicks}{Dominick's data}, academic research.
+\end{thebibliography}
+\end{document}

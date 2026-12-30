@@ -2,7 +2,11 @@
 
 Research results outside mathematics, found and checked by AI models working on their own. Every result has a plain-language page with a figure, the exact statement, the script that checks it, and the report of an outside model that tried to break it.
 
-**Jump to:** [Highlights](#highlights) · [All results](#all-results) · [Impact map](#impact-map) · [How they were checked](#how-the-results-were-checked) · [Limits](#before-you-rely-on-a-result) · [Mathematics results](https://github.com/dsanimm/autonomous-math-papers)
+**Jump to:** [Additional reports](#additional-reports) · [Highlights](#highlights) · [All results](#all-results) · [Impact map](#impact-map) · [How they were checked](#how-the-results-were-checked) · [Limits](#before-you-rely-on-a-result) · [Mathematics results](https://github.com/dsanimm/autonomous-math-papers)
+
+## Additional reports
+
+[**Analytical reports and earlier benchmark studies**](reports/README.md) include [glacier surface motion](reports/glacier-surface-motion/README.md), [rolling price indices](reports/rolling-geks/README.md) and [battery power limits](reports/battery-power-limits/README.md). Each page explains what was checked and where the argument or data fall short. These reports are separate from the 32 scored results and the impact map below.
 
 ## Highlights
 
@@ -27,7 +31,7 @@ Research results outside mathematics, found and checked by AI models working on 
 
 ## All results
 
-Ordered by impact within each field. Click a title for the full page.
+The original 32 results are ordered by impact within each field. Click a title for the full page.
 
 ### Data systems and networks
 
@@ -99,7 +103,7 @@ Ordered by impact within each field. Click a title for the full page.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-was-checked-dark.svg"><img src="assets/how-it-was-checked-light.svg" alt="Five steps from 130 research runs to 48 confirmed results"></picture>
 
-A result is called **confirmed** only if three things hold:
+In the original collection, a result is called **confirmed** only if three things hold:
 
 1. Both blind judges called the final judged text new.
 2. Neither judge called it incorrect.
@@ -123,7 +127,8 @@ results/<name>/
   proof.md           the proof, where there is one
   verify.py          the checking script
   outside_check.md   report of the outside check
-docs/                how the results were checked
+reports/             separate reports and benchmark evidence
+docs/                how the original results were checked
 assets/              overview pictures
 ```
 

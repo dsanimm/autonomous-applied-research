@@ -1,0 +1,512 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{proposition}{Proposition}
+\newcommand{\stat}[2]{#2}
+\newcommand{\med}{\operatorname{median}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title{Exact Schur Leave-Cluster-Out Gaussian Process Regression for Spatially Clustered Faults}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Nearby training responses shifted in the same direction can predict one
+another well enough to evade pointwise diagnostics. We study a Gaussian
+process regression rule that holds out overlapping neighborhoods, scores
+their joint disagreement with the remaining sample and removes selected
+members of the highest-scoring neighborhood. On \stat{datasets}{5} held-out tabular
+datasets with synthetic training faults, the rule reduced mean test
+z-RMSE from \stat{gnc}{1.0658} to \stat{fault}{0.7806} relative to a pointwise graduated nonconvex
+estimator, a \stat{red}{26.76}\% reduction. Clustered shifts supplied \stat{share}{98.73}\% of that
+net gain. On these shifts the reduction was \stat{cluster}{35.77}\% against the pointwise
+estimator and \stat{stud}{47.93}\% against a Student-$t$ fit. The Student-$t$ fit won
+on both random and high-leverage shifts. Clean error increased by
+$\stat{excess}{+0.0833}$ ($\stat{cost}{+18.33}\%$) relative to ordinary GP regression. The experiment
+uses clean training scales, common tuning on corrupted responses and
+Euclidean neighborhoods for both injection and detection. The evidence
+supports a specialized combination of established tools under these conditions.
+\end{abstract}
+
+\section{When neighbors conceal a fault}
+
+Suppose a calibration error raises all readings in a small region of
+input space. Predicting a missing reading from its neighbors can reproduce
+the error. Holding out the neighborhood changes the question. Does the
+rest of the sample predict the readings in this region? The same question
+can expose a genuine local regime. Deleting those observations would
+discard useful signal.
+
+Here \emph{spatial} means proximity in standardized feature space.
+The data need no geographic coordinates. Our outcome is prediction error
+on unshifted test responses. We ask where the reduction in error comes
+from, how much clean accuracy it costs, and whether a separate test for
+a dominant individual observation helps.
+
+\paragraph{Scope of the contribution.}
+Dubrule's kriging shortcut~\cite{dubrule} and the multiple-fold identities
+of Ginsbourger and Sch{\"a}rer~\cite{folds} supply the block calculation.
+Baarda's correlated-error tests~\cite{baarda} and Cook and Weisberg's
+case-deletion diagnostics~\cite{cook} provide precedents for assessing a
+subset through a quadratic form. Spatial forward search already addresses
+masking~\cite{forward}. Iterative trimming~\cite{itgp} and trimmed marginal
+likelihood~\cite{trimmed} already address corrupted GP training sets.
+We study the combination of screened $k$-nearest neighbor patches, median
+calibration of squared singleton residuals and iterative batch deletion
+within a selected patch. The novelty classification is
+\texttt{INCREMENTAL\_COMBINATION}. Priority for the precise recipe remains open.
+
+\section{From a conditional residual to a deletion rule}
+
+Let $I$ index the active observations, $m=|I|$, and $y$ denote their
+observed standardized responses. For a zero-mean GP with kernel matrix
+$K$ and observation noise variance $\lambda$, write
+\[
+ M=K_{II}+\lambda\,\mathrm{Id}_m,\qquad Q=M^{-1},\qquad \alpha=Qy .
+\]
+
+\begin{proposition}[Block deletion for fixed parameters]\label{prop:block}
+Let $C$ be a fixed patch and $B=I\setminus C$. Under the Gaussian model
+with positive definite $M$, the residual and conditional observation
+covariance for predicting $C$ from $B$ are
+\[
+ r_C=y_C-M_{CB}M_{BB}^{-1}y_B=Q_{CC}^{-1}\alpha_C,\qquad
+ \Sigma_C=M_{CC}-M_{CB}M_{BB}^{-1}M_{BC}=Q_{CC}^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+The second equality for $\Sigma_C$ follows by block inversion.
+The $CB$ block of $QM=\mathrm{Id}_m$ gives
+$Q_{CB}=-Q_{CC}M_{CB}M_{BB}^{-1}$. Substitute this into
+$\alpha_C=Q_{CC}y_C+Q_{CB}y_B$ to obtain the residual.
+\end{proof}
+
+For a singleton this recovers the leave-one-out (LOO) formulas
+of Rasmussen and Williams~\cite{gpml}. The patch Mahalanobis energy is
+\begin{equation}\label{eq:energy}
+ E_C=r_C^\top\Sigma_C^{-1}r_C=\alpha_C^\top Q_{CC}^{-1}\alpha_C .
+\end{equation}
+The covariance includes observation noise. Exactness refers to this
+fixed-parameter calculation for each tested patch.
+
+\paragraph{Why leave out a group?}
+Consider an additive shift $\delta$ on every member of $C$ alone.
+At fixed parameters, $r_C$ changes by $\delta\mathbf{1}$ because its
+predictor uses only $B$. The singleton residual at $i\in C$ changes by
+$\delta\sum_{j\in C}Q_{ij}/Q_{ii}$. Off-diagonal terms can cancel most
+of the diagonal term. A patch that leaves many shifted neighbors in $B$
+can still be masked. Moreover, a direction of high conditional variance
+receives little weight in~\eqref{eq:energy}.
+
+\paragraph{Scale and candidate patches.}
+At each round compute the active precision by Cholesky factorization and set
+\[
+ u_i=\alpha_i^2/Q_{ii},\qquad
+ s=\max\!\left\{\frac{\med_i u_i}{\stat{median}{0.4549}},\,\stat{floor}{0.35}\right\},\qquad
+ k=\max\{\stat{kmin}{5},\min(\operatorname{round}(\stat{kfrac}{0.1} m),\stat{kmax}{25})\}.
+\]
+Under the fixed Gaussian model each $u_i$ is marginally $\chi^2_1$.
+The divisor approximates its median. The floor limits amplification when
+the empirical median is small. For $m\le \stat{switch}{80}$ use every active center.
+Otherwise take the union of the \stat{top}{30} largest $|\alpha_i|$ positions and
+\stat{spaced}{15} evenly spaced positions in active index order, rounded down.
+Take each center's $k$ nearest active rows by squared Euclidean distance,
+including the center as a candidate. Patches may overlap.
+
+\paragraph{Batch peeling.}
+The primary rule, \texttt{LCO\_noD}, starts with all $n$ training rows.
+It stops after \stat{rounds}{35} rounds, after removing $\lfloor \stat{budget}{35}\%\,n\rfloor$
+rows, or when $m<\stat{minimum}{20}$. Within these limits it repeats the following steps.
+\begin{enumerate}
+\item Compute $E_C$ for each screened patch by solving its precision block.
+Choose a maximizing patch $C^\star$ and set $T=E_{C^\star}/(ks)$.
+\item If $T>\stat{energy}{3.2}$, compute
+$z_i=|r_{C^\star,i}|/\sqrt{s(\Sigma_{C^\star})_{ii}}$ for each member.
+Remove all members with $z_i>\stat{cutoff}{3}$. If none qualify, remove a maximizer.
+If the budget binds, select the largest $z_i$ for removal.
+\item Otherwise remove the maximizer of $u_i$ if $\max_i u_i/s>\stat{fallback}{10.5}$.
+If this test fails, stop. After any removal recompute the active system.
+\end{enumerate}
+Fit an ordinary GP to the survivors with the initial hyperparameters.
+With $h$ screened centers the dense linear algebra costs $O(m^3+hk^3)$
+per round and the precision occupies $O(m^2)$ space. The screen can miss
+patches. Maximization over overlapping, response-dependent groups and
+repeated selection preclude interpreting $T$ as a calibrated significance test.
+
+\paragraph{Concentration diagnostic.}
+The variant \texttt{LCO\_GP} computes
+$\kappa_C=\max_{i\in C}u_i/E_C$ on a winning patch above threshold.
+When $\kappa_C>\stat{kappa}{0.65}$, it removes just the maximizing member instead of
+applying the batch rule. This is the only switch between the variants.
+The singleton energies need not sum to the joint energy.
+
+\section{Evaluation design}
+
+\paragraph{Data and splits.}
+The locked evaluation used \stat{seeds}{5} seeded permutations per dataset
+(seeds \stat{start}{3026}--\stat{end}{3030}). For Housing, each permutation supplies the first
+\stat{housing}{500} complete cases. For the other datasets we use all eligible rows.
+The first \stat{train}{80}\% of each sample, rounded down, form the training set.
+Table~\ref{tab:inputs} gives the resulting sizes. Machine excludes
+identifiers and estimated performance. Servo uses separate one-hot
+encodings for motor and screw plus the gains. Housing excludes the ocean
+category. Diabetes starts from unscaled predictors. Energy excludes the
+cooling response.
+
+\begin{table}[htbp]
+\centering
+\caption{Locked samples. Eligible counts precede per-seed sampling. Feature counts refer to the encoded inputs.}\label{tab:inputs}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+Dataset & Eligible & Features & Train & Test & Target \\
+\midrule
+Machine & 209 & 6 & 167 & 42 & PRP \\
+Servo & 167 & 12 & 133 & 34 & Response \\
+Housing & 20433 & 8 & 400 & 100 & Median value \\
+Diabetes & 442 & 10 & 353 & 89 & Progression \\
+Energy & 768 & 8 & 614 & 154 & Heating load \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Feature means and scales come from the training partition. We center and
+scale the response using the \emph{clean} training targets before injecting
+faults. Test z-RMSE is the root mean squared prediction error on untouched
+test labels in these training units. Thus $\sigma$ in the shift descriptions
+denotes a clean training response scale. This calibration would often be
+unavailable with naturally corrupted data.
+
+\paragraph{Synthetic faults.}
+Each scenario restarts the random generator at the split seed. Counts
+round down. The clean case has no shift. The other cases are as follows.
+\begin{itemize}
+\item \texttt{rand\_20} shifts a uniform \stat{frac}{20}\% sample without replacement
+by independently signed $\pm\stat{strong}{8}\sigma$.
+\item \texttt{lever\_15} shifts \stat{lever}{15}\% of the training set drawn from the
+highest \stat{quartile}{25}\% by leverage, with the same sign and magnitude law.
+Leverage is the diagonal of $K(K+\lambda\,\mathrm{Id})^{-1}$ for a design
+kernel with length \stat{levlength}{1.5} and noise variance \stat{levnoise}{0.05}.
+\item \texttt{cluster\_20} and \texttt{cluster\_20\_mod} shift the nearest
+\stat{frac}{20}\% around a seeded center by $+\stat{strong}{8}\sigma$ and $+\stat{moderate}{4}\sigma$,
+respectively. We call these strong and moderate clusters.
+\item \texttt{two\_clusters\_20} puts $+\stat{opposed}{6}\sigma$ and $-\stat{opposed}{6}\sigma$
+on disjoint \stat{half}{10}\% patches. The second center is the farthest from the
+seeded first center that gives a disjoint neighborhood.
+\end{itemize}
+The planted patches and the detector use the same standardized Euclidean
+geometry. This alignment favors a test of masking in that geometry.
+
+\paragraph{Shared fit.}
+For each split and scenario, all \stat{arms}{11} arms receive the winner of a
+\stat{grid}{9}-point grid for a unit-amplitude radial basis function kernel.
+With length $\ell\in\{\stat{lengths}{0.75, 1.5, 3}\}$ and noise variance
+$\lambda\in\{\stat{noises}{0.01, 0.05, 0.20}\}$, minimize $\med_i|\alpha_i/Q_{ii}|$ on the
+observed training responses, including any injected shifts. The winner
+changed from the corresponding clean choice in \stat{changed}{104} of \stat{pairs}{125} fault
+cases. No arm retunes after weighting or deletion. This controls access
+to the data but can disadvantage a method with a different fitting objective.
+
+\paragraph{Comparators.}
+\texttt{GP\_L2} is the ordinary GP. \texttt{GNC\_LOO} uses pointwise
+graduated nonconvex truncated least squares, initialized with Gaussian
+LOO residuals and an in-sample residual cutoff, for up to \stat{steps}{18} updates.
+\texttt{Cau\_LOO} uses Cauchy reweighting. \texttt{StudT\_GP} uses a
+Student-$t$ observation model~\cite{vanhatalo,jylanki} with $\nu=\stat{nu}{3}$,
+zero initial latent values and \stat{steps}{18} iteratively reweighted least-squares
+steps toward a mode. It inherits $\lambda$ as squared scale and has no
+convergence check.
+
+Three local inverse multiquadric GP (IMQ-GP) variants use zero prior
+mean and inverse multiquadric weights~\cite{rcgp} with diagonal noise
+$\lambda(1+y_i^2/c^2)$ and adjusted response
+$y_i-2\lambda y_i/(c^2+y_i^2)$, following the minus-sign expression on
+p.~7 of Altamirano et al.~\cite{rcgp}. By contrast, Proposition~3.1 of
+Altamirano et al.~\cite{rcgp} and the authors' official GitHub
+implementation use the opposite sign, $y_i+2\lambda y_i/(c^2+y_i^2)$, so
+the locked evaluation does not test the published RCGP predictor even at
+fixed tuning. For auditability against the frozen receipts,
+\texttt{IMQ-GP (c1)} (frozen key \texttt{RCGP\_c1}) fixes $c=1$,
+\texttt{IMQ-GP (mad)} (frozen key \texttt{RCGP\_mad}) uses
+$c=\max(\stat{cmin}{0.5},\stat{cmult}{1.4826}\,\med_i|y_i|)$, and
+\texttt{kNN+IMQ-GP} (frozen key \texttt{kNN+RCGP}) first screens against
+a \stat{knn}{7}-neighbor median before recomputing the adaptive scale on
+retained labels. The shared Gaussian grid and these scale choices also
+differ from RCGP-specific calibration.
+
+\texttt{SngPeel} removes one singleton per step if $\max_i u_i/s>\stat{point}{9}$.
+\texttt{RawAlp\_D} replaces $Q_{CC}$ by $q\,\mathrm{Id}$ with
+$q=\med_i Q_{ii}$ and retains the concentration test. Its comparison
+changes ranking, normalization and the concentration rule together.
+
+\section{Development and locked results}
+
+\paragraph{A failed development criterion.}
+Development used Airfoil, Yacht, Slump, Concrete and Auto MPG.
+The original primary \texttt{LCO\_GP} cleared \stat{devwins}{8} of \stat{devrivals}{9} required
+fault comparisons. Against \texttt{GNC\_LOO} its reduction was \stat{devred}{22.017}\%
+(paired run interval $[\stat{devlo}{14.983},\stat{devhi}{29.025}]\%$), below the \stat{devbar}{25}\% target.
+Table~\ref{tab:dev} shows that the simpler variant already had a slightly
+lower pooled error. After seeing these results we selected
+\texttt{LCO\_noD} and lowered the required point reduction against
+\texttt{GNC\_LOO} to \stat{bar}{15}\%. We froze the revised protocol before scoring
+the disjoint datasets in Table~\ref{tab:inputs}. The development failure stands.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected development arms. Entries are mean test z-RMSE. Fault5 gives equal weight to each fault scenario and excludes clean cases.}\label{tab:dev}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Method & Clean & Random & Leverage & Strong & Moderate & Opposed & Fault5 \\
+\midrule
+\texttt{LCO\_GP} & 0.4225 & 0.5515 & 0.6517 & 0.7057 & 0.7576 & 0.7956 & 0.6924 \\
+\texttt{LCO\_noD} & 0.4236 & 0.5563 & 0.6641 & 0.6115 & 0.8195 & 0.7974 & 0.6898 \\
+\texttt{GNC\_LOO} & 0.6138 & 0.5373 & 0.6950 & 1.1383 & 1.1367 & 0.9323 & 0.8879 \\
+\texttt{StudT\_GP} & 0.3529 & 0.5193 & 0.6050 & 1.8425 & 1.4033 & 1.5986 & 1.1938 \\
+\texttt{GP\_L2} & 0.3535 & 1.3437 & 2.4272 & 2.9854 & 1.6197 & 2.2066 & 2.1165 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Frozen comparisons.}
+For a rival $a$ and a common set $S$ of paired cases, write $e_{ia}$ for
+test z-RMSE and $p$ for the primary. The percentage reduction is
+\[
+ R_a(S)=100\left(1-\frac{\sum_{i\in S}e_{ip}}{\sum_{i\in S}e_{ia}}\right).
+\]
+Fault5 pools \stat{pairs}{125} dataset--seed--fault cases. We average case errors
+before taking their ratio. The point threshold was \stat{bar}{15}\% against
+\texttt{GNC\_LOO} and \stat{otherbar}{20}\% against each of the \stat{other}{8} remaining
+required rivals. Both run and seed interval lower endpoints had to exceed
+zero. The diagnostic \texttt{LCO\_GP} had no threshold.
+
+All intervals are marginal \stat{level}{95}\% percentile intervals with linear
+interpolation and common paired draws across methods. The run analysis
+uses \stat{draws}{20000} draws with replacement from the paired cases (random seed
+\stat{rng}{40403}). The seed analysis enumerates \stat{exhaustive}{3125} ordered resamples of seed
+labels, carrying all datasets and faults for each label. As a sensitivity
+analysis we likewise enumerate whole-dataset resamples. Repeated splits
+share observations, and scenarios share a split. Run intervals can therefore
+understate uncertainty. Seed resampling holds the dataset mix fixed.
+The small dataset panel limits inference about transfer, and no interval
+adjusts for multiple comparisons.
+
+\begin{table}[htbp]
+\centering
+\caption{Locked mean test z-RMSE, lower is better. Each scenario averages \stat{cleanpairs}{25} splits. The final column gives mean elapsed milliseconds per fit and prediction on CPU across all scenarios in fixed order, excluding shared tuning and kernel construction. The three local IMQ-GP variants correspond to frozen receipt keys \texttt{RCGP\_c1}, \texttt{RCGP\_mad} and \texttt{kNN+RCGP}.}\label{tab:scenarios}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Method & Clean & Random & Leverage & Strong & Moderate & Opposed & Fault5 & ms \\
+\midrule
+\texttt{LCO\_noD} & 0.5378 & 0.6455 & 0.7290 & 0.7086 & 1.0878 & 0.7322 & 0.7806 & 239.8 \\
+\texttt{LCO\_GP} & 0.5378 & 0.6488 & 0.7241 & 0.7090 & 1.0878 & 0.7365 & 0.7813 & 238.0 \\
+\texttt{GP\_L2} & 0.4545 & 1.2140 & 1.5377 & 3.0004 & 1.7143 & 2.3074 & 1.9547 & 4.4 \\
+\texttt{IMQ-GP (c1)} & 0.4935 & 0.6878 & 0.8874 & 1.6855 & 1.3116 & 1.2517 & 1.1648 & 4.0 \\
+\texttt{IMQ-GP (mad)} & 0.5065 & 0.6881 & 0.8325 & 1.7676 & 1.3463 & 1.3651 & 1.1999 & 4.1 \\
+\texttt{StudT\_GP} & 0.5304 & 0.6066 & 0.6906 & 1.7402 & 1.5474 & 1.5687 & 1.2307 & 89.6 \\
+\texttt{kNN+IMQ-GP} & 0.5995 & 0.7083 & 0.7484 & 1.7655 & 1.3900 & 1.3128 & 1.1850 & 22.1 \\
+\texttt{GNC\_LOO} & 0.6448 & 0.6538 & 0.7387 & 1.5337 & 1.3697 & 1.0331 & 1.0658 & 348.0 \\
+\texttt{Cau\_LOO} & 0.5469 & 0.6576 & 0.7999 & 1.8947 & 1.4960 & 1.3838 & 1.2464 & 273.7 \\
+\texttt{SngPeel} & 0.5647 & 1.0332 & 1.0557 & 2.2208 & 1.6171 & 1.8336 & 1.5521 & 510.6 \\
+\texttt{RawAlp\_D} & 0.5612 & 0.6447 & 0.7211 & 1.2163 & 1.4862 & 1.5369 & 1.1210 & 268.8 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Locked Fault5 comparisons against the primary. Bars, reductions and intervals are percentages. Positive reduction favors the primary. Wins count strictly smaller errors. Dataset intervals are descriptive. The three local IMQ-GP variants correspond to frozen receipt keys \texttt{RCGP\_c1}, \texttt{RCGP\_mad} and \texttt{kNN+RCGP}.}\label{tab:paired}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Comparator & Bar & Reduction & Run & Seed & Dataset & Wins & Ties \\
+\midrule
+\texttt{GP\_L2} & 20 & 60.07 & $[55.29, 64.55]$ & $[55.78, 64.14]$ & $[47.11, 72.82]$ & 122 & 1 \\
+\texttt{IMQ-GP (c1)} & 20 & 32.98 & $[25.45, 40.30]$ & $[28.83, 37.27]$ & $[13.43, 55.43]$ & 106 & 0 \\
+\texttt{IMQ-GP (mad)} & 20 & 34.95 & $[27.38, 42.28]$ & $[30.43, 39.54]$ & $[18.11, 57.06]$ & 106 & 0 \\
+\texttt{StudT\_GP} & 20 & 36.57 & $[29.06, 43.68]$ & $[29.94, 43.62]$ & $[16.26, 54.70]$ & 80 & 0 \\
+\texttt{kNN+IMQ-GP} & 20 & 34.13 & $[26.41, 41.61]$ & $[28.81, 39.80]$ & $[16.21, 56.81]$ & 107 & 0 \\
+\texttt{GNC\_LOO} & 15 & 26.76 & $[17.61, 35.51]$ & $[19.48, 34.37]$ & $[9.59, 47.08]$ & 83 & 0 \\
+\texttt{Cau\_LOO} & 20 & 37.37 & $[29.74, 44.48]$ & $[32.92, 42.00]$ & $[24.49, 52.64]$ & 94 & 0 \\
+\texttt{SngPeel} & 20 & 49.71 & $[43.40, 55.65]$ & $[45.55, 54.21]$ & $[28.39, 68.91]$ & 106 & 1 \\
+\texttt{RawAlp\_D} & 20 & 30.37 & $[23.43, 36.99]$ & $[23.27, 36.94]$ & $[21.00, 41.41]$ & 82 & 2 \\
+\texttt{LCO\_GP} & --- & 0.09 & $[-0.29, 0.46]$ & $[-0.17, 0.41]$ & $[-0.12, 0.33]$ & 18 & 96 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Pooled outcome.}
+The primary achieved \stat{fault}{0.7806} against \stat{gnc}{1.0658} for the strongest required
+rival, \texttt{GNC\_LOO} (Tables~\ref{tab:scenarios} and~\ref{tab:paired}).
+All required comparisons passed for the frozen implementations run, with
+the three IMQ-GP rows reflecting the local minus-sign variants rather than
+published RCGP. In a separate follow-up development check (\texttt{development panel})
+against the published plus-sign predictor (\texttt{RCGP\_pub\_plus}),
+\texttt{LCO\_noD} still achieved mean test z-RMSE
+\stat{plusnodfault}{0.5668} versus \stat{plusrcgpfault}{1.0032} on Fault5
+and \stat{plusnodclust}{0.5630} versus \stat{plusrcgpclust}{1.3331} on the
+clustered subset (Cluster3). That check used only the development datasets;
+the sealed \texttt{locked} receipt was never re-run, and any locked
+comparison against published RCGP requires a separate prespecified
+evaluation. The whole-dataset interval against
+\texttt{GNC\_LOO} extends below the practical threshold, so the size of
+the gain on new datasets remains uncertain. The timings describe these
+implementations on this run. The protocol did not equalize compute.
+
+\paragraph{A negative ablation.}
+Removing $\kappa_C$ reduced Fault5 error by \stat{diagnostic}{0.09}\% relative to
+\texttt{LCO\_GP}, with paired run interval $[\stat{low}{-0.29},\stat{high}{+0.46}]\%$ and \stat{ties}{96}
+exact ties in \stat{pairs}{125} cases. The simpler rule sufficed to pass the frozen
+comparison. These data establish neither an advantage from removing the
+test nor equivalence. The singleton arm reached its \stat{rounds}{35}-round cap in
+\stat{hits}{83} fault cases. A batch can remove many more labels under the same
+round cap, which prevents attributing this contrast solely to group information.
+
+\section{Where the gains and losses occur}
+
+\paragraph{Cluster masking.}
+For any subset $A$ of Fault5, define its share of the net gain over
+\texttt{GNC\_LOO} as
+\[
+ \frac{\sum_{i\in A}(e_{i,\mathrm{GNC}}-e_{ip})}
+      {\sum_{i\in\mathrm{Fault5}}(e_{i,\mathrm{GNC}}-e_{ip})}.
+\]
+This uses signed differences in absolute z-RMSE units, so a loss offsets a
+win. The strong, moderate and opposed clusters together supplied \stat{share}{98.73}\%
+of the net gain. Their pooled reduction was \stat{cluster}{35.77}\% against
+\texttt{GNC\_LOO} and \stat{stud}{47.93}\% against \texttt{StudT\_GP}.
+On both \texttt{rand\_20} and \texttt{lever\_15}, \texttt{StudT\_GP}
+had lower mean error. The corresponding combined reduction against it
+was $\stat{nonstud}{-5.95}\%$ and remained negative after every single-dataset
+exclusion. The fault mix assigns equal weights by design. Field prevalence
+could lead to a different ordering.
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive reductions in percent against \texttt{GNC\_LOO} and \texttt{StudT\_GP}, with whole-dataset intervals. Other combines random and leverage shifts. Omissions use the saved paired errors without refitting.}\label{tab:stress}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Omitted & Faults & Pairs & vs. GNC & Dataset interval & vs. Student & Dataset interval \\
+\midrule
+None & All & 125 & $26.76$ & $[9.59, 47.08]$ & $36.57$ & $[16.26, 54.70]$ \\
+None & Clustered & 75 & $35.77$ & $[12.49, 58.02]$ & $47.93$ & $[26.29, 65.40]$ \\
+None & Other & 50 & $1.30$ & $[-2.81, 4.44]$ & $-5.95$ & $[-11.48, -0.80]$ \\
+Energy & All & 100 & $17.33$ & $[4.77, 29.66]$ & $27.71$ & $[10.82, 42.23]$ \\
+Energy & Clustered & 60 & $23.99$ & $[5.17, 39.97]$ & $38.57$ & $[18.11, 53.99]$ \\
+Energy & Other & 40 & $1.84$ & $[-2.11, 5.09]$ & $-6.08$ & $[-12.09, -0.51]$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Dataset concentration.}
+Energy (\texttt{ENB2012\_data.xlsx}) contributed \stat{eshare}{47.64}\% of the pooled
+absolute-scale gain over \texttt{GNC\_LOO}. Excluding it left \stat{noenergy}{17.33}\%
+on Fault5 and \stat{nocluster}{23.99}\% on clustered faults (Table~\ref{tab:stress}).
+Servo and Diabetes each fell below the pooled \stat{bar}{15}\% target considered
+separately. Table~\ref{tab:domains} makes this heterogeneity visible.
+
+\begin{table}[htbp]
+\centering
+\caption{By dataset, LCO and GNC are Fault5 errors for \texttt{LCO\_noD} and \texttt{GNC\_LOO}. Reduction and Omit are percentage reductions on that dataset and on its complement. Clean GP denotes \texttt{GP\_L2}. Excess is the clean error difference. Deleted is the percentage of clean training labels removed by LCO.}\label{tab:domains}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Dataset & LCO & GNC & Reduction & Omit & Clean LCO & Clean GP & Excess & Deleted \\
+\midrule
+Machine & 0.7273 & 1.0546 & 31.03 & 25.70 & 0.7056 & 0.4282 & $+0.2774$ & 7.66 \\
+Servo & 0.9715 & 1.0289 & 5.58 & 31.83 & 0.5975 & 0.4672 & $+0.1303$ & 10.08 \\
+Housing & 0.8025 & 1.1203 & 28.36 & 26.33 & 0.5651 & 0.5606 & $+0.0045$ & 4.05 \\
+Diabetes & 1.0602 & 1.1045 & 4.01 & 32.71 & 0.7354 & 0.7346 & $+0.0009$ & 0.34 \\
+Energy & 0.3414 & 1.0207 & 66.55 & 17.33 & 0.0853 & 0.0818 & $+0.0035$ & 0.33 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Cost of deleting unshifted observations.}
+Clean error rose from \stat{cleangp}{0.4545} for \texttt{GP\_L2} to \stat{clean}{0.5378} for the
+primary, an excess of $\stat{excess}{+0.0833}$ ($\stat{cost}{+18.33}\%$). It remained below
+\stat{cleangnc}{0.6448} for \texttt{GNC\_LOO}. The frozen rule required the latter
+inequality and allowed either an absolute excess of at most \stat{absolute}{0.08}
+or a relative increase of at most \stat{relative}{20}\%. Only the relative allowance
+held. Machine (\texttt{machine.data}) and Servo (\texttt{servo.data})
+exceeded both allowances individually and accounted for \stat{drivers}{97.86}\% of
+the pooled clean excess. Even under clustered faults on Servo, \stat{false}{256}
+of \stat{removed}{618} deletions were unshifted labels. The counts document a risk
+of excessive deletion without identifying the effect of any one label.
+
+\paragraph{Missed moderate shifts.}
+On Diabetes with a $+\stat{moderate}{4}\sigma$ cluster, the primary removed only
+\stat{caught}{43} of \stat{planted}{350} shifted labels across seeds and removed \stat{extra}{9} unshifted
+labels. Its error averaged \stat{dia}{1.7742} against \stat{diag}{1.4050} for \texttt{GNC\_LOO}.
+The largest individual loss against that rival occurred here, with an
+excess of $\stat{worst}{+0.8693}$ at seed \stat{worstseed}{3030}. A coherent patch can survive
+deletion even under the geometry used to construct it.
+
+\section{Numerical checks and limits of confirmation}
+
+The highest-energy initial patch in every tuned system was compared with
+a direct solve on its complement. Maximum relative errors were
+$\stat{residual}{3.299}\times10^{\stat{residualexp}{-13}}$ for the residual in Euclidean norm and
+$\stat{covariance}{2.205}\times10^{\stat{covarianceexp}{-13}}$ for the observation covariance in
+Frobenius norm. Both were below $10^{\stat{precision}{-12}}$. Masking all test
+features and labels with missing values left every training grid unchanged
+across \stat{rows}{150} cases. A separate check reconstructed \stat{states}{82} active states,
+including later rounds, along recorded deletion paths. These spot checks
+do not exhaust all patches.
+
+The independent replay used the frozen evaluator on Machine, Servo and
+Diabetes, reproducing \stat{fits}{990} arm fits with identical errors and grid scores.
+Independent complement solves on separate fixtures also met the residual
+and covariance tolerance. On a Machine singleton the relative error of
+the quadratic energy slightly exceeded that tolerance. This explains the
+failure of the replay script's broader diagnostic, which includes energy.
+The frozen numerical criterion covers residuals and covariances only.
+The reviewers recomputed pooled contrasts from saved errors for all
+datasets. Counting reporting coverage of \stat{errors}{1650} finite arm errors, the
+confirmation audit records \stat{gates}{7} passed checks. Its verdict is
+\texttt{CONFIRM\_WITH\_CAVEATS} under the guarantee class
+\texttt{CONDITIONAL\_INDEPENDENT\_CHANNELS}. Replay addresses numerical
+reproducibility within the frozen experiment. It supplies no new field data.
+
+\paragraph{Untested alternatives.}
+A comparison with iterative trimming (ITGP)~\cite{itgp}, the
+$\nu$-trimmed marginal likelihood GP~\cite{trimmed} and spatial forward
+search~\cite{forward} would test whether a simpler subset strategy already
+captures the advantage. Huber likelihood with projection statistics
+also remains untested~\cite{huber}. The published plus-sign RCGP predictor~\cite{rcgp} (both at fixed tuning
+and self-tuned with a robust prior mean~\cite{rcgp,laplante}) remains
+untested on the locked datasets, because the frozen evaluation ran only
+the local minus-sign IMQ variants. The spatio-temporal
+extension of Laplante et al.~\cite{laplante} addresses a different input
+structure. The present comparisons establish no ranking against these
+methods or a separately tuned, converged Student-$t$ fit.
+
+\section{Conclusion}
+
+The combination of a block conditional score and selective batch
+deletion reduced prediction error chiefly on planted clusters. Its
+clean losses and the Student-$t$ advantage on dispersed shifts make
+the expected fault mix central to a choice of regressor. A stronger
+test would use observed-only standardization, cluster geometries
+different from the detector's, and clean data with legitimate local
+regimes. It should fix acceptable clean loss per domain, match tuning
+and computation budgets, and compare with a batched singleton rule
+under the same deletion limits. Natural faults require separate evidence.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

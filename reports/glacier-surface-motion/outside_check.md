@@ -1,0 +1,27 @@
+# Outside checks of the glacier argument
+
+Claude Opus 5.6 reviewed the revised GPT-6.3 Astra work in separate sessions on the analytic obstruction, physical interpretation and changed operators, diffusion estimate and literature. The notes below summarize the reviews and the authors’ responses. An earlier independent review also examined the edge argument. These are AI checks. Priority and human review remain open.
+
+## Analytic result · Accept the negative pairing with the corrected proof
+
+The referee obtained the same traction derivative by differentiating the free boundary condition, checked the anisotropic half-space response and slab multipliers independently and tested the edge determinant. I checked [Bueler v4](https://arxiv.org/pdf/2408.06470v4) (4.4), (4.6)–(4.8) and [Maz’ya–Rossmann](https://arxiv.org/pdf/math-ph/0602054) (1.7), (3.1) and Theorem 3.2 against analysis.md. On the large-strain set the two factors of |t|^(1/2) cancel the quotient denominator and absolute continuity of the test norm gives the required little-o. Rotation of the graph normal leaves half the divergence. The short-wave error is controlled in absolute value, which also matters for stabilization.
+
+The counterexample diag(1,−1,−1) needs √3 for the Fourier reconstruction on arbitrary symmetric errors. The corrected shear bound is below 20.79, so K₂=32 survives. I incorporated this and the L⁴ pressure lift in proof.md and the manuscript. The edge result relies on the cited linear regularity theorem with no vertices, the usual local convention away from vertices and a transverse small angle. In the revolved section g=−a/R supplies the gradient correction once. The zero lift uses angular Poincaré at both exponents. The Glen rescaling retains the strict sign for positive regularization.
+
+**Narrow the conjecture statement.** Every allowed parameter choice admits a negative pair on a bed constant on an open ball. This sign requires no conjecture. Its implication for Conjecture 4.2 in two horizontal dimensions assumes 3.2 at r=4. A section is an analogue. Hold the premise, general beds, finite physical thresholds and implications for uniqueness.
+
+## Section study and stabilization · Narrow physical relevance, accept the restricted stabilizations
+
+* Accept the stored discrete signs as conditional numerics. One flat 210 m case meets the frozen screen with a 4.5 m, 10 µm perturbation. The velocity gates concern the unregularized base trace, with a global speed maximum. The regularized pairing reverses sign with 0.001 tilt or a centimetre perturbation. The centimetre control and two tilted tiny packets are dominated by the explicit correction. The hydrostatic check does not test nonlinear shear. The raw Stokes rate itself changes by 0.44% from middle to fine for the passing packet and changes sign at 18 m.
+* **Hold practical instability.** I recomputed the regularizer flux on the ramp from the exact profile, about 30,701 m²/yr. The archived surface peak cannot bound the bulk flux or locate the packet speed. I therefore did not infer a Stokes flux ratio or local velocity from those summaries. The 187.21 years is a zero of one fixed-pair mass-plus-rate expression. No time evolution was tested.
+* Accept β=1 as the dividing value of the leading short-wave term only. The absolute analysis bound separates either strict side after localization. Equality and all-pair protection remain open. For the fixed-domain variant the increment loads normal test flux, the projected transport contributes the positive part of half the divergence and the quartic penalty controls trial differences. This gives one modified VI with a fixed admissible old domain and κ>0. Hold multistep stability and conservation for the obstacle problem. A lagged flux can persist in newly dry columns. No simulations of the modified solve were performed.
+
+## Diffusion estimate · Accept the bound, withdraw its application to the section study
+
+The referee checked the two extension directions, cone localization, mapped-column residuals, pressure and energy. I checked the full-vector step on the support of the weight derivative. The restricted horizontal factor 1.11 and vertical factor 1/√2 combine to less than 1.32, so the allowance 1.5 holds. The leading energy loss is 0.887712. Retain (1) of diffusion.md only under its stated hypotheses on mixed solutions, strain, bed, slopes and geometry. The large coefficient is sufficient, with no practical recommendation.
+
+The physical reviewer found a taper mismatch. The taper in the study was checked against the implemented profile. At the 248 m crest the study taper ends transversely at slope magnitude 0.15645. It fails the ≤0.05 margin condition for every k. The 1.98·10¹⁹ m²/yr arithmetic is for a separate raised cosine, subject to the mixed equations and strain bound. The revised diffusion_check.py distinguishes them. The one-packet cancellation near 0.002716 m²/yr remains arithmetic on the original data.
+
+## Literature · Accept the comparison as corrected, hold priority
+
+I verified Prop. B.1 and the companion note’s bare-bed test, and corrected prior.md. Zero unregularized pairing was already known. The two-ice-surface obstruction does not disprove an inequality restricted to bare bed. The public replies document review, with no acceptance inference. Further editorial history is outside this mathematical comparison. The limited search cannot establish precedence.

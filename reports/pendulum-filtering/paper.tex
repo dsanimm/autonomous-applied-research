@@ -1,0 +1,497 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{proposition}{Proposition}
+\newcommand{\stat}[2]{#2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title{A One-Step Echo-Projection Kalman Filter with Conditional RTS Smoothing for Position Steps and Sensor Spikes}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A large position innovation can signal a change in the state or a bad
+reading. We delay the decision by one sample, predict without that
+reading and test whether the next innovation reproduces its signed
+amplitude. On routine updates we use a one-step Rauch--Tung--Striebel
+correction. We replayed \stat{windows}{6} first-arm pendulum windows with
+synthetic faults at a \stat{stepms}{5}\,ms reporting lag. Across \stat{ncases}{6} equally
+weighted fault scenarios, mean per-run position RMSE fell from
+\stat{hub}{0.1445934} to \stat{ep}{0.0949254}\,rad against the closest prespecified comparator, a
+Huber filter with the same lag. The reduction was \stat{reduction}{34.3501}\%
+(conditional \stat{confidence}{95}\% paired bootstrap interval from \stat{lo}{26.4667}\% to \stat{hi}{41.3576}\%).
+Pooled clean error rose by \stat{lag}{+4.86}\% relative to the matched Kalman smoother.
+The advantage depended on the mix of faults. The filter lost on spikes
+alone and accepted \stat{false}{360}/\stat{bursts}{360} equal-amplitude burst starts as jumps.
+The recordings test a scalar signed ratio. They leave the benefit of
+multichannel projection unresolved.
+\end{abstract}
+
+\section{What can one more observation tell us?}
+
+Consider a tracker that suddenly reports a large positive displacement.
+If the sensor failed for one sample, updating the state can spread the
+error over many subsequent predictions. If the displacement is real,
+rejecting every large innovation can keep the tracker far from the new
+trajectory. The second observation is informative only if we know which
+prediction generated its residual. A filter that already followed the
+first reading has removed part of the evidence for persistence.
+
+We study an echo-projection Kalman filter with conditional smoothing
+(EP-KF-RTS). It saves the first innovation and lets the prediction
+advance without assimilating that reading. We ask whether the next
+residual agrees in amplitude and sign, how much accuracy routine
+smoothing recovers, and which fault mixtures justify the delay.
+
+\paragraph{Relationship to prior work.}
+Willsky and Jones~\cite{willsky} derive innovation signatures and jump
+compensation for a running filter. Chow and Willsky~\cite{chow} use
+dynamic propagation in temporal parity relations to distinguish
+failures. These are precedents for using $F$-propagated signatures.
+Recursive slippage tests distinguish local from accumulated
+evidence~\cite{slip}. Likelihood-ratio methods estimate or marginalize
+unknown changes over observation histories~\cite{abrupt,mlr,adaptive}.
+We use the Mahalanobis innovation criterion of Chang~\cite{chang} to
+initiate a hard hold. Chang uses variance inflation. The backward
+correction is the classical Rauch--Tung--Striebel (RTS)
+update~\cite{rts}.
+
+Robust regression~\cite{gandhi}, Student-$t$ inference~\cite{rst},
+maximum correntropy~\cite{mcc} and observation reweighting via
+generalised Bayes~\cite{wolf} offer different ways to limit the
+influence of an outlier. Interacting models~\cite{imm} allow switches
+between dynamical regimes. Fisch et al.~\cite{fisch} explicitly model
+both additive and innovative outliers using a particle filter with
+back-sampling. Recent work treats misspecification in process and
+measurement noise~\cite{liu}, variational robust filtering~\cite{li},
+and the limits of isolating faults in streaming telemetry~\cite{klymenko}.
+Our contribution is the particular combination of a held prediction, an
+unweighted one-step plug-in amplitude test and conditional RTS reporting.
+The novelty classification is \texttt{INCREMENTAL\_COMBINATION}.
+The literature search found no exact match for the full rule, but
+coverage of paywalled work was incomplete. Priority remains open.
+
+\section{A delayed decision with a fixed deadline}
+
+Write $x^-_t,P^-_t$ for the predicted mean and covariance, $F$ for
+the transition and $H$ for the measurement matrix. Given observation
+$y_t$ and nominal noise covariance $R$, set
+\[
+ \nu_t=y_t-Hx^-_t,\qquad S_t=HP^-_tH^\top+R,\qquad
+ D_t=\nu_t^\top S_t^{-1}\nu_t .
+\]
+In the absence of a pending decision the filter makes a standard
+Kalman update unless the normalized innovation squared (NIS)
+satisfies $D_t>\tau$, with $\tau=\stat{nis}{16}$. A trigger retains
+$(x^-_t,P^-_t)$ as the online estimate and stores the innovation.
+Online outputs are immutable.
+
+\subsection{An amplitude estimate along a propagated signature}
+
+The minimum-norm least-squares displacement $\hat d_t=H^+\nu_t$
+uses the Moore--Penrose inverse. Let
+\[
+ c_t=HF\hat d_t,\qquad u_t=\nu_{t+1}^{\mathrm{hold}}
+     = y_{t+1}-HFx^-_t .
+\]
+For $c_t\ne 0$, the minimizer of $\|u_t-\alpha c_t\|_2^2$ is
+\begin{equation}\label{eq:echo}
+ E_t=\frac{c_t^\top u_t}{c_t^\top c_t}.
+\end{equation}
+The calculation plugs a noisy estimate of the displacement into the
+next prediction. It ignores the covariance between the held residuals.
+This distinction matters when comparing it with a generalized likelihood
+ratio (GLR) that fits a common shift to both observations.
+
+\begin{proposition}[Isolated disturbances]\label{prop:ideal}
+Assume an exact prior, exact dynamics, no background noise, a nonzero
+signature and no further disturbance through the deadline. An isolated
+sensor spike gives $E_t=0$. An isolated state jump $d$ satisfying
+$d=H^+Hd$ gives $E_t=1$.
+\end{proposition}
+\begin{proof}
+A spike leaves the state unchanged, so the held prediction at the next
+sample is exact and $u_t=0$. For a jump, $\nu_t=Hd$ and
+$u_t=HFd=HFH^+Hd=c_t$. Substitution in~\eqref{eq:echo} gives both values.
+\end{proof}
+
+For a general jump $d=H^+Hd+z$ with $Hz=0$, the second residual
+contains an extra term $HFz$. Even in the noiseless case this term
+can change the ratio. Also, any component of $u_t$ orthogonal to
+$c_t$ drops out of~\eqref{eq:echo}. Agreement in amplitude alone
+cannot establish vector agreement.
+
+\subsection{The scalar rule actually tested}
+
+The filter state comprises angle and angular velocity. With
+$\Delta=\stat{dt}{0.005}$\,s, its matrices are
+\[
+ F=\begin{pmatrix}1&\Delta\\0&1\end{pmatrix},\qquad
+ H=\begin{pmatrix}1&0\end{pmatrix},\qquad HFH^+=\stat{lift}{1} .
+\]
+Thus $E_t=\nu_{t+1}^{\mathrm{hold}}/\nu_t$ on every trigger.
+Only one position channel enters the filter after initialization.
+For example, a joint angle and velocity change of
+$(\stat{dx}{1},\stat{dv}{10})$ in radians and radians per second gives $E_t=\stat{mixed}{1.05}$
+under the ideal assumptions apart from the minimum-norm restriction.
+A velocity change alone has $Hd=0$ and supplies no denominator at onset.
+
+We use $R=\sigma^2$, $\sigma=\stat{sd}{0.02}$\,rad, diagonal initial covariance
+$\operatorname{diag}(\stat{plo}{0.001},\stat{phi}{0.1})$ and process covariance
+$Q=\operatorname{diag}(\stat{qlo}{0.00001},\stat{qhi}{0.02})$. The commit rule is
+\begin{equation}\label{eq:band}
+ |E_t-1|\leq \min\left(\stat{bmax}{0.35},\max\left(\stat{bmin}{0.15},
+                   \frac{\stat{factor}{5}\sigma}{|\nu_t|}\right)\right).
+\end{equation}
+A commit adds $\nu_t$ to the held angle, leaves the velocity and
+covariance unchanged and recomputes the prediction for the next
+sample. The revised angle becomes the lagged report for $t$. Rejection
+leaves the held estimate in place. In either case the filter gates
+the current residual again. A large residual after rejection can
+start another hold. A large residual immediately after a commit
+leaves the prediction in place without starting another decision.
+
+\subsection{When the lagged estimate changes}
+
+Write $x_t,P_t$ for the filtered state and covariance. On a routine
+accepted update at $t+1$ with no pending decision, the RTS correction
+to $x_t$ is $P_tF^\top(P^-_{t+1})^{-1}(x_{t+1}-x^-_{t+1})$.
+Inserting the ordinary Kalman update cancels the predicted covariance.
+With $p$ denoting position and $v$ velocity this yields
+\[
+ \hat p_{t\mid t+1}=\hat p_t+
+ \frac{P_{pp,t}+\Delta P_{pv,t}}{P^-_{pp,t+1}+R}\nu_{t+1}.
+\]
+A new trigger leaves the preceding report unchanged. On resolution
+the report retains the raw hold or commit, even if the current update
+succeeds. Smoothed estimates never feed back into prediction. The
+last sample retains its online value.
+
+\section{Development and frozen evaluation}
+
+\paragraph{The original miss.}
+The first version, without routine smoothing, passed its fault comparisons but used the next sample only to resolve holds.
+Its clean development penalty against a Kalman filter with one-step
+RTS was \stat{devraw}{+37.11}\%, above the \stat{limit}{+10}\% ceiling. On routine motion the
+reference used information the original report discarded. We added
+routine smoothing to EP and to the persistence control before opening
+the locked recordings. The revised development penalty was \stat{devlag}{+8.97}\%.
+The revision reproduced \stat{inherited}{1890} inherited scores exactly. Development
+informed this choice and the revised comparison set. Only the later
+panel tests the frozen specification.
+
+\begin{table}[htbp]
+\centering
+\caption{Clean position RMSE at matched deadlines. Change is relative to
+the listed KF reference. The raw lag diagnoses the earlier failure.
+The online and smoothed outputs have separate pooled limits.}
+\label{tab:clean}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Panel & Output & KF reference & EP (rad) & KF (rad) & Change (\%) \\
+\midrule
+DEV & \texttt{EP\_online} & \texttt{KF} & 0.0234688 & 0.0213857 & +9.74 \\
+DEV & \texttt{EP\_Lag1\_raw} & \texttt{KF\_Lag1} & 0.0221218 & 0.0161348 & +37.11 \\
+DEV & \texttt{EP\_Lag1\_RTS} & \texttt{KF\_Lag1} & 0.0175814 & 0.0161348 & +8.97 \\
+LOCKED & \texttt{EP\_online} & \texttt{KF} & 0.0203362 & 0.0193860 & +4.90 \\
+LOCKED & \texttt{EP\_Lag1\_raw} & \texttt{KF\_Lag1} & 0.0196973 & 0.0146292 & +34.64 \\
+LOCKED & \texttt{EP\_Lag1\_RTS} & \texttt{KF\_Lag1} & 0.0153395 & 0.0146292 & +4.86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Recorded motion.}
+Development comprised \stat{traces}{3} traces from \stat{nfiles}{2} files, both arms
+of a double pendulum and a single pendulum. Seeds ran from \stat{ds}{2026} to \stat{de}{2030}.
+The locked panel used the first angle (\texttt{Theta1}) from each of
+\stat{windows}{6} distinct \href{https://github.com/dynamicslab/MultiArm-Pendulum}{MultiArm-Pendulum}
+free-swing recordings. We sampled $[\stat{start}{4},\stat{stop}{14})$\,s from each
+file's time origin at strides of \stat{dstride}{5} for double pendulums and
+\stat{tstride}{50} for triple pendulums. The preceding recorded angle and
+angular velocity initialized each locked run. We used no fitting or
+angle unwrapping. Each run scored all \stat{length}{2000} observations. The same
+\stat{nseeds}{5} seeds, \stat{ls}{3026} through \stat{le}{3030}, were reused across windows and scenarios.
+
+\paragraph{Synthetic disturbances.}
+The target is the recorded angle plus the prescribed state changes.
+These changes are additive edits to trajectories. They do not simulate
+a new mechanical response. Every observation includes independent
+Gaussian noise within a run with standard deviation $\sigma$. The clean
+condition has only this added noise. The step condition adds cumulative
+angle increments at the following zero-based sample indices, in radians,
+\[
+ (\stat{timea}{400},\stat{jumpa}{+1.4}),\quad (\stat{timeb}{900},\stat{jumpb}{-1.8}),\quad
+ (\stat{timec}{1440},\stat{jumpc}{+1.6}),\quad (\stat{timed}{1760},\stat{jumpd}{-1.5}).
+\]
+The spike-only condition \texttt{sp10} corrupts \stat{spike}{200} distinct samples
+with random signs and uniform magnitudes in $[\stat{low}{0.5},\stat{high}{2.5}]$\,rad.
+The same process accompanies steps in \texttt{sp10+jumps}, increasing
+to \stat{dense}{300} samples in \texttt{sp15+jumps}. Sampling excludes onsets
+and end margins but permits adjacency. In \texttt{burst2+jumps},
+\stat{pairs}{12} pairs each repeat a signed draw of magnitude in
+$[\stat{blow}{0.6},\stat{bhigh}{2.2}]$\,rad on consecutive samples. In
+\texttt{vel\_jumps+sp10}, each scheduled step of size $d$ becomes a
+ramp of slope $d/\stat{ramp}{0.2}$\,rad/s starting at zero displacement,
+with the lower spike count. All estimators receive the same data per run.
+
+\paragraph{Comparators.}
+Table~\ref{tab:pooled} distinguishes online reports from estimates with
+one sample of lookahead. The matched Huber smoother uses
+$R_{\mathrm{eff}}=R\max(1,|\nu|/(\stat{huberk}{1.345}\sqrt{S}))$ in the forward
+update and backward correction. The hybrid interacting multiple model
+uses a contaminated nominal likelihood, a high process variance mode
+and conditional smoothing across mode transitions. The online GLR
+tracks candidate onset times. The held \texttt{GLR\_Huber} compares a
+common shift to an isolated spike using
+\[
+ u_t^2/S_{t+1}^{\mathrm{hold}}-
+ (\nu_t-u_t)^2/\operatorname{Var}(\nu_t-u_t)>\tau ,
+\]
+where the variance includes the cross-covariance of the held residuals.
+It uses a Huber forward update. The hard gate skips large innovations.
+The online Student-$t$ and correntropy implementations appear as
+\texttt{RST17} and \texttt{MCC17}, respectively. The persistence controls use the next
+held NIS alone, with the same trigger, reset and refractory logic as EP.
+Their reports differ by routine smoothing. These are fixed implementations.
+The comparison neither optimizes each method separately nor matches
+execution time.
+
+\paragraph{Estimand and decision.}
+Each run contributes its root mean squared position error in radians.
+FAULT6 averages those errors over \stat{faults}{180} paired rows, weighting the
+\stat{ncases}{6} fault scenarios equally. The \stat{clean}{30} clean rows are separate.
+With $\bar e$ denoting an arithmetic mean of run errors, define
+\[
+ G(B)=100\left(1-\frac{\bar e_{\mathrm{EP}}}{\bar e_B}\right),
+ \qquad C=100\left(\frac{\bar e_{\mathrm{clean,EP}}}
+ {\bar e_{\mathrm{clean,KF}}}-1\right).
+\]
+Positive $G$ favors EP. Positive $C$ is a cost. The frozen protocol
+requires both pooled clean changes to stay at or below \stat{limit}{+10}\%.
+Each of the \stat{rivals}{12} fault comparisons requires its point estimate to reach
+the assigned \stat{floor}{30}\% or \stat{lowerfloor}{20}\% floor and its interval lower endpoint
+to exceed zero. We resampled whole paired rows with replacement for
+\stat{draws}{20000} draws at seed \stat{seed}{41026}, recomputing the ratio of means in each
+draw. The \stat{confidence}{95}\% percentile intervals are conditional on this
+panel, with no multiplicity adjustment. Reused windows, noise draws
+and schedules induce dependence across rows.
+
+\section{Results on the locked panel}
+
+\begin{table}[htbp]
+\centering
+\caption{FAULT6 comparisons. Floor, gains and interval endpoints are
+percentages. DEV gain uses development data. The remaining numerical
+columns give locked comparator RMSE in radians, EP gain and the paired
+\stat{confidence}{95}\% interval for that gain. Lag allows the next sample.}
+\label{tab:pooled}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Comparator & Timing & Floor & DEV gain & RMSE & Gain & Lower & Upper \\
+\midrule
+\texttt{KF\_Lag1} & Lag & 30 & 48.44 & 0.17646 & 46.2070 & 41.7732 & 50.2685 \\
+\texttt{Huber} & Online & 30 & 44.19 & 0.15410 & 38.4009 & 31.1633 & 44.8861 \\
+\texttt{Huber\_Lag1} & Lag & 30 & 40.53 & 0.14459 & 34.3501 & 26.4667 & 41.3576 \\
+\texttt{MCC17} & Online & 30 & 98.41 & 6.26358 & 98.4845 & 98.1869 & 98.7221 \\
+\texttt{RST17} & Online & 30 & 77.42 & 0.29604 & 67.9349 & 63.6532 & 71.5956 \\
+\texttt{Gate} & Online & 30 & 99.45 & 9.00149 & 98.9454 & 98.7470 & 99.1021 \\
+\texttt{GLR76} & Online & 30 & 76.82 & 0.38747 & 75.5011 & 73.0471 & 77.6462 \\
+\texttt{IMM88} & Online & 30 & 76.77 & 0.38682 & 75.4604 & 73.0019 & 77.6090 \\
+\texttt{IMM\_Huber} & Lag & 20 & 44.49 & 0.15493 & 38.7298 & 35.1417 & 42.1742 \\
+\texttt{GLR\_Huber} & Lag & 20 & 35.97 & 0.14697 & 35.4112 & 32.1194 & 38.6598 \\
+\texttt{Persist1} & Lag & 20 & 61.24 & 0.21511 & 55.8706 & 52.4302 & 59.0730 \\
+\texttt{Persist1\_RTS} & Lag & 20 & 61.06 & 0.21410 & 55.6637 & 52.1870 & 58.8860 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The smoothed EP report (\texttt{EP\_Lag1\_RTS}) achieved \stat{ep}{0.0949254}\,rad.
+The closest gated comparator, \texttt{Huber\_Lag1}, achieved \stat{hub}{0.1445934}\,rad.
+The gain of \stat{reduction}{34.3501}\% met the point requirement. Its lower endpoint
+of \stat{lo}{26.4667}\% falls below \stat{floor}{30}\%. The interval therefore leaves open smaller
+positive effects. Large losses of the hard gate and correntropy filter
+reflect their behavior on these particular steps. Severe downweighting
+can prevent recovery after a persistent displacement.
+
+\paragraph{Clean cost and reporting delay.}
+Table~\ref{tab:clean} separates the effects of routine smoothing from
+those of the decision rule. Smoothing reduced the locked clean lag
+penalty from \stat{lockraw}{+34.64}\% to \stat{lag}{+4.86}\%. On faults it changed the mean from
+\stat{raw}{0.0962715} to \stat{ep}{0.0949254}\,rad, a reduction of only \stat{smoothing}{1.40}\%. The online clean
+penalty was \stat{online}{+4.90}\%. Both pooled comparisons passed, but
+\texttt{DoubleDataFreeSwing\_3} alone incurred \stat{lagbad}{+11.34}\% at one-step lag
+and \stat{onlinebad}{+12.55}\% online. Both exceed \stat{limit}{+10}\%. The development trace
+\texttt{DP\_arm2} also exceeded both limits individually.
+
+\paragraph{Variation across recordings and seeds.}
+Leaving out each recording in turn preserved the performance criteria
+in \stat{loto}{6}/\stat{windows}{6} subsets. The smallest margin above a point floor
+was \stat{worst}{3.84} percentage points. For the Huber comparison, exploratory
+resampling of whole trajectories gave an interval from \stat{trajectorylo}{32.51}\%
+to \stat{trajectoryhi}{35.92}\%. Resampling seeds instead gave \stat{seedlo}{27.64}\% to \stat{seedhi}{42.35}\%.
+Each resampling scheme fixes the other axis. Neither estimates the
+uncertainty of transfer to a new instrument.
+
+\subsection{What changes the conclusion?}
+
+\begin{table}[htbp]
+\centering
+\caption{Scenario sensitivity. Errors in radians refer to the named
+scenario alone. Best rival is the
+lowest-error gated comparator. The final column gives the pooled gain
+over lagged Huber after removing the named scenario.}
+\label{tab:slices}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+Omitted scenario & EP & Huber lag & Best rival & Rival RMSE & Gain left (\%) \\
+\midrule
+\texttt{sp10} & 0.10123 & 0.02608 & \texttt{RST17} & 0.02036 & 44.34 \\
+\texttt{jumps} & 0.01537 & 0.19909 & \texttt{Persist1\_RTS} & 0.01548 & 17.10 \\
+\texttt{sp10+jumps} & 0.09410 & 0.20422 & \texttt{GLR\_Huber} & 0.15684 & 28.32 \\
+\texttt{sp15+jumps} & 0.10240 & 0.20512 & \texttt{Huber\_Lag1} & 0.20512 & 29.48 \\
+\texttt{burst2+jumps} & 0.16173 & 0.20005 & \texttt{KF\_Lag1} & 0.10845 & 38.90 \\
+\texttt{vel\_jumps+sp10} & 0.09473 & 0.03299 & \texttt{Huber\_Lag1} & 0.03299 & 43.11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+EP had the smallest error among all frozen outputs on \stat{wins}{3} scenarios,
+namely steps alone and steps with either density of randomly
+placed spikes. Removing any one of these scenarios brings the gain
+over lagged Huber below \stat{floor}{30}\% (Table~\ref{tab:slices}). This
+post hoc calculation keeps the remaining scenarios equally weighted.
+It shows why stability to removing recordings does little to address
+uncertainty about the prevalence of faults.
+
+\begin{table}[htbp]
+\centering
+\caption{Locked event counts and conditional echo summaries. Scored
+means a trigger yielded a ratio at that event. Accepted means a commit.
+Burst starts also contribute to spike samples. A dash denotes an empty
+set of scores. IQR is the interquartile range.}
+\label{tab:events}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Event & Injected & Scored & Accepted & Median & IQR \\
+\midrule
+Position step & 480 & 474 & 462 & 0.99920 & 0.02903 \\
+Spike sample & 27720 & 27009 & 705 & 0.00138 & 0.04795 \\
+Burst start & 360 & 360 & 360 & 0.99522 & 0.02057 \\
+Velocity onset & 120 & 0 & 0 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A burst can be indistinguishable from a step.}
+A persistent angle step and two consecutive equal sensor errors can
+produce identical observations through the reporting deadline.
+Any decision based on that prefix must treat the two histories alike.
+The first distinguishing observation arrives too late. EP falsely
+accepted \stat{false}{360}/\stat{bursts}{360} burst starts in \texttt{burst2+jumps}
+(Table~\ref{tab:events}) and lost to the ordinary lagged KF and
+the hybrid interacting model.
+
+\paragraph{Velocity has no instantaneous position signature.}
+EP scored \stat{detected}{0}/\stat{vel}{120} velocity onsets in \texttt{vel\_jumps+sp10}.
+None was detected at onset. This count says nothing about subsequent
+recognition of the ramp. The scenario also contains spikes, so its
+error cannot isolate velocity tracking.
+
+\paragraph{Spikes alone favor robust updates.}
+On \texttt{sp10}, EP scored \stat{spikeep}{0.10123}\,rad against \stat{spikerst}{0.02036} for
+\texttt{RST17} and \stat{spikehub}{0.02608} for \texttt{Huber\_Lag1}. Among
+\stat{spikes}{6000} injected spike samples, \stat{adjacent}{612} were immediately followed
+by a spike. All \stat{accepted}{108} accepted spike labels belonged to this
+subset. Proposition~\ref{prop:ideal} assumes an isolated disturbance.
+
+\section{Which part of the rule mattered?}
+
+\begin{table}[htbp]
+\centering
+\caption{Locked FAULT6 error with common hold and smoothing logic.
+Reductions use unsigned persistence (\texttt{Persist1\_RTS}) as the
+reference. The intermediate rules are exploratory.}
+\label{tab:rules}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Decision rule & Status & RMSE (rad) & Reduction (\%) \\
+\midrule
+Next NIS above threshold & Frozen & 0.2141032 & 0.00 \\
+Next NIS and same sign & Post hoc & 0.1658647 & 22.53 \\
+Magnitude match & Post hoc & 0.1138156 & 46.84 \\
+Signed amplitude match & Frozen & 0.0949254 & 55.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Sign and magnitude.}
+The Sol 6.2 High adversarial review varied only how a pending trigger resolves
+(Table~\ref{tab:rules}). Let $L_P,L_S,L_M,L_E$ be the row errors in
+order. The sign-only modification retains the next NIS test. Magnitude
+matching replaces that test with~\eqref{eq:band} applied to $|E_t|$.
+Adding sign first saves $L_P-L_S$, while adding it last saves $L_M-L_E$.
+Averaging these marginal changes and dividing by $L_P-L_E$ assigns
+\stat{sign}{28.16}\% of the \stat{total}{0.11918}\,rad improvement to sign agreement and \stat{mag}{71.84}\% to
+magnitude matching. The split depends on these post hoc rules and
+the scenario weights. Crediting the entire improvement to sign would
+confound the two changes.
+
+\paragraph{Does the GLR comparison depend on smoothing?}
+The frozen \texttt{GLR\_Huber} used the next observation to decide on
+a reset but omitted routine smoothing. The independent Neon Medium review
+added routine RTS in a post hoc \texttt{GLR\_Huber\_RTS} control.
+With nominal $R$ in the smoother and Huber variance in the forward
+update, the EP gain remained \stat{nominal}{+34.685}\%. Sol repeated the check with
+$R_{\mathrm{eff}}$ in both places and obtained \stat{effective}{+34.885}\%.
+These diagnostics address the smoothing asymmetry. A comparison
+against a separately tuned, fully Gaussian held GLR with matched
+routine smoothing remains open.
+
+\paragraph{Reproducibility and scope.}
+The apparatus tested isolated disturbances in \stat{trials}{200} synthetic trials
+per class and the timing of \stat{tracks}{20} outputs on \stat{prefixes}{80} prefixes.
+The independent replay recovered all \stat{scores}{4200} RMSEs from \stat{runs}{210} locked
+runs and reproduced the recorded event summaries. All \stat{gates}{16} frozen
+checks passed. Both numerical reviews returned
+\texttt{CONFIRM\_WITH\_CAVEATS}. They replayed the frozen implementations
+and checked selected calculations independently. The evidence class
+is \texttt{CONDITIONAL\_INDEPENDENT\_CHANNELS}. Repeating an injected
+fault on a recorded path supplies no independent observation of a
+natural fault.
+
+\section{Conclusion}
+
+One more reading helped when a displacement persisted and the competing
+sensor faults were usually brief. Magnitude matching accounted for most of
+the improvement over unsigned persistence. Routine smoothing chiefly
+recovered clean accuracy. A deployment decision needs estimates of
+burst frequency and the cost of missing a step, together with a
+per-recording tolerance for clean degradation.
+
+The empirical result covers only the scalar ratio. Testing
+$HFH^+\ne I$ on multichannel hardware would require comparing
+propagated and identity signatures with the same trigger, delay and
+smoother, including disturbances in the null space of the sensor.
+The present algebraic control cannot establish that performance.
+Because this frozen study evaluates only the scalar \texttt{Theta1}
+regime ($HFH^+=\stat{lift}{1}$), multivariate coupling and
+scale-invariance remain outside its locked scope. A subsequent
+multivariate development study verified exact
+$S_{t+1}^{-1}$-whitened unit-invariance and \stat{multiclean}{-0.0069}\%
+clean lag-1 overhead, while showing that a 9-branch Rao--Blackwellized
+Gaussian-sum filter approaches the genie floor at
+\stat{multicost}{9.7}$\times$ higher compute.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,556 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+
+\DeclareMathOperator{\Div}{div}
+\newcommand{\pair}[2]{(#1(#2)-#1(s))[#2-s]}
+\title{A negative pairing for regularized glacier surface motion\\
+and a small-slope diffusion bound}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Horizontal convergence can occur on a perfectly flat part of an ice surface.
+There a short ripple gives a negative quadratic contribution to the
+surface-motion pairing, while the shallow-ice correction is quartic.
+On every bed constant on a ball this defeats every allowed choice of
+regularization parameters in Bueler's inequality (4.8). The implication
+for his Conjecture 4.2 assumes Conjecture 3.2 at $r=4$.
+A weighted diffusion estimate allows different footprints and steeper
+interiors subject to margin and strain bounds. A separate modification
+on fixed old ice gives a unique solution for one step.
+\end{abstract}
+
+\section{The inequality}
+Use the normalization of \cite{B}, with horizontal dimension $d=2$
+(or a section with $d=1$), vertical index 3, symmetric gradient $D$,
+$p=4/3$, $\mu_0>0$, $g_0=\rho g>0$, and
+\[
+ S(E)=2\nu(E)E,\qquad \nu(E)=\nu_p(|E|^2+\mu_0)^{(p-2)/2},
+ \qquad \eta=\nu(0).
+\]
+For $b\in C^1(\overline\Omega)$ take $K=\{s\in W^{1,4}(\Omega):
+s\ge b,\ s=b\text{ on }\partial\Omega\}$. In $\Lambda=\{b<z<s\}$
+the no-slip velocity $u=(U,u_3)$ belongs to the solenoidal bed-zero
+space $V\subset W^{1,p}$ and satisfies
+$\int_\Lambda S(Du):D\phi+g_0\phi_3=0$ for $\phi\in V$.
+For unrestricted bed-zero tests subtract $\pi\Div\phi$ in the integrand.
+The top traction vanishes. Integrating $\Div(\omega u)$, with zero velocity
+on bare ground, gives
+\begin{align*}
+ \Phi(s)[\omega]&=-\int u|_s\cdot(-\nabla s,1)\omega
+ =-\int q(s)\cdot\nabla\omega,\qquad q(s)=\int_b^s U\,dz,\\
+ \Phi^\eps(s)[\omega]&=(1-\eps)\Phi(s)[\omega]
+ +\eps\Gamma\eta_0^5\int|\nabla s|^2\nabla s\cdot\nabla\omega,\qquad \Gamma>0.
+\end{align*}
+\begin{theorem}\label{bad}
+If $b$ is constant on an open ball, for every $0<\eps<1$ and every
+finite $\eta_0>0$ there exist $s,\sigma\in K$ with
+$\pair{\Phi^\eps}{\sigma}<0$.
+\end{theorem}
+Theorem~\ref{bad} needs no conjecture. If Conjecture 3.2 of \cite{B}
+holds at $r=4$, Conjecture 4.2 is therefore false on these beds for $d=2$.
+The section $d=1$ gives the analogous obstruction.
+Bueler already exhibited a zero unregularized pairing
+\cite[Proposition B.1]{B} and adverse coarse-grid samples
+\cite[Appendix C]{B}. Our two icy surfaces do not test an inequality
+restricted to comparison against bare bed. The result here concerns the continuum
+for all parameter choices. For a negative pairing $J$, adding the mass
+operator to $\Delta t\,\Phi^\eps$ still violates monotonicity on this
+pair when $\Delta t>\norm{\sigma-s}_2^2/(-J)$. Neither existence
+nor uniqueness of an implicit step is decided.
+
+\section{Estimates independent of the footprint}
+On a horizontal bed at zero extend thickness $H$ by zero with
+$\operatorname{Lip}H\le10^{-6}$. Extend fields by zero below the bed
+in the open subgraph. Compact subsets miss the contact edge, so the
+zero trace suffices. Vertical integration gives
+$\norm{v/H}_q\le\norm{\partial_z v}_q$ on wet columns and
+$\norm{v|_H}_2\le\sqrt{\sup H}\norm{\partial_zv}_2$. We use
+\[
+ \norm{\nabla v}_q\le K_q\norm{Dv}_q,\quad
+ K_2=32,\quad K_{4/3}=K_8=10^6,\qquad
+ \Div Bf=f,\quad \norm{\nabla Bf}_q\le B_q\norm f_q,
+ \quad B_2=2,\ B_{8/7}=10^6.
+\]
+Here $Bf$ vanishes at the bed. To see the constants, the Hilbert
+transform $T$ has norm $N_2=1$ and
+$(Tf)^2=f^2+2T(fTf)$ by squaring $f+iTf$ for real Schwartz data.
+Thus $N_{2q}\le N_q+\sqrt{1+N_q^2}$, giving $N_8<6$.
+Average directional transforms weighted by the corresponding direction
+component and divide by its mean absolute value ($\ge1/2$).
+By duality each Riesz transform has norm at most 14 at
+$8,8/7,4,4/3$ in dimensions at most three.
+
+Above a flat half-space reflect from depths $z,2z$ with tangential
+coefficients $3,-2$ and normal coefficients $-3,4$. Traces match
+and the symmetric gradient costs a factor at most $1+3+8=12$.
+The identity $\Delta v_i=2\partial_j(Dv)_{ij}-\partial_i\operatorname{tr}Dv$
+reconstructs the gradient by double Riesz transforms at cost
+$81\cdot14^2$. At 2 use $\sqrt3$ on arbitrary symmetric tensors,
+including shear errors. At unit frequency $e_1$ the only column is
+$2Ee_1-\operatorname{tr}(E)e_1$. Its squared first entry costs at most
+three times the diagonal square sum, and the rest costs twice the
+off-diagonal square sum. Thus for $\delta=\operatorname{Lip}H\le10^{-6}$,
+$12\sqrt3(1+\delta)/(1-12\sqrt3\delta)<32$.
+Flatten by $z=y+H(x)$. The extra symmetric gradient has norm at most
+$\operatorname{Lip}H$ times the flat gradient. Since
+$12\cdot81\cdot14^2\,10^{-6}<1/4$, geometric inversion followed by
+undoing the shear gives $K_q$. The construction extends by approximation.
+When $Dv$ also lies in $L^2$ or $L^8$, the two series agree in distributions,
+giving the corresponding upgrade from $W^{1,p}$.
+
+Extend $f$ by zero and solve $(\partial_z+|D_x|)w=f$ forward from below.
+Put $Bf=(R_x w,w)$ with horizontal Riesz multiplier $-i\xi_h/|\xi_h|$.
+Each derivative of $w$ has multiplier
+$i\xi_j(|\xi_h|-i\xi_3)/|\xi|^2$.
+Expanding $|\xi_h|$ gives the bound
+$9\cdot14^3(1+2\cdot14)<10^6$ and Plancherel gives $\sqrt2$ at 2.
+Restriction to the ice proves the assertion even for disconnected support.
+These arguments apply also to a layer of bounded height.
+On bounded Lipschitz ice domains minimize the integral of
+$(2\nu_p/p)(|Dv|^2+\mu_0)^{p/2}+g_0v_3$ on $V$.
+Coercivity, weak lower semicontinuity by convexity and strict convexity
+give the unique velocity. The same lift works at $4/3$ by the Riesz
+bound above. On bounded caps the residual acting on $Bf$ is bounded
+for $f\in L^{4/3}$ by stress growth and vertical integration. It gives
+a unique $L^4$ pressure by duality since the residual vanishes on
+$v-B\operatorname{div}v$. The quadratic analogue works in the infinite
+layer. Applying the weak residual to $B$ recovers the $L^2$ pressure
+for energy solutions with gradient-bounded loading.
+
+\section{A ripple on a flat converging patch}
+Assume $Du$ bounded, $s=h>0$ on a patch $P$ above the zero bed,
+$(u,\pi)\in W^{2,4}\times W^{1,4}$ locally up to $P$ and
+$\Div_h U(x_0,h)<0$ there. We use $1/4$-H\"older control from
+$W^{1,4}$ in dimension at most three. It follows by local reflection
+and bounding the deviation from a ball average by integrating the
+gradient against $C|x-y|^{1-(d+1)}$ and applying H\"older.
+
+\paragraph{Shape variation.}
+For $\omega\in C_c^\infty(P)$ put $V_0=\omega(x)\chi(z)e_3$ with
+$\chi=1$ near the top and supported in a regular collar.
+The map $T_t=I+tV_0$ transports solenoidal fields by
+$P_t v=(DT_t v/\det DT_t)\circ T_t^{-1}$. Change of variables against
+gradients proves this assertion. The graph normal flux is unchanged
+pointwise by the last row formula. Write $d_t=P_t^{-1}u_t-u$ for the
+solution on the perturbed surface pulled back. The change of $\Phi$
+tested on $\omega$ is exactly $-\int_P(d_t)_3\omega$.
+Let $R_t(\phi)$ be the weak residual on the new domain at $P_tu$
+tested on $P_t\phi$. It is $O(t)\norm{\phi}_{W^{1,1}}$ by the collar
+bounds. The least eigenvalue of $DS(E)$ is at least $2(p-1)\nu(E)$.
+Testing the subtracted equations with $P_t d_t$ therefore gives, for
+$y=|D(P_t d_t)|\circ T_t$,
+\[
+ I=\int\min(y^2,y^p)\le Ct\norm{d_t}_{W^{1,p}}
+ \le Ct\norm y_p\le Ct(I^{1/2}+I^{1/p}).
+\]
+Here the $O(t)$ shear error is absorbed by the gradient estimate.
+For small $t>0$, $I>1$ is impossible, so $I=O(t^2)$.
+Consequently $d_t/t$ has weak subsequential limits $\widehat w$
+in $W^{1,p}$. On $y\le1$ the transported strains divided by $t$
+are bounded in $L^2$, and on $y>1$ their $L^1$ mass tends to zero.
+Thus $D\widehat w\in L^2$ and $\widehat w\in H^1$.
+
+For $\phi\in V\cap H^1$ the stress increment on $y>1$ is bounded by
+$Cy^{p-1}$. After division by $t$ its integral against the test strain
+is at most $Ct^{2/p'-1}|\{y>1\}|^{1/p-1/2}o(1)=o(1)$ by absolute
+continuity of the squared test integral. Elsewhere the averaged
+derivative converges against that strain strongly in $L^2$ by boundedness
+and convergence in measure. Hence
+$A(\widehat w,\phi)=-R'_0(\phi)$ with
+$A(v,\phi)=\int DS(Du)[Dv]:D\phi$ symmetric and coercive.
+Uniqueness yields the full limit, including the tested vertical trace.
+
+Set $B_0v=V_0\cdot\nabla v-v\cdot\nabla V_0+(\Div V_0)v$.
+The Eulerian derivative of $P_tv$ is $-B_0v$.
+Differentiating the residual, the test variation vanishes by the weak
+equation since $B_0\phi$ is solenoidal. Zero top traction leaves only
+the horizontal stress block $\Sigma$ of $S(Du)-\pi I$. Thus
+\[
+ u'=\widehat w-B_0u,\qquad
+ A(u',\phi)=-\ell(\phi),\qquad
+ \ell(\phi)=\int_P\omega(\Sigma:\nabla_h\phi_h+g_0\phi_3).
+\]
+For smooth local tests this follows by grouping domain transport as
+the divergence of $V_0$ times the integrand, with the product inside
+the divergence. Extend by shifting down and mollifying locally.
+Indeed for a collar lifting $F$ of an entry of $\omega\Sigma$,
+$\int_P F\partial_i\phi_j=\int(\partial_zF\partial_i\phi_j-
+\partial_iF\partial_z\phi_j)$, proving continuity.
+Since $(B_0u)_3=-\Div_h(\omega U)$ at the top, integration by parts yields
+\[
+ \lim_{t\downarrow0} t^{-2}\pair{\Phi}{s+t\omega}
+ =Q(\omega)=\tfrac12\int_P\omega^2\Div_hU-\int_P\omega u'_3.
+\]
+
+\paragraph{Short wavelengths.}
+Diagonalize $D_0=Du(x_0,h)$ in horizontal directions (vertical shear
+vanishes by traction). Write its eigenvalues as $d_i$ and take
+$\omega=a(x)\cos(kx_1)$ with nonzero smooth $a$ supported within
+radius $\rho$ of $x_0$. Lifting $\omega\Sigma$ by its actual stress
+times $\omega\chi(z)e^{k(z-h)}$ costs at most
+$C\sqrt k\norm a_2+C_a$ in $H^1$ by vertical integration.
+Thus $\norm{u'}_{H^1}\le C\sqrt k\norm a_2+C_a$.
+Put
+\[
+ r=1-\frac{(2-p)(d_1-d_3)^2}{2(|D_0|^2+\mu_0)}\in[p-1,1],
+ \quad c=\sqrt r,\quad q=\sqrt{1-r},\quad \eta_2=\nu(D_0).
+\]
+\[
+ G(y)=-\frac{e^{cy}}{2c\eta_2}\left(\cos qy-c\frac{\sin qy}{q}\right)
+\]
+with the continuous limit at $q=0$. Then
+$G''''+(2-4r)G''+G=0$, $G'(0)=G''(0)+G(0)=0$ and
+$G'''(0)=1/\eta_2$. Let
+$\psi=k^{-2}a\chi G(k(z-h))\sin(kx_1)$ and
+$v=e_1\partial_z\psi-e_3\partial_1\psi$.
+Its horizontal trace vanishes, so $|\ell(v)|\le C_a/k$.
+
+For detail, the leading strain has $E_{11}=-E_{33}=aG'\cos(kx_1)$
+and $2E_{13}=a(G''+G)\sin(kx_1)$. Subtract a scalar pressure from
+$DS(D_0)[E]$ to obtain stress with entries $33,11,13$ respectively
+\[
+ a\eta_2(G'''+(1-4r)G')\cos(kx_1),\quad
+ a\eta_2(G'''+G')\cos(kx_1),\quad a\eta_2(G''+G)\sin(kx_1).
+\]
+The other off-diagonals vanish. The order $k$ divergence cancels by
+the ODE and the top traction is $\omega e_3$. The remaining divergence
+is bounded by $C_a e^{ck(z-h)/2}$, costing $C_a/k$ in gradient dual
+norm by vertical integration. The discarded strain costs $C_a k^{-3/2}$
+in $L^2$. Coefficient variation is bounded by
+$C(\rho^{1/4}+|z-h|^{1/4})$. Hence
+\[
+ \left|A(v,\phi)-\int_P\omega\phi_3\right|
+ \le(C\rho^{1/4}\norm a_2 k^{-1/2}+C_a k^{-3/4})\norm\phi_{H^1}.
+\]
+Test with $u'$ and use symmetry and $A(u',v)=-\ell(v)$.
+Averaging the squared cosine gives
+$\limsup Q\le\tfrac14\int a^2\Div_h U+C\rho^{1/4}\norm a_2^2$.
+Choose $\rho$ small, then fix $k$ large. Now $Q<0$ and
+\[
+ \pair{\Phi^\eps}{s+t\omega}
+ =t^2((1-\eps)Q+o(1))+\eps\Gamma\eta_0^5t^4\int|\nabla\omega|^4<0
+\]
+for small positive $t$. The surface remains admissible. Zero base
+slope throughout the support is essential to the fourth power.
+
+
+\section{Constructing the patch}
+\paragraph{From a slab to a finite cap.}
+First take linear viscosity $\eta$. Against solenoidal tests,
+$\int_\Lambda\phi_3=\int(s-1)\phi\cdot n_s$ by integration of
+$\Div((z-1)\phi)$, where $n_s=(-\nabla s,1)$.
+For a unit slab with normal load $-g_0 f$, the horizontal surface
+divergence has Fourier multiplier
+\[
+ T(k)=\frac{g_0}{2\eta}\frac{k^2}{\cosh^2 k+k^2},\qquad k=|\xi|.
+\]
+Indeed the stream function $Az\sinh kz+B(\sinh kz-kz\cosh kz)$
+meets no slip. Zero shear gives
+$B=A(\cosh k+k\sinh k)/(k^2\cosh k)$ and at the top
+$\eta(\psi'''-3k^2\psi')/k=-g_0\widehat f$, giving the formula.
+The real Schwartz kernel is nonzero with integral zero. It is negative
+somewhere away from zero. Choose a smooth nonnegative unit bump $f$
+near zero so the convolution is negative on a patch away from the bump.
+
+Raise the top to $1+\zeta f$. On the infinite layer pull back the
+surface loading by the flux-preserving map above. The load is exactly
+$\zeta$ times the flat load and the bilinear form changes by $O(\zeta)$
+in $H^1$ operator norm. Coercivity and subtraction give an $O(\zeta^2)$
+error from the scaled linear response in $H^1$.
+Thus $-\int\nabla\beta\cdot U|_1<0$ for a fixed nonnegative nonzero
+smooth test supported on that patch and small $\zeta>0$.
+Keep the slope below $10^{-7}$.
+
+Outside radius $R$ taper smoothly to zero in fixed width by integrating
+a smooth ramp from zero to $10^{-7}$, constant near the ends, rescaled
+to give unit drop. The final angle is $\theta=\arctan(10^{-7})$.
+The load norm is $O((1+R)^{(d-1)/2})$ by the trace bound on the taper,
+so the squared velocity and hydrostatically shifted pressure norms
+in $H^1\times L^2$ are $O((1+R)^{d-1})$.
+Let $E(j)$ be the squared difference norm from the infinite solution
+inside radius $j$. Cut off that difference between $j$ and $j+1\le R$
+with derivative bounded by 2. The mixed residual and divergence defect
+are bounded in gradient dual norm and $L^2$, respectively, by
+$C(E(j+1)-E(j))^{1/2}$, since only cutoff derivatives remain.
+Subtract the divergence lift, test with the solenoidal remainder and
+recover pressure by the lift. Thus $E(j)\le C(E(j+1)-E(j))$ uniformly.
+Iteration beats the polynomial growth. Fix finite $R$ retaining the
+strict averaged sign.
+
+\paragraph{Regularity at the ice edge.}
+Return to the body force. For the fixed domain we need the bounded
+linear inverse from $L^4$ to $W^{2,4}\times W^{1,4}$ with homogeneous
+data. Divide force and pressure by $\eta$. The faces have types 0
+and 3 in \cite{MR,MR2}, with a smooth transverse closed edge and no
+vertices. For clarity we check the full edge gap. The axial mixed mode
+has first exponent $\pi/(2\theta)$. For planar velocity of degree
+$\lambda$ let $a,b$ be radial and angular amplitudes and $c,d_0$ shear
+and angular normal stress amplitudes of degree $\lambda-1$.
+Polar equilibrium and incompressibility give
+\[
+ a'=c-(\lambda-1)b,\quad b'=-(\lambda+1)a,\quad
+ c'=-4\lambda^2a-(\lambda-1)d_0,\quad d_0'=-(\lambda+1)c .
+\]
+Starting with zero velocities, the stress transfer matrix, with
+$C=\cos(\lambda\theta), S=\sin(\lambda\theta)$, is
+\[
+ \begin{pmatrix}C\cos\theta-\lambda S\sin\theta&-(\lambda-1)C\sin\theta\\
+ -(\lambda+1)C\sin\theta&C\cos\theta+\lambda S\sin\theta\end{pmatrix}.
+\]
+Each entry satisfies the product of the two second-order oscillators
+of frequencies $\lambda\pm1$ and matches the first four initial data.
+Its determinant $C^2-\lambda^2\sin^2\theta$ includes $\lambda=0,1$.
+For $0\le\Re\lambda\le3/2$, $\theta\le\pi/8$, the negative sign in
+$C=\pm\lambda\sin\theta$ contradicts real parts. The positive sign
+forces zero imaginary part, then $\cos(3\theta/2)>3\sin\theta/2$
+excludes it. The strict gap persists slightly beyond $3/2$.
+Thus the odd type sum in \cite[eq.~(5.3)]{MR} gives $\mu>3/2$.
+In \cite[Theorem 3.2]{MR2} with zero weights,
+$\max(2-\mu,0)<2/s<2$ at $s=4$, the vertex condition is empty
+and the compatibility lift is zero. The bed excludes rigid motions
+and the free face fixes pressure. Closed graph gives boundedness.
+
+For a section revolve about an exterior vertical axis, radius $r>0$
+bounded away from zero, taking plane velocities $(a,w)$ and no swirl.
+Divergence becomes $a/r$, and the extra negative Laplacian terms are
+$-\partial_r(a,w)/r+(a/r^2,0)$. Traction is unchanged. Angular
+averaging tests and using $r$ times their averages in the plane
+equation gives the weak form with additional stress correction
+$+\nabla g$, $g=-a/r$. Apply the same theorem first at $s=2$, then 4.
+The weighted divergence requirement follows by integrating angularly
+from the bed to control $a$ divided by edge distance in $L^s$ by
+$\nabla a$. After the first step the plane first derivatives are in
+$W^{1,2}$, hence $L^4$ by reflection and
+$\int|f|^4\le4\norm f_2^2\norm{\partial_1 f}_2\norm{\partial_2 f}_2$
+on compact pieces (integrate derivatives of $f^2$ in both directions).
+Restrict back in product coordinates.
+
+\paragraph{Glen scaling.}
+For $f_0=-g_0e_3$ set $h_*=\nu(\lambda Dv)/\eta$,
+$\tau=2\eta Dv-PI$. Solve
+$-\Div\tau=f_0/h_*+\tau\nabla\log h_*$ with zero traction by evaluating
+the right side at the preceding iterate. In a unit ball around the
+linear pair the change from $f_0$ and its Lipschitz constant in $L^4$
+are $O(\lambda^2)$ since
+$\nabla\log h_*=(p-2)\lambda^2 Dv:\nabla Dv/(\mu_0+\lambda^2|Dv|^2)$
+and $Dv,P$ are bounded. Contraction gives a solution of
+$-\Div(h_*\tau)=f_0$ preserving the averaged sign. Continuity gives
+strict convergence at a point. Scale lengths by $\lambda$, velocities
+by $\lambda^2$ and pressure $h_*P$ by $\lambda$. This solves the original
+law with unchanged gravity, scaling divergence by $\lambda$.
+Fit this copy in the ball and set $s=b$ elsewhere. The ripple argument
+now proves Theorem~\ref{bad}.
+
+\section{A restricted diffusion repair}
+\begin{theorem}
+On a constant horizontal bed in a map contained in a cube of side $L$,
+take two Lipschitz ice domains, possibly with different footprints,
+allowing an empty endpoint. Suppose $|Du_i|\le M$, thicknesses at most
+$h_mL$ with $0<h_m\le1$, and zero-extended thickness slopes at most
+$s_0\le m/10^6$, where
+\[
+ m=\tfrac13(1+M^2/\mu_0)^{-1/3},\qquad G=g_0 L/(2\eta).
+\]
+Adding $\delta\int\nabla s\cdot\nabla\omega$ to $\Phi^\eps(s)[\omega]$
+with $\delta\ge(1-\eps)L^2\,10^{23}h_m(M+h_mG)/m$
+gives a difference pairing at least
+$\eps\Gamma\eta_0^5\norm{\nabla(s_1-s_2)}_4^4/4$.
+\end{theorem}
+\begin{proof}
+Divide lengths and velocities by $L$, pressures and stresses by $2\eta$.
+Extend the radial magnitude of $A=S/(2\eta)$ beyond $M$ linearly
+with slope $m$. Its tangential and radial derivatives are between
+$m$ and 1 and endpoint equations are unchanged. Zero strain gives
+zero flux directly. Write $H=\max(H_1,H_2)$ for normalized thicknesses,
+$N=\norm{\nabla(H_1-H_2)}_2$. By the gradient upgrade and testing the
+pressure with the divergence lift at $8/7$,
+\[
+ \norm{\nabla u_i}_8+\norm{u_i/H_i}_8+\norm{\pi_i}_8
+ \le4\cdot10^6 h_m^{1/8}(M+h_mG).
+\]
+Indeed the volume is at most $h_m$ and vertical integration costs at
+most $h_m$ for gravity.
+
+On the common columns $0<z<H$ put $a=H-H_i$, $r=a/H$,
+$t=H-z$. Let $\chi(r)$ decrease linearly from 1 at $1/16$ to 0
+at $1/8$, constant outside. For $r<1/8$ map to endpoint $i$ by
+\[
+ T=(x,z-V),\quad V=(1-2t/H)_+\mathop{\mathrm{avg}}_{|y|<1}a(x+ty),
+ \quad B_t=\mathop{\mathrm{avg}}_{|y|<1}|\nabla a(x+ty)|,\quad
+ B_*=r+B_t+\int_0^1 B_{ut}\,du .
+\]
+The average differs from $a$ by at most $t\int_0^1 B_{ut}\,du$.
+Differentiating gives $|\nabla V|\le10B_*$ and $|\nabla V|\le1/2$
+using $\operatorname{Lip}a\le2s_0$ and the cutoff derivative
+$\le(2+4s_0)/H$. Hence $1/2\le J=\det DT\le3/2$,
+$\norm{DT^{-1}}\le2$, $\norm{DT^{-1}-I}\le20B_*$,
+$H|\nabla\chi|\le48s_0$. Moreover
+$\norm{HB_*}_{8/3}\le10h_m^{3/8}N$.
+Indeed $\norm a_2\le N$ by line integration and $\norm a_4\le2N$
+by the plane inequality above or the section supremum bound.
+Translations give $\norm{B_t}_2\le N$ and
+$\norm{B_t}_\infty\le t^{-d/2}N$. Integrate $t^{-d/3}$ over $(0,1)$,
+then $u^{-d/8}$ for the averaged term, using $H\le h_m$.
+
+Set $v_i=\chi\widetilde u_i$, $P_i=\chi\widetilde\pi_i$, tildes
+denoting composition with $T$, with zero elsewhere. These fields
+transfer across the cutoff by zero trace. Cutting off additionally
+at $H<\tau$ costs at most $2s_0|v_i|/H$ in the transition strip,
+which tends to zero in $L^2$. This justifies tests even on the union.
+With $R=10^{15}h_m^{1/2}(M+h_mG)N$ we have
+\begin{align*}
+ \norm{H\Div v_i}_2&\le R,\quad
+ \left\|q_i-\int_0^H(v_i)_h\,dz\right\|_2\le\sqrt{h_m}R,\\
+ \left|\int A(Dv_i):D\psi-P_i\Div\psi+G\psi_3\right|
+ &\le R\norm{\nabla\psi/H}_2 .
+\end{align*}
+To check this, let $F=h_mG+|\widetilde{\nabla u_i}|+
+|\widetilde\pi_i|+|\widetilde{u_i/H_i}|$, retaining only gravity
+off the mapped set. Then $\norm F_8\le10^7h_m^{1/8}(M+h_mG)$.
+The product rule and $1-\chi\le16r$ bound divergence by $200B_*F$.
+Pull back the original test $(\chi\psi)\circ T^{-1}$.
+Its stress contraction uses $J(\chi\nabla\psi+\psi\otimes\nabla\chi)DT^{-1}$.
+The bounds above and the Lipschitz stress give error at most
+$10^4 B_*F(|\nabla\psi|+|\psi|/H)$, including bare columns.
+Use H\"older on $HB_*F$ and vertical integration on $\psi/H^2$.
+For flux the integrand difference is $(J-\chi)\widetilde U_i$,
+bounded by $26HB_*F$. Off the mapped set use $H\le8a$ on the
+original column and the same H\"older estimate. Column integration
+costs $\sqrt{h_m}$.
+
+Write $v=v_1-v_2$, $P=P_1-P_2$, $R_0=2R$ and
+$(X,Y,Z)=(\norm{H\nabla v}_2,\norm{HP}_2,\norm{HDv}_2)$.
+Apply the gradient estimate to $Hv$ and use $\norm v_2\le X$ to get
+$X\le32Z+33s_0X$, hence $X\le64Z$ after absorption.
+Testing the difference with $H B(HP)$ gives
+$Y^2\le2(1+s_0)(X+R_0)Y+2s_0Y^2$, so $Y\le4(X+R_0)$.
+Testing with $H^2v$ and expanding the weight gives
+\[
+ mX^2/4096\le mZ^2\le(1+2s_0)R_0X+2s_0X^2+Y(R_0+2s_0X)
+ \le10s_0X^2+7R_0X+4R_0^2 .
+\]
+Splitting at $X=R_0$ yields $X\le10^5R_0/m$. Therefore
+$\norm{q_1-q_2}_2\le\sqrt{h_m}(R_0+X)\le10^{23}h_m(M+h_mG)N/m$.
+Flux scales back by $L^2$. Diffusion absorbs the adverse term.
+For $h=x-y$ and $c=(x+y)/2$ the remaining integrand satisfies
+$(|x|^2x-|y|^2y)\cdot h=|h|^4/4+|c|^2|h|^2+2(c\cdot h)^2$.
+\end{proof}
+
+\paragraph{Scale and evidence.}
+At fixed $L,M$ the bound tends to zero with the thickness ceiling.
+Distance to the nearest cube face limits thickness to $L/(6\cdot10^6)$,
+at most 1.67 mm on a 10 km map. General bounded slopes remain open.
+Separately, a synthetic steep trough with $\eps=0.01,\eta_0=500$ m
+gave negative finite-element pairings for a 40 m ripple of amplitude
+1 and 16 mm at refinement 4. The 1 mm sign persisted at 6, 8 and 12.
+A 90 m control at 1 mm was positive at 4. The central horizontal
+derivative was about $-6$ per year and peak absolute nodal component
+about 6900 m/year. These illustrations neither establish continuum
+signs nor test the diffusion bound. Priority remains unresolved.
+
+\section{A weighted estimate for steeper interiors}
+The full proof is in the accompanying \texttt{diffusion.md}.
+Retain the flat bed, scaling, strain ceiling and thickness bound
+of Section 5. Require the mixed equations with unrestricted pressure and
+the bed-zero extension convention. For $H=\max(H_1,H_2)$ in scaled
+units, suppose for some $0<k\le h_m$ that
+\[
+ \operatorname{Lip}H_i\le0.20,\qquad
+ |\nabla H|\le s_0\le\min(0.05,0.32\sqrt m)
+ \quad\text{a.e.\ on }H\le2k .
+\]
+Then the same quartic lower bound holds for
+\[
+ \delta\ge (1-\eps)4\cdot10^{10} L^2 h_m\sqrt{h_m/k}\,(M+h_mG)/m.
+\]
+In outline, local averaging and comparison on changed columns give a
+combined residual $R=2\cdot10^8(M+h_mG)\norm{\nabla(H_1-H_2)}_2$.
+Use the new weight $\omega^2=\min(H,k)$ and let $v$ be the transferred
+velocity difference. For $Z=\norm{\omega Dv}_2$, the stress difference
+energy $E^2=\int\omega^2\Delta A:Dv$ controls $mZ^2$.
+The horizontal displacement factor $1.11$ on the support of the weight
+derivative combines with the vertical factor $1/\sqrt2$ to give a
+full-vector factor below $1.32$. The pressure estimate
+$\norm{\omega P}_2\le1.31E+1.51R$ gives a leading loss at most
+$(1.32+1.31\cdot1.11)s_0/\sqrt m\le0.887712$.
+Hence $E\le130 R/\sqrt m$. Integration in columns bounds the scaled
+flux difference by $200 h_m\sqrt{h_m/k}\,R/m$, as required.
+
+At an assumed $M=0.5$ per year and the constants in \texttt{physical.md},
+a uniform slope bound $0.05$ permits 250 m geometrically on a 10 km map.
+The resulting sufficient coefficient is about $3.56\cdot10^{18}$ m$^2$/yr.
+No practical choice follows. The raised cosine example in the supplement
+requires separate mixed-solution and strain hypotheses.
+
+\section{Two modifications of the surface step}
+The proofs and boundary conditions are detailed in
+\texttt{stabilization.md}. Fix an old surface $a$ and an interior
+Lipschitz patch $B$ with a Lipschitz horizontal field $W$ tangent
+at the boundary. Write $\Pi$ for subtraction of the patch mean,
+$d_W=\Div W$, $c=(-d_W/2)_+$ and
+$R(w,v)=\int_B c\,\Pi w\,\Pi v$.
+Adding $(1-\eps)\beta R(s-a,v)$ to the original pairing with test $v$
+changes the leading localized compression term by a factor $1-\beta$
+when $W$ agrees with the old horizontal trace near the compressive point.
+For the ripples of Section 3 the absolute remainder bound gives a negative
+sign for $0\le\beta<1$ and positive for $\beta>1$ after localization,
+then choice of high frequency, then small amplitude. Equality and
+all-pair protection are undecided.
+
+For a different modification fix a bounded Lipschitz map and Lipschitz
+old graph and ice domain with Korn--Poincar\'e on $V$. Solve on old ice
+\[
+ \int S(Du_s):D\phi=-g_0\int\nabla s\cdot\phi_h,\qquad
+ M_a(s)[v]=-\int\nabla v\cdot(u_s)_h .
+\]
+The trial increment loads normal test flux on the old graph. Testing the
+difference by $u_s-u_r$ gives monotonicity by the stress law.
+Let $T(w,v)=-\int_B W\Pi w\cdot\nabla v+R(w,v)$.
+Integration by parts gives $T(z,z)=\int_B(d_W/2)_+|\Pi z|^2$.
+Projecting the reaction alone can fail. With fixed shift $f=0$ or $a$,
+$\lambda,\kappa>0$, use
+\[
+ B_a(s)[v]=\lambda(M_a(s)[v]+T(s-a,v))
+ +\kappa\int|\nabla(s-f)|^2\nabla(s-f)\cdot\nabla v .
+\]
+For $z=s-r$ the difference of $I+\Delta t B_a$ tested on $z$ is
+at least $\norm z_2^2+\Delta t\,\kappa\norm{\nabla z}_4^4/4$.
+Continuity, coercivity and the closed convex constraint $K$ give a unique
+solution of the variational inequality for every positive step and dual
+load. This concerns one modified step. The next domain may lack the
+required regularity, and lagged flux may persist in newly dry columns.
+Neither multistep stability nor obstacle mass conservation follows.
+
+\section{A synthetic scale test}
+The frozen section calculation in \texttt{physical.md} gave one qualifying
+profile. On a flat 210 m plateau with $\eps=0.01$ and $\eta_0=500$ m,
+a 4.5 m ripple of amplitude $10\,\mu$m gave regularized rates
+$-0.005430,-0.005310,-0.005342$ per year under refinement.
+The 180 m case missed the speed window. At 210 m each of a 0.001 tilt,
+a 1 cm amplitude or an 18 m wavelength reversed the fine-grid sign.
+The peak speed is global on the unregularized base. The mass-plus-rate
+zero near 187 years is arithmetic for one pair. No evolution was tested.
+The transverse contact slope reaches 0.15645, violating Section 6
+for every $k$. The discrete signs are conditional, with no continuum
+error bound or evidence of field instability.
+
+\begin{thebibliography}{9}
+\bibitem{B} E. Bueler, Surface elevation errors in finite element Stokes
+models for glacier evolution, \href{https://arxiv.org/abs/2408.06470v4}{arXiv:2408.06470v4}, 2026.
+\bibitem{MR} V. Maz'ya and J. Rossmann, mixed Stokes boundary problems,
+\href{https://arxiv.org/abs/math-ph/0412073}{math-ph/0412073}, especially (5.3).
+\bibitem{MR2} V. Maz'ya and J. Rossmann,
+\href{https://arxiv.org/abs/math-ph/0602054}{math-ph/0602054},
+(1.7), (1.9)--(1.10) and Theorem 3.2.
+\end{thebibliography}
+\end{document}
