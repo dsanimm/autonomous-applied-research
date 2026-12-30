@@ -1,0 +1,32 @@
+<svg width="960" height="450" viewBox="0 0 960 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ttl detail">
+<title id="ttl">How far apart are the guarantees?</title><desc id="detail">Lower bound on the separation in percentage points at six selected supply levels</desc>
+<rect x="0" y="0" width="960.000" height="450" rx="14" fill="#101E2C"/>
+<text x="42" y="48" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#E8F0F7" font-weight="700" text-anchor="start">How far apart are the guarantees?</text>
+<text x="42" y="80" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#B4C5D9" font-weight="400" text-anchor="start">Lower bound on the separation in percentage points at six selected supply levels</text>
+<line x1="42" y1="101" x2="918" y2="101" stroke="#2D4255" stroke-width="1"/>
+<text x="46" y="150" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#E8F0F7" font-weight="700" text-anchor="start">2 copies</text>
+<rect x="206" y="133" width="540.000" height="21" rx="3" fill="#2D4255"/>
+<rect x="206" y="133" width="289.855" height="21" rx="2" fill="#75BFEE"/>
+<text x="908" y="150" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#75BFEE" font-weight="700" text-anchor="end">0.1610 pp</text>
+<text x="46" y="195" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#E8F0F7" font-weight="700" text-anchor="start">5 copies</text>
+<rect x="206" y="178" width="540.000" height="21" rx="3" fill="#2D4255"/>
+<rect x="206" y="178" width="509.194" height="21" rx="2" fill="#75BFEE"/>
+<text x="908" y="195" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#75BFEE" font-weight="700" text-anchor="end">0.2829 pp</text>
+<text x="46" y="240" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#E8F0F7" font-weight="700" text-anchor="start">10 copies</text>
+<rect x="206" y="223" width="540.000" height="21" rx="3" fill="#2D4255"/>
+<rect x="206" y="223" width="527.420" height="21" rx="2" fill="#75BFEE"/>
+<text x="908" y="240" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#75BFEE" font-weight="700" text-anchor="end">0.2930 pp</text>
+<text x="46" y="285" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#E8F0F7" font-weight="700" text-anchor="start">100 copies</text>
+<rect x="206" y="268" width="540.000" height="21" rx="3" fill="#2D4255"/>
+<rect x="206" y="268" width="244.618" height="21" rx="2" fill="#75BFEE"/>
+<text x="908" y="285" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#75BFEE" font-weight="700" text-anchor="end">0.1359 pp</text>
+<text x="46" y="330" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#E8F0F7" font-weight="700" text-anchor="start">1,000 copies</text>
+<rect x="206" y="313" width="540.000" height="21" rx="3" fill="#2D4255"/>
+<rect x="206" y="313" width="58.964" height="21" rx="2" fill="#75BFEE"/>
+<text x="908" y="330" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#75BFEE" font-weight="700" text-anchor="end">0.0328 pp</text>
+<text x="46" y="375" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#E8F0F7" font-weight="700" text-anchor="start">4,999 copies</text>
+<rect x="206" y="358" width="540.000" height="21" rx="3" fill="#2D4255"/>
+<rect x="206" y="358" width="16.766" height="21" rx="2" fill="#FFAD89"/>
+<text x="908" y="375" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#FFAD89" font-weight="700" text-anchor="end">0.0093 pp</text>
+<text x="44" y="421" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#B4C5D9" font-weight="400" text-anchor="start">The bars show finite certificate values, rounded to four decimals. The actual differences may be larger.</text>
+</svg>

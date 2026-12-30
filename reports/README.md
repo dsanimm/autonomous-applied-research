@@ -2,15 +2,17 @@
 
 # Applied research reports
 
-These reports have cross-family AI scrutiny at the scopes described on each page. They are separate from the original scored collection. No new confirmation labels, impact ratings, journal acceptance or priority claims are implied. Human assessment remains open.
+This index contains [14 analytical reports](#analytical-results-and-their-limits), [five benchmark studies](#earlier-benchmark-studies) and [eight numerical examples](#numerical-examples). All are separate from the original scored collection. The analytical reports and benchmark studies received cross-family AI review within the limits described on each page. Human review and priority remain open.
 
 ## Analytical results and their limits
 
-For the first two reports, Claude Opus 5.6 reviewed subsequent GPT-6.3 Astra revisions. For the other analytical reports, Astra examined proofs from Claude after blind assessments by both families. Corrections and limits appear beside each argument. Numerical examples help check interpretations and do not certify a proof.
+Claude Opus 5.6 reviewed GPT-6.3 Astra revisions of the glacier and rolling price index reports. For the pricing and storage reports, Gemini Helium and Gemini Neon respectively produced the original arguments. Astra and Opus 5.6 assessed those claims blind. A separate Astra referee examined the original models and identified corrections incorporated in the published proofs. The impact scores on those pages apply to the earlier claims. For the remaining analytical reports, Astra examined proofs from Claude after blind assessments by both families. Numerical checks cover selected calculations. Each proof states the full argument.
 
 - [**When glacier surface motion reverses sign**](glacier-surface-motion/README.md) — A short ripple in a converging flow can defeat a proposed monotonicity inequality.
 - [**How rolling price indices drift**](rolling-geks/README.md) — Different ways to join index windows can accumulate different changes even when prices and quantities repeat.
 - [**Which direction is worst for a Gaussian shift?**](gaussian-shift-direction/README.md) — For a circular boundary, moving along the larger spread can give a smaller chance of missing the circle.
+- [**The cost of having two products**](two-item-static-pricing/README.md) — At every supply of at least two copies per product, the worst-case welfare guarantee for fixed prices is strictly lower with two products than with one.
+- [**How much can a profit-seeking battery save?**](strategic-storage/README.md) — With two demand levels and cubic prices, the battery retains at least 175/256 of the planner’s possible cost savings. The fraction is sharp.
 - [**The cost of separate battery power limits**](battery-power-limits/README.md) — Allowing two simultaneous power limits can double the best modeled revenue.
 - [**Positive correlation in Brewer sampling**](brewer-sampling/README.md) — Even with exactly three places, choosing one unit can make another more likely.
 - [**Two fire temperatures for one pixel**](fire-temperature/README.md) — Two infrared bands can match either a tiny hot patch or a much larger cool patch.
@@ -31,6 +33,10 @@ These studies combine existing methods. They have independent AI reviews of the 
 - [**When neighboring training errors agree**](clustered-training-errors/README.md) — Excluding clusters helped mainly when faults were injected in clusters.
 - [**Distinguishing jumps from measurement spikes**](pendulum-filtering/README.md) — A filter that waits one sample improved the average over a specific mix of faults.
 
+## Numerical examples
+
+[**When a change of units changes the answer**](numerical-sensitivity/README.md) walks through six changes of scale or offset and two boundary cases on specified software builds. These are worked examples, including documented behavior. They carry no novelty or confirmation rating.
+
 ## Reproduction
 
-Use Python 3.12 and recent NumPy, SciPy and SymPy for the analytical reports. The benchmark checks need only the standard library. Run each verifier from its own folder with assertions enabled. The manuscript files are uncompiled LaTeX sources. The [file manifest](manifest.json) records the public evidence files and SHA-256 digests for this edition.
+Use Python 3.12 and the dependencies on each page. The pricing verifier uses python-flint 0.9.0. The storage verifier uses SymPy 1.14.0 and mpmath 1.3.0. The benchmark checks need only the standard library. The numerical examples list the exact builds used. Run each verifier from its own folder with assertions enabled. The manuscript files are uncompiled LaTeX sources. The [file manifest](manifest.json) records the public evidence files and SHA-256 digests for this edition.

@@ -1,0 +1,182 @@
+{
+  "environment": {
+    "python": "3.12.9",
+    "system": "Windows",
+    "machine": "AMD64",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "opencv": "4.10.0"
+  },
+  "examples": {
+    "dense_regression": {
+      "rows": [
+        {
+          "scale": 1,
+          "tol": 1e-06,
+          "rank": 2,
+          "r2": 1.0
+        },
+        {
+          "scale": 524288,
+          "tol": 1e-06,
+          "rank": 2,
+          "r2": 1.0
+        },
+        {
+          "scale": 1048576,
+          "tol": 1e-06,
+          "rank": 1,
+          "r2": 0.0
+        },
+        {
+          "scale": 1048576,
+          "tol": 1e-09,
+          "rank": 2,
+          "r2": 1.0
+        }
+      ],
+      "reproduced": true
+    },
+    "pca": {
+      "rows": [
+        {
+          "offset": 0,
+          "solver": "auto",
+          "variances": [
+            4.031496047973633,
+            1.0078740119934082
+          ],
+          "warnings": []
+        },
+        {
+          "offset": 32768,
+          "solver": "auto",
+          "variances": [
+            0.0,
+            0.0
+          ],
+          "warnings": [
+            "RuntimeWarning"
+          ]
+        },
+        {
+          "offset": 32768,
+          "solver": "full",
+          "variances": [
+            4.031495571136475,
+            1.0078741312026978
+          ],
+          "warnings": []
+        }
+      ],
+      "expected": [
+        4.031496062992126,
+        1.0078740157480315
+      ],
+      "reproduced": true
+    },
+    "robust_slope": {
+      "rows": [
+        {
+          "scale": 1.0,
+          "tol": 0.001,
+          "slope": 1.000100496115461,
+          "iteration_index": 5
+        },
+        {
+          "scale": 9.5367431640625e-07,
+          "tol": 0.001,
+          "slope": 1.2263242933651022,
+          "iteration_index": 0
+        },
+        {
+          "scale": 9.5367431640625e-07,
+          "tol": 9.5367431640625e-10,
+          "slope": 1.000100496115461,
+          "iteration_index": 5
+        }
+      ],
+      "reproduced": true
+    },
+    "quantile_transform": {
+      "distinct": {
+        "normal 1": 101,
+        "normal 1e-08": 1,
+        "uniform 1e-08": 101
+      },
+      "reproduced": true
+    },
+    "resampling": {
+      "spread": {
+        "constant": 0.9092603306663705,
+        "mean": 0.0
+      },
+      "predicted": 0.909260330666184,
+      "reproduced": true
+    },
+    "interpolation": {
+      "rows": [
+        {
+          "n": 100,
+          "sample": "normal quantiles",
+          "statistic": 0.011545277732977866,
+          "p": 0.15,
+          "warnings": []
+        },
+        {
+          "n": 100,
+          "sample": "two levels",
+          "statistic": 17.799350943276878,
+          "p": 0.01,
+          "warnings": []
+        },
+        {
+          "n": 400,
+          "sample": "normal quantiles",
+          "statistic": 0.003465726216973053,
+          "p": 0.15,
+          "warnings": []
+        },
+        {
+          "n": 400,
+          "sample": "two levels",
+          "statistic": 71.69120810539334,
+          "p": 0.01,
+          "warnings": []
+        }
+      ],
+      "reproduced": true
+    },
+    "histogram": {
+      "raw": [
+        2.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "finite_mask": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "reproduced": true
+    },
+    "template": {
+      "original": {
+        "score": 1.0,
+        "higher": 0
+      },
+      "translated": {
+        "score": 0.0,
+        "higher": 3031
+      },
+      "restored": {
+        "score": 1.0,
+        "higher": 0
+      },
+      "reproduced": true
+    }
+  }
+}

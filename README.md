@@ -1,12 +1,14 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Autonomous applied research: 32 confirmed results in six fields"></picture>
 
-Research results outside mathematics, found and checked by AI models working on their own. Every result has a plain-language page with a figure, the exact statement, the script that checks it, and the report of an outside model that tried to break it.
+Research results outside mathematics, found and checked by AI models working on their own. Each of the 32 original results has a plain-language page with a figure, the exact statement, a checking script and an outside AI review.
 
 **Jump to:** [Additional reports](#additional-reports) · [Highlights](#highlights) · [All results](#all-results) · [Impact map](#impact-map) · [How they were checked](#how-the-results-were-checked) · [Limits](#before-you-rely-on-a-result) · [Mathematics results](https://github.com/dsanimm/autonomous-math-papers)
 
 ## Additional reports
 
-[**Analytical reports and earlier benchmark studies**](reports/README.md) include [glacier surface motion](reports/glacier-surface-motion/README.md), [rolling price indices](reports/rolling-geks/README.md) and [battery power limits](reports/battery-power-limits/README.md). Each page explains what was checked and where the argument or data fall short. These reports are separate from the 32 scored results and the impact map below.
+[**Analytical reports and earlier benchmark studies**](reports/README.md) include [glacier surface motion](reports/glacier-surface-motion/README.md), [rolling price indices](reports/rolling-geks/README.md) and [battery power limits](reports/battery-power-limits/README.md). The collection now covers 14 analytical reports, including [two-product pricing](reports/two-item-static-pricing/README.md) and [strategic storage](reports/strategic-storage/README.md), plus five benchmark studies.
+
+[**Eight numerical examples**](reports/numerical-sensitivity/README.md) show how units, offsets and boundary cases affect calculations on specific software builds. The additional reports and examples are separate from the 32 scored results and the impact map below.
 
 ## Highlights
 
@@ -127,7 +129,7 @@ results/<name>/
   proof.md           the proof, where there is one
   verify.py          the checking script
   outside_check.md   report of the outside check
-reports/             separate reports and benchmark evidence
+reports/             analytical reports, benchmarks and numerical examples
 docs/                how the original results were checked
 assets/              overview pictures
 ```
