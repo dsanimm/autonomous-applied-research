@@ -1,6 +1,6 @@
 {
   "sha256": {
-    "README.md": "504e668c79ae1642fea3608f9e00ac0ef781217ad063f5567a3d25dea9061cf9",
+    "README.md": "573d34a4dd6bc08fd079c91f38cc38edea67af8a1aa76dfb0b56e46221b0d8fd",
     "battery-power-limits/README.md": "c756110a02bfc59bf3d850ac47530e49f0900bb1c3b579acfeabd8d077b8ac0b",
     "battery-power-limits/claim.md": "72d9dcfec8d45e703ee25df82a46a50f0257e287ef562d5c9acddc5ad7b6dc6f",
     "battery-power-limits/figure-dark.svg": "cc805c68a773246f9ead353d75e69dc438d079948c7b3fb8b5c51a361aabc50b",
@@ -102,6 +102,8 @@
     "minimum-variance-holdings/outside_check.md": "52d2a82d21adbb44721e675657742237dddda5f06918de8c664fd90286a39c48",
     "minimum-variance-holdings/proof.md": "68a1028420a0a62762babff7ec143cb221c0149601e547694f64bb67b0e9527f",
     "minimum-variance-holdings/verify.py": "25800d54c87152638bd59bbb9c019bb526f7f87a292a8cfe1cf93d677f81cf56",
+    "moment-truncation/README.md": "29dd655844f36353821b8c08ce9ea10d4d9c019e6a7672a6e11ba7838410d70b",
+    "moment-truncation/moment_bounds.py": "ac91cd1ed5df9cce34baae3a25cc214d0cd36b6efedaf4db8da3ee2e183b0622",
     "numerical-sensitivity/README.md": "3fdd6575cf1ed9552eca7d219492f4f33d472ad40c036cff2aac243911bfb66a",
     "numerical-sensitivity/claim.md": "deed367ad12569faff0c47f19f80c87057128d99febe56d1d0f160e5d68c64f3",
     "numerical-sensitivity/figure-dark.svg": "57e50c2f7b572bcc03ff3588ea224be4b6d2d775911d2fa33969da78181ba556",
@@ -149,6 +151,10 @@
     "resetting-stakes/proof.md": "5ecd13c19b7d38f4b11cf508f883075449f14cbb979d216d109967a5609c00b5",
     "resetting-stakes/signed.py": "384311580f1d6eade96ddae3799302fd9b5fa59ae3fa8acb0d39d909a1ffd2b0",
     "resetting-stakes/verify.py": "c25f165a40cb78171152ac0525925e4db3c7b6218d7def731eb37e6b6f64c4f5",
+    "robust-panels/README.md": "1a20786c3487ec729ac85d346a57e1c5e1fe8470e3feb71155f943b62c25c0b6",
+    "robust-panels/panel_bounds.py": "9417901cf0746a8a2387643889cc3263e67093035dd443c25da9030831df6e5d",
+    "robust-panels/panels.py": "36c58d2976681d9710ceb0bc217051c8890bbf5b1930cc22d5844a4fedad2348",
+    "robust-panels/proof.md": "e46c5515916beafbb92c5efb9bf1ac9b302e1645748880b32d7af996c09e3827",
     "rolling-geks/README.md": "61d4cfe4c2a572a9fc3b723eaddaf58c8a95ca3fbb7c1c0e0a88eff6ba0e5462",
     "rolling-geks/claim.md": "802b0fad919cfddfeb98c511f51ec88321de9d24987d2d780065b10994bdba91",
     "rolling-geks/examples.py": "c2e663f920bed5765ea2534dd0d879105c88d0725f973f00da8cbed174da111a",
