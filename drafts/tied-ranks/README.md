@@ -2,25 +2,32 @@
 
 **Open review draft · provisional · unconfirmed · unscored.** Independent cross-family scrutiny and priority review are pending. This candidate argument has no human peer review and is outside the repository’s reviewed and scored collections.
 
-[Candidate proof](proof.md) · [Integer and rational checker](verify.py) · [Optional SciPy examples](examples.py)
+[All drafts](../README.md) · [Growing groups of arbitrary sizes](imbalance.md) · [Fixed pools and equal groups](proof.md) · [Run the checks](#reproduce-and-challenge-the-calculation)
 
 Suppose almost every observation has the same value. Even with thousands of observations, a handful of exceptions may determine the Mann–Whitney statistic. A normal approximation can then put the cutoff inside a gap between attainable outcomes.
 
-**Open question for review.** For two equal groups of independent draws from the same law, does the largest rejection probability of the rule below converge to about **5.30491%**? Can binary laws attain the limiting worst case among *all* ordered distributions, even when a limiting probability mass lands exactly on the cutoff?
+**How much does group balance matter?** In the proposed worst case for independent draws from one common distribution, the limiting rejection probability is about **21.60795%** when group sizes can differ arbitrarily, versus **5.30491%** for equal groups. Both groups grow in both calculations. Fixing the pooled values before assigning labels is a different experiment, with a proposed limit as high as **26.03%**.
 
 ## What is being maximized?
 
 Use the two-sided normal approximation with midranks, tie adjustment and the usual half-unit continuity correction at 5%. Treat zero variance as no rejection. The [exact formula](proof.md#rule) specifies the mathematical test in real arithmetic.
 
-For each total sample size, take the supremum over the choices in one row, then take the large-sample limit. Balanced rows use even totals. All three numbers are **proposals for scrutiny**.
-
-| Experiment | Choices at each total size | Candidate limiting supremum |
+| Experiment | Group sizes | Proposed limiting supremum |
 |---|---|---:|
-| Conditional, variable group sizes | Fix the pooled values and group sizes, then assign labels uniformly | $1/z^2$ ≈ 26.03% |
-| Conditional, equal group sizes | Fix the pooled values, then assign labels uniformly | $1/8$ = 12.5% |
-| Independent and identically distributed (iid), equal group sizes | Choose a common distribution, then draw the entire pool independently | Between 5.304911203% and 5.304911204% |
+| [Independent and identically distributed (iid) draws](imbalance.md) | Both grow, no ratio restriction | ≈ 21.60795% |
+| [iid draws](proof.md#balanced-iid-draws) | Equal and growing | ≈ 5.30491% |
+| [Uniform labels on a fixed pool](proof.md#conditional-allocations-with-variable-sizes) | Variable | $1/z^2$ ≈ 26.03% |
+| [Uniform labels on a fixed pool](proof.md#balanced-conditional-allocations) | Equal | $1/8$ = 12.5% |
 
-Here $z$ is the 97.5th percentile of a standard normal. The iid calculation averages over which ties appear. In the conditional experiment we can insist on exactly four rare observations. In the iid experiment their count fluctuates, so a worst conditional histogram need not give the worst iid law. The common law may change with sample size. No failure of pointwise convergence for a fixed nondegenerate law is proposed.
+Here $z$ is the 97.5th percentile of a standard normal. For variable-size iid draws take the supremum over both group sizes at least $s$ and all common laws, then let $s$ grow. The other rows optimize at each total size and then take the limit, using even totals for equal groups.
+
+The iid calculation averages over which ties appear. In the conditional experiment we can insist on exactly four rare observations. With iid draws their count fluctuates. The common distribution can change with sample size. The argument makes no claim against pointwise convergence for a fixed nondegenerate distribution.
+
+## A constructed three-level example
+
+Draw 100 observations in one group and 10,000 in the other. Each observation independently equals $-1$, $0$ or $1$ with probabilities 0.001, 0.998 and 0.001 respectively. In the smaller group the expected number of nonzero readings is only 0.2. A single exceptional reading there can move the statistic far from its null mean.
+
+For this common law the rejection probability is **at least 14.7539812%**. The [finite calculation](imbalance.md#finite-example) counts only some rejecting outcomes. This example illustrates a lower bound for one pair of sizes. It is separate from the limiting supremum.
 
 ## A small example you can count
 
@@ -36,15 +43,18 @@ Use Python 3.10 or newer with assertions enabled. From this directory run
 
 ```sh
 python -B verify.py
+python -B imbalance.py
 ```
 
-Only the standard library is needed. The checker bounds the normal quantile, counts fair-sign tails, bounds a Poisson average over all nonnegative means, and checks finite examples. It cannot establish the probability limits, validate the cited theorems or decide priority. See the [arithmetic details](proof.md#arithmetic-checks) for the expected bounds.
+Both scripts use only the standard library. [verify.py](verify.py) brackets the normal quantile and checks the [balanced arithmetic](proof.md#arithmetic-checks). [imbalance.py](imbalance.py) uses that bracket, bounds the proposed constant, checks the three-level example and covers [5,594 parameter boxes](imbalance.md#the-middle-range). Run with assertions enabled, without `-O` or `-OO`. These checks cannot establish the limit arguments or decide priority.
 
-Optionally run `python -B examples.py` with NumPy and SciPy (tested with NumPy 2.2.6 and SciPy 1.13.1). This enumerates small label allocations, checks a few larger samples and uses separate probability masses for the two groups. At mean 24.3363, expect about 0.05304911203492 in the Poisson calculation and 0.05277056765519 at 5,000 observations per group. A separate numerical check within the same model family also agreed to the displayed precision. This agreement provides no independent scientific confirmation.
+Optionally run `python -B examples.py` with NumPy and SciPy (tested with NumPy 2.2.6 and SciPy 1.13.1). This enumerates small label allocations, checks a few larger samples and uses separate probability masses for the two groups. For the balanced example at mean 24.3363, expect about 0.05304911203492 in the Poisson calculation and 0.05277056765519 at 5,000 observations per group. A separate numerical check within the same model family also agreed to the displayed precision. This agreement provides no independent scientific confirmation.
 
 ## Where the argument may overlap earlier work
 
-- [Loh (1989)](https://doi.org/10.1214/aos/1176347389) studies limiting size for contingency-table chi-square tests under several sampling and conditioning conventions. [Kang, Lee and Park (2006)](https://doi.org/10.1016/j.csda.2006.03.006) study asymptotic tests of two binomial proportions. For a balanced binary table, the square root of the uncorrected Pearson statistic is $d/\sqrt{k(1-k/N)}$ in the [notation below](proof.md#mass-at-the-cutoff). It has the same sparse limit. The rank correction here differs from a conventional continuity correction on cell counts.
+- [Loh (1989)](https://doi.org/10.1214/aos/1176347389) studies limiting size for contingency-table chi-square tests under several sampling and conditioning conventions. [Kang, Lee and Park (2006)](https://doi.org/10.1016/j.csda.2006.03.006) study asymptotic tests of two binomial proportions. For a balanced binary table, the square root of the uncorrected Pearson statistic is $d/\sqrt{k(1-k/N)}$ in the [balanced example’s notation](proof.md#mass-at-the-cutoff). It has the same sparse limit. The rank correction here differs from a conventional continuity correction on cell counts.
 - The comparison with those papers remains incomplete. In particular, the Poisson optimization or its numerical value may already be known. See also [work on tied observations](https://doi.org/10.1371/journal.pone.0309074) and [extremely unbalanced binary samples](https://pmc.ncbi.nlm.nih.gov/articles/PMC3921682/). No claim of discovery or priority is made.
 
-Reviewers could help by finding a missing regime in the reduction to binary laws, checking the direction of the finite correction at a threshold atom, reproducing the numerical enclosure by another method, or pointing to earlier results with the same null and cutoff. The mean 24.3363 is a witness for a lower bound. Its exact optimality or uniqueness is not asserted.
+[Earlier work on the Cochran–Armitage trend test](https://www.sciencedirect.com/science/article/pii/S0167947398000917) discusses approximation errors under imbalance for a different test. The literature comparison for the variable-size result also remains open.
+
+Reviewers could check the sparse reductions, the use of inclusive tails at threshold atoms and the bounds between parameter-box corners. References to earlier results under the same null and cutoff would help. In the balanced calculation, 24.3363 is a lower-bound witness. Its exact optimality or uniqueness is not asserted.
