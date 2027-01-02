@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}\newcommand{\ce}[1]{\lceil #1\rceil}
+\title{House-monotone seat sequences in two-level hierarchies:\\ when whole-house quota is possible, and how far off one must be}
+\author{AI generated, unconfirmed, no outside review}
+\date{2 January 2027}
+\begin{document}\maketitle
+\begin{abstract}
+Seats are given to groups and, inside groups, to members. We ask for one sequence of seats, never withdrawing a seat as the house grows, in which at every house size each group and each member holds its share of the whole house rounded down or up (quota). Earlier work showed this impossible for hierarchies whose depth grows without bound and asked about bounded depth. For two levels we prove the following. With two groups it is always possible. With three groups it can fail with seven members in total, and with four or more groups it fails for almost every choice of group shares once each group contains a second member with the same sufficiently small share. An explicit failure has four groups of two members, entitlements $(17,1),(64,1),(75,1),(160,1)$ over $320$, and no sequence reaches house size $192$. In the other direction, every two-level hierarchy has a house-monotone sequence with all groups within quota and every member less than $3/2$ seats from its exact share; at depth $\ell$ the bound is $(\ell+1)/2$. No constant below $5/4$ suffices for all two-level hierarchies. In 145 random hierarchies of ordinary shape an exact-quota sequence was always found up to the house sizes tried (300 or 600), so the failures concern guarantees, not typical cases.
+\end{abstract}
+
+\section{Setting}
+A two-level hierarchy has groups $i=1,\dots,n$ with entitlements $W_i>0$, $\sum_iW_i=1$; the members of group $i$ have entitlements $w>0$ that sum to $W_i$. A \emph{seat sequence} gives seat $t=1,2,\dots$ to one member. Let $a_x(t)$ be the number of the first $t$ seats held by member $x$, $s_i(t)$ the number held by group $i$, and call $a_x(t)-tw_x$ and $s_i(t)-tW_i$ the \emph{deviations} at house size $t$. Since seats are never withdrawn, this is the same as a house-monotone family of allocations. \emph{Quota} (relative to the whole house) means $\fl{tw}\le a(t)\le\ce{tw}$ for every member and the same for every group; equivalently all deviations are strictly between $-1$ and $1$. Deeper hierarchies are defined in the same way; the root has depth $0$ and the groups have depth $1$.
+
+Schmidt-Kraepelin, Suksompong and Wijaya \cite{SSW} introduced multi-level apportionment, use a stronger quota measured against every ancestor, and asked whether it, or the weaker whole-house version used here, is compatible with house monotonicity. Every impossibility below also applies to their stronger quota. Our positive results do not.
+
+\section{Results}
+\begin{theorem}\label{t:two} Every two-level hierarchy with exactly two groups, each with any number of members, has a seat sequence within quota at all house sizes.\end{theorem}
+\begin{theorem}\label{t:upper} Every finite hierarchy has a seat sequence in which, at all house sizes, every node at depth $\ell\ge1$ has deviation less than $(\ell+1)/2$ in absolute value. In particular two-level hierarchies have sequences with all groups within quota and all member deviations below $3/2$.\end{theorem}
+\begin{theorem}\label{t:three} Let $W_1,W_2,W_3>0$ sum to $1$ with $W_1,W_2,1$ linearly independent over the rationals. There are two-level hierarchies with these group shares and $3,2,2$ members in the groups that have no seat sequence within quota.\end{theorem}
+\begin{theorem}\label{t:four} Let $n\ge4$, let $W_1,\dots,W_n>0$ sum to $1$ with $W_1,\dots,W_{n-1},1$ linearly independent over the rationals, and let
+\[\delta<\delta_n:=\frac1n\Bigl(\frac{\fl{(n+1)^2/4}}{n+1}-1\Bigr).\]
+For all sufficiently small $e>0$, every seat sequence for the hierarchy in which group $i$ has members $W_i-e$ and $e$ has, at some house size, a group or member with deviation larger than $1+\delta$ in absolute value.\end{theorem}
+Here $\delta_4=1/20$, $\delta_5=1/10$, $\delta_7=1/7$, and $\delta_n\to1/4$. The independence hypothesis holds for almost every choice of shares.
+\begin{corollary} Let $c$ be the infimum of the numbers $c'$ such that every two-level hierarchy has a seat sequence with all deviations at most $c'$ in absolute value. Then $5/4\le c\le3/2$.\end{corollary}
+
+\paragraph{Explicit failures.} All three were checked by exact enumeration of every reachable within-quota allocation (\texttt{verify.py}).
+\begin{itemize}
+\item Four groups, members $(17,1),(64,1),(75,1),(160,1)$ over $320$: no sequence within quota reaches house size $192$.
+\item Three groups, members $(18088,38,1),(13000,5),(85,1)$ over $31218$: none reaches $17266$.
+\item Four groups with $W=(158,548,1712,802)/3220$, each containing one member with share $1/3220$: none reaches $1407$. This one has the hand proof in Section~\ref{s:table}.
+\end{itemize}
+The violation forced in such small examples is slight: the least possible maximum deviation, found by enumeration, is exactly $1$ for the first example (quota needs strictly less) and $3237/3220$ for the third.
+
+\paragraph{Small cases that work.} Every two-level tree with common denominator at most $16$ ($70{,}568$ trees) has a sequence within quota, as does every tree of four groups with members $(W_i-1,1)$ and denominator at most $160$ ($1{,}067{,}651$ trees). Random searches found no failing tree with three groups and fewer than seven members; we do not know whether one exists.
+
+\section{A lemma on filling a group's slots}
+Assume all entitlements are rational with common denominator $D$; it is enough to build the first $D$ seats and repeat them, since all deviations vanish at $t=D$. Let a node with share $W$ receive the seats numbered by a set of \emph{slots} in $\{1,\dots,D\}$, and let $s(t)$ be the number of slots $\le t$, with $s(D)=DW$.
+\begin{lemma}\label{l:hall} Let $\gamma\ge1$ and suppose that for integers $0\le t_1<t_2\le D$
+\[\begin{aligned} s(t_2)-s(t_1)&>(t_2-t_1)W-2\gamma+1 &&\text{if }0<t_1,\,t_2<D,\\ s(t_2)-s(t_1)&>(t_2-t_1)W-\gamma &&\text{if exactly one of } t_1=0,\ t_2=D .\end{aligned}\]
+Then the slots can be given to the children of the node so that every child has deviation strictly between $-\gamma$ and $\gamma$ at all $t\le D$.\end{lemma}
+\begin{proof} For a child with share $w$ and $1\le k\le Dw$, require its $k$-th seat to be in a slot $t$ with $r\le t\le d$, where $r=\max(1,\fl{(k-\gamma)/w}+1)$ and $d=\min(D,\ce{(k-1+\gamma)/w})$. Both $r$ and $d$ are non-decreasing in $k$, so if the child's jobs are matched to slots in their windows they may be reordered so that the $k$-th seat is job $k$. If job $k$ is the last one done by time $t$, then $t>(k-\gamma)/w$, so $a(t)=k<tw+\gamma$. If job $k$ is the first one not done by time $t<D$, then $t<(k-1+\gamma)/w$, so $a(t)=k-1>tw-\gamma$. So it suffices to match all jobs of all children to distinct slots inside their windows. There are $DW$ jobs and $DW$ slots.
+
+If this is impossible, Hall's theorem gives a set $J$ of jobs with fewer than $|J|$ slots in the union of their windows. Take $J$ minimal and let $\{t_1+1,\dots,t_2\}$ be the hull of its windows. If a slot in the hull lay in no window of $J$, it would split $J$ into jobs to its left and jobs to its right, with disjoint sets of slots, and one part would be a smaller violator. So all slots of the hull are in the union, and $s(t_2)-s(t_1)<|J|\le N$, where $N$ counts all jobs with window inside the hull. We show $s(t_2)-s(t_1)\ge N$.
+
+Let $0<t_1$ and $t_2<D$. Job $k$ of a child is counted only if $k\ge t_1w+\gamma$ and $k\le t_2w+1-\gamma$, so the child contributes at most $\max(0,(t_2-t_1)w+2-2\gamma)$. If $N>0$, some child contributes a positive number, and the others at most $(t_2-t_1)w$ each because $\gamma\ge1$; hence $N\le(t_2-t_1)W-2(\gamma-1)<s(t_2)-s(t_1)+1$, and both sides are integers. If $t_1=0$, $t_2<D$, the count for a child is the number of $k$ with $1\le k\le t_2w+1-\gamma$, so $N\le t_2W-(\gamma-1)<s(t_2)+1$. The case $t_2=D$, $t_1>0$ is symmetric, and for $t_1=0$, $t_2=D$ both numbers are $DW$.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:upper}] First let the shares be rational. Go down the tree. For the root, $s(t)=t$, $W=1$, and Lemma~\ref{l:hall} applies with $\gamma=1$: every group has deviation below $1$. Suppose a node at depth $\ell\ge1$ has deviation strictly within $\pm\theta$, $\theta=(\ell+1)/2$, at all $t$, and deviation $0$ at $t=0$ and $t=D$. Then $s(t_2)-s(t_1)$ exceeds $(t_2-t_1)W-2\theta$, and exceeds $(t_2-t_1)W-\theta$ if $t_1=0$ or $t_2=D$. So Lemma~\ref{l:hall} applies with $\gamma=\theta+\frac12$, the bound claimed for depth $\ell+1$.
+
+For real shares fix a horizon $T$. Consider the finitely many equations $tx=m/2$ ($t\le T$, $m$ an integer, $x$ the share of a node) that hold, together with the normalisations. They define a rational affine subspace, in which rational points are dense. Take rational points $x'$ of it tending to the given shares. Each has a sequence as above; some sequence of length $T$ occurs infinitely often. For it $|a-tx|\le(\ell+1)/2$. Equality would make $tx$ a half-integer, hence $tx'=tx$, contradicting the strict bound for $x'$. So good sequences exist for each $T$. There are finitely many of each length and initial parts of good ones are good, so an infinite good sequence exists by K\H{o}nig's lemma.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:two}] For rational shares put $s_1(t)=\ce{tW_1-\frac12}$ and $s_2(t)=t-s_1(t)$. Both increase by $0$ or $1$ at each step. The deviations lie in $[-\frac12,\frac12)$ and $(-\frac12,\frac12]$, half-open intervals of length one, so $s_i(t_2)-s_i(t_1)>(t_2-t_1)W_i-1$ always, and Lemma~\ref{l:hall} applies with $\gamma=1$. Real shares follow as before.\end{proof}
+
+\begin{remark}\label{r:rule} Inside a group the matching can be found by the usual rule for unit jobs: give each slot to the released member with the earliest deadline. With $a$ seats so far, a member is released at house size $t$ if $a+1<tw+\gamma$ and its deadline is $\ce{(a+\gamma)/w}$. The rule needs no knowledge of later slots. If the $n\ge2$ groups are seated by Tijdeman's method \cite{T}, whose deviations are at most $1-\frac1{2n-2}$, the same proof works for every $\gamma>\frac32-\frac1{2n-2}$, and a limit gives member deviations at most $\frac32-\frac1{2n-2}$, for instance $5/4$ for three groups.\end{remark}
+
+\section{A lemma on house sizes with prescribed fractional parts}
+Call one member of each group \emph{big} and the rest \emph{extras}. Write $y^+=\max(y,0)$, $y^-=\max(-y,0)$.
+\begin{lemma}\label{l:static} Let $W_1,\dots,W_{n-1},1$ be linearly independent over the rationals, $m\ge1$ and $0<\eta<1$. There is $L$ such that the following holds for every set $J$ of at least $L$ consecutive house sizes and every $\delta\ge0$. Let each group have a big member and at most $m$ extras, let all deviations be at most $1+\delta$ in absolute value at all $t\in J$, and let the sum of the deviations of the extras of group $i$ stay within $m\eta$ of a number $d_i$ on $J$. Then
+\[\sum_i d_i^+\le1+n\delta+n(m+1)\eta\quad\text{and}\quad\sum_i d_i^-\le1+n\delta+n(m+1)\eta.\]\end{lemma}
+\begin{proof} By Kronecker's theorem the points $(tW_1,\dots,tW_{n-1})$ modulo $1$ are dense in the torus; since they are an orbit of a translation, there is $L$ such that any $L$ consecutive ones meet every open box of side $\eta$. The deviation of group $i$ is at least $-(1+\delta)$; it is also that of its big member plus that of its extras, so at least $-(1+\delta)+d_i-m\eta$. Hence $s_i(t)-tW_i\ge-u_i$ with $u_i=1+\delta+m\eta-d_i^+$. Choose $t\in J$ such that the fractional part of $tW_i-u_i$ lies in $(0,\eta)$ for $i<n$. Since $s_i(t)$ is an integer, $s_i(t)-tW_i\ge1-\eta-u_i$ for $i<n$. Summing over all groups, the left sides add to $0$, so $0\ge(n-1)(1-\eta)-n(1+\delta+m\eta)+\sum_id_i^+$, which gives the first bound. The second is the same with signs reversed.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:four}] Put $j=\fl{(n+1)/2}$, $\tau=j/(n+1)$ and $V=j(n+1-j)/(n+1)=\fl{(n+1)^2/4}/(n+1)$, so $\delta<\delta_n$ means $V>1+n\delta$. Choose $\eta>0$ with $V>1+n\delta+2n\eta$ and $\tau+\eta<1$, and $L$ from Lemma~\ref{l:static} for $m=1$. Suppose all deviations are at most $1+\delta$ in absolute value. Consider the house sizes with $te\in[\tau,\tau+\eta]$. A small member then has at most $te+1+\delta<3$ seats, so the seat numbers of the small members change at most $2n$ times in this range. For small $e$ there are therefore $L$ consecutive sizes on which they are constant. There the deviation of a small member with $a$ seats is within $\eta$ of $a-\tau$. Let $k$ be the number of small members with at least one seat. Then $\sum_id_i^+\ge k(1-\tau)$ and $\sum_id_i^-=(n-k)\tau$. If $k\ge j$ the first is at least $j(n+1-j)/(n+1)=V$; if $k\le j-1$ the second is at least $(n-j+1)j/(n+1)=V$. Both contradict Lemma~\ref{l:static}.\end{proof}
+For $n=3$ this argument gives $V=1$ and just fails, which is why three groups need more members and the next section.
+
+\section{Three groups}
+\begin{lemma}\label{l:win} Let $0<\eta\le1/10$, let member $x$ have share $e\le\eta/10$, and let $\lambda=\fl{\eta/e}$. Let $J$ be a set of at least $8/e+1$ consecutive house sizes at which $x$ has deviation between $-2$ and $2$. Then $J$ contains two sets $B^-,B^+$ of $\lambda+1$ consecutive sizes, in each of which $x$ gains no seat, such that every deviation of $x$ on $B^+$ exceeds every deviation of $x$ on $B^-$ by at least $1-3\eta$.\end{lemma}
+\begin{proof} Cut $J$ into blocks $\{b,\dots,b+\lambda\}$, consecutive blocks sharing an endpoint; $0.9\eta\le\lambda e\le\eta$. Call a block empty if $x$ gains no seat in it. Over $k$ consecutive blocks $x$ gains $k\lambda e$ plus the change of its deviation, so between $0.9k\eta-4$ and $k\eta+4$ seats. Hence among any $6$ consecutive blocks one is empty, and among any $\ce{5/\eta}$ one is not. Within $12+\ce{5/\eta}$ blocks, which fit in $J$, there is thus an empty block $B^-$, followed by $r\ge1$ non-empty blocks, followed by an empty block $B^+$. Let $y$ be the deviation at the end of $B^-$; the deviations on $B^-$ are at most $y+\eta$. At the start of $B^+$ the deviation is at least $y+r-r\eta\ge y+1-\eta$, and on $B^+$ it is at least $y+1-2\eta$.\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:three}] Let $\eta=1/200$ and take $L$ from Lemma~\ref{l:static} for $n=3$, $m=2$. Give group $1$ extras $\sigma$ and $\pi$, group $2$ an extra $\kappa$, and group $3$ an extra $\rho$, with shares
+\[e_\sigma\ll e_\rho\ll e_\kappa\ll e_\pi:\]
+first choose $e_\pi\le\min(\eta/10,\,0.9\eta/L)$ with $4e_\pi<\min_iW_i$, then make each slower share at most $\eta/9$ times the next faster one. Suppose a sequence is within quota. Apply Lemma~\ref{l:win} to $\sigma$ on $\{0,1,\dots\}$; inside each block found apply it to $\rho$; inside each of those to $\kappa$; inside each of those to $\pi$. The shares were chosen so that each block is long enough for the next step ($0.9\eta/e\ge8/e'$) and the last ones have at least $L$ sizes. Inside a block, slower extras gain no seat and their deviations move by at most $\eta$. Write $S,R,Q,P$ for the deviations of $\sigma,\rho,\kappa,\pi$ at the start of the current block of each, and $R^\pm_*$, $Q^\pm_*$, $P^\pm_*$ for the values belonging to the two blocks $B^\pm$; each pair differs by at least $1-3\eta$. Lemma~\ref{l:static} with $\delta=0$ holds in each innermost block with $d_1=S+P$, $d_2=Q$, $d_3=R$ and bound $C=1+9\eta$.
+
+\emph{Step 1.} Fix blocks for $\sigma,\rho,\kappa$. The two blocks of $\pi$ give
+$(S+P^+_*)^++Q^++R^+\le C$ and $(S+P^-_*)^-+Q^-+R^-\le C$. Since $(S+P^+_*)^++(S+P^-_*)^-\ge P^+_*-P^-_*\ge1-3\eta$, adding gives
+\begin{equation}|Q|+|R|\le1+21\eta.\label{a}\end{equation}
+Quota for $\pi$ itself gives $P^-_*>-1$, so $P^+_*>-3\eta$ and $(S+P^+_*)^+\ge S-3\eta$; similarly $(S+P^-_*)^-\ge-S-3\eta$. Hence
+\begin{equation}S+Q^++R^+\le1+12\eta,\qquad-S+Q^-+R^-\le1+12\eta.\label{b}\end{equation}
+\emph{Step 2.} Fix blocks for $\sigma,\rho$ and use both blocks of $\kappa$. By \eqref{a} both $|Q^\pm_*|\le1+21\eta-|R|$, and they differ by at least $1-3\eta$, so $|R|\le\frac12+23\eta$, $Q^+_*\ge|R|-24\eta$ and $Q^-_*\le-(|R|-24\eta)$. With \eqref{b},
+\begin{equation}S+|R|+R^+\le1+36\eta,\qquad-S+|R|+R^-\le1+36\eta.\label{c}\end{equation}
+\emph{Step 3.} Fix a block of $\sigma$ and use both blocks of $\rho$. Since $|R^\pm_*|\le\frac12+23\eta$, we get $R^+_*\ge\frac12-26\eta$ and $R^-_*\le-(\frac12-26\eta)$, and \eqref{c} gives $S\le88\eta$ and $-S\le88\eta$.
+
+\emph{Step 4.} So $|S|\le88\eta$ in both blocks of $\sigma$, while the two values differ by at least $1-3\eta$. Then $179\eta\ge1$, false for $\eta=1/200$.\end{proof}
+
+\section{A failure that can be checked by hand}\label{s:table}
+Let $W=(158,548,1712,802)/3220$ and let group $i$ have a small member with share $1/3220$ and a big one with the rest. Write $tW_i=f_i+r_i/3220$ with $0\le r_i<3220$; the big member's exact share is $f_i+(r_i-t)/3220$.
+\begin{center}\small\begin{tabular}{lrrrrrrrrrr}\toprule
+&$t$&$f_1$&$f_2$&$f_3$&$f_4$&$r_1$&$r_2$&$r_3$&$r_4$&$\sum r$\\\midrule
+$S_1$&1242&60&211&660&309&3036&1196&1104&1104&6440\\
+$S_2$&1210&59&205&643&301&1200&2980&1060&1200&6440\\
+$S_3$&1230&60&209&653&306&1140&1060&3100&1140&6440\\
+$S_4$&1353&66&230&719&336&1254&844&1156&3186&6440\\
+$P_{12}$&1313&64&223&698&327&1374&1464&296&86&3220\\
+$P_{13}$&1293&63&220&687&322&1434&164&1476&146&3220\\
+$P_{14}$&1375&67&234&731&342&1510&20&180&1510&3220\\
+$P_{23}$&1325&65&225&704&330&50&1600&1520&50&3220\\
+$P_{24}$&1407&69&239&748&350&126&1456&224&1414&3220\\
+$P_{34}$&1387&68&236&737&345&186&156&1404&1474&3220\\\bottomrule\end{tabular}\end{center}
+\emph{Row $S_i$: some small member outside group $i$ has a seat.} Otherwise each group $j\ne i$ holds only its big member's seats, at most $f_j$ because $r_j\le t$, and group $i$ holds at most $f_i+1$. As $\sum r=2\cdot3220$, the total is at most $(t-2)+1<t$.
+\emph{Row $P_{ij}$: the small members of $i$ and $j$ do not both have seats.} Otherwise groups $i$ and $j$ hold at least $f_i+1$ and $f_j+1$ because $r_i,r_j\ge t$, the others at least $f_k$, in total at least $(t-1)+2>t$.
+By row $S_1$ some small member is seated by size $1242$; let $p$ be the group of the first one seated. By row $S_p$ another is seated by the size in that row; let $q$ be its group. Every row $P_{pq}$ has a size no smaller than those of $S_p$ and $S_q$, so both are still seated there, a contradiction.
+
+\section{What the results mean in use}
+\paragraph{A seat order for regions and districts.} Take a country of $32$ million people with regions of $1.8$, $6.5$, $7.6$ and $16.1$ million, each containing one special district of $100{,}000$. These are the shares over $320$ above. At $192$ seats a special district is entitled to $0.6$ of a seat. No order of filling seats keeps all four regions and eight districts at their rounded shares at all sizes up to $192$. A drafter therefore cannot promise this property in general. What can be promised for every two-level structure is groups within quota and members less than $1.5$ seats away. In this example the excess actually forced is as small as possible (a deviation of exactly one seat); the worst-case families of Theorem~\ref{t:four} force up to nearly $1.25$, but only with very small members.
+
+\paragraph{Ordinary cases.} We drew random hierarchies with log-normal member sizes (standard deviation $0.8$ of the logarithm): $60$ with $4$ groups of $2$--$5$ members and $60$ with $8$ groups of $3$--$8$, up to $300$ seats, and $25$ with $16$ groups of $5$--$20$, up to $600$ seats. Running the Balinski--Young quota method level by level broke whole-house quota in all $145$, at $19$, $33$ and $51$ per cent of house sizes, with largest member deviations $1.84$, $1.73$ and $1.47$. The rule of Remark~\ref{r:rule} with $\gamma=3/2$ stays below $3/2$ but uses most of that room, and is outside quota at most sizes. The same rule run with the smallest $\gamma$ (in steps of $0.01$ from $1$) that misses no deadline gave exact quota in $143$ of the $145$, and largest deviation $1.01$ in the other two, where a search found exact sequences. So the practical advice is to try $\gamma=1$ for the case at hand and raise it only if a deadline is missed; $\gamma=3/2$ always works. In a separate random search over trees with many small members the smallest workable $\gamma$ with Tijdeman's group sequence reached $1.322$.
+
+\paragraph{Fair scheduling of task groups.} In Pfair scheduling a task of weight $w$ must have received $\fl{tw}$ or $\ce{tw}$ time slots at every time $t$. Moir and Ramamurthy \cite{MR} schedule tasks tied to one resource as a single ``supertask'' whose weight is the sum. They show that a Pfair schedule of the supertask may leave no Pfair schedule for its parts, but call it conceivable that some algorithm always avoids this. The first example shows that none can. Take four resources, tie the two tasks of group $i$ to resource $i$, and add three migrating tasks of weight $1$. Total weight is $4$ and the assumptions of \cite{MR} hold. Tasks of weight $1$ must run in every slot, so the four groups together get at most one slot per time unit; in a Pfair schedule they have received all $320$ slots by time $320$, so exactly one each time. Such a schedule would be a seat sequence within quota, and by time $192$ either a supertask or a part is not Pfair. Holman and Anderson \cite{HA} later wrote that it is unknown whether supertasking without weight inflation is inherently suboptimal; the example answers this when the parts must themselves be Pfair. It says nothing about parts that only have to meet ordinary periodic deadlines.
+
+\section{Related work}
+\begin{itemize}
+\item Schmidt-Kraepelin, Suksompong and Wijaya \cite{SSW} (read in full) prove that quota against all ancestors is possible at each fixed house size, and that upper or lower quota alone is compatible with house monotonicity. They leave both together open. They have no impossibility and no bound on deviations.
+\item Varshney \cite{V} (read in full) proves that on a comb with $D$ equal leaves and depth $D-1$ the best possible largest deviation grows like $\log D$, so quota fails for large $D$ (explicitly $D=2^{400}$). The argument uses nested prefixes of growing depth and gives nothing for two levels; the paper asks which bounded-depth classes work and how the error depends on depth. Theorem~\ref{t:upper} bounds the error at depth $\ell$ by $(\ell+1)/2$ whatever the branching; Theorems~\ref{t:two}--\ref{t:four} treat depth two. We do not characterise the hierarchies that work.
+\item One level is the chairman assignment problem. Tijdeman \cite{T} attains $1-\frac1{2n-2}$ for $n$ states, which we quote from \cite{BCCSY}. His paper is not confined to one level: its abstract, which we saw only as extracts shown by a search engine, says that it also investigates unions that form federations, and so on, within one overall organization. That appears to be the hierarchical setting used here. We could not open the paper and do not know what it proves there; a bound like Theorem~\ref{t:upper}, or an example of failure, may already be in it. Steiner and Yeomans \cite{SY} prove a deviation of at most one for production sequences by a graph method; we saw only its abstract. Lemma~\ref{l:hall} uses the familiar time-window matching and we claim no novelty for that method. Liu and Reis \cite{LR} (abstract only) treat a weighted one-level version.
+\item Multi-level just-in-time sequencing controls deviations of products and of the parts they use; if each product uses one unit of one part, parts are our groups. Kubiak, Steiner and Yeomans \cite{KSY} prove the min--max problem strongly NP-hard; their ``pegged'' version, in which each part serves one product, reduces to one level. We could open only abstracts and citing papers, not \cite{KSY} or the 1996 paper on pegging \cite{SY2}. A small two-level example with deviation at least one could be in them.
+\item Supertasks: \cite{MR} and \cite{HA} were read in the relevant parts. Their examples show particular schedules failing, not that all schedules fail. We did not find a later answer, but the search was short.
+\end{itemize}
+
+\section{Limitations and open questions}
+The three-group example over $31218$ rests on enumeration; Theorem~\ref{t:three} is proved by hand but gives no explicit size. All failures found have members with very small shares. The constants in Theorem~\ref{t:four} are approached only with very small $e$. Tijdeman's 1980 paper, which treats hierarchies of unions, and Balinski and Young's book were not opened, so priority is unresolved. Nothing here has been checked by a person or a proof assistant.
+
+Open: the exact constant between $5/4$ and $3/2$ for two levels; whether the error must grow linearly in the depth; the fewest members and smallest denominator for failure, in particular whether three groups of two members can fail; a description of the two-level hierarchies that work; and whether two groups always work under the stronger quota of \cite{SSW}. For the last question we tried all two-group trees up to denominator $14$ and found no failure.
+
+\begin{thebibliography}{99}\small
+\bibitem{BCCSY} V. Berth\'e, O. Carton, N. Chevallier, W. Steiner, R. Yassawi, A dynamical view of Tijdeman's solution of the chairman assignment problem, arXiv:2405.08532.
+\bibitem{HA} P. Holman, J. H. Anderson, Object sharing in Pfair-scheduled multiprocessor systems, Proc. 14th Euromicro Conf. on Real-Time Systems, 2002, 111--120.
+\bibitem{KSY} W. Kubiak, G. Steiner, J. S. Yeomans, Optimal level schedules for mixed-model, multi-level just-in-time assembly systems, Ann. Oper. Res. 69 (1997) 241--259.
+\bibitem{LR} S. Liu, V. Reis, Weighted chairman assignment and flow-time scheduling, arXiv:2511.18546.
+\bibitem{MR} M. Moir, S. Ramamurthy, Pfair scheduling of fixed and migrating periodic tasks on multiple resources, Proc. 20th IEEE Real-Time Systems Symp., 1999, 294--303.
+\bibitem{SSW} U. Schmidt-Kraepelin, W. Suksompong, S. Wijaya, On multi-level apportionment, arXiv:2511.10000; Theory and Decision 100 (2026) 1061--1077.
+\bibitem{SY} G. Steiner, J. S. Yeomans, Level schedules for mixed-model, just-in-time processes, Management Sci. 39 (1993) 728--735.
+\bibitem{SY2} G. Steiner, J. S. Yeomans, Optimal level schedules in mixed-model, multi-level JIT assembly systems with pegging, European J. Oper. Res. 95 (1996) 38--52.
+\bibitem{T} R. Tijdeman, The chairman assignment problem, Discrete Math. 32 (1980) 323--330.
+\bibitem{V} L. R. Varshney, House-monotone multi-level apportionment has logarithmic quota discrepancy, arXiv:2608.02559v2.
+\end{thebibliography}
+\end{document}

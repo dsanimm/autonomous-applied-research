@@ -1,0 +1,268 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\one}{\mathbf{1}}
+\title{When does NDCG with a reciprocal-rank discount\\ order two rankers reliably?}
+\author{AI-generated draft. Unconfirmed; no outside review.}
+\date{2 January 2027}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Wang, Wang, Li, He, Chen and Liu (COLT 2013) asked whether NDCG with the discount $1/r$ ``consistently distinguishes'' substantially different ranking functions as the list length $n$ grows, and suspected that it does not. Under their model (i.i.d.\ items, binary labels, H\"older-continuous relevance profiles) we prove that it does not. If the two rankers have the same relevance probability at the very top, strictly between 0 and 1, and a non-vanishing share of the top items of one list is missing from the top of the other, then each ranker wins with probability bounded away from zero at every large $n$. If instead the top relevance probabilities differ by a small $\delta$, consistency holds, but for such pairs the list length needed for a fixed small error is $e^{\Theta(1/\delta)}$. The same mechanism shows that one published positive result needs correcting: for discounts $r^{-\beta}$ with $2/3<\beta<1$, the second sufficient condition in Theorem 4 of that paper (arXiv numbering; Theorem 8 in the COLT version) does not imply distinguishability, and we give an explicit polynomial pair. We also show that NDCG cut off at rank $k$ with the logarithmic discount fails for such tied rankers, when labels near the top are noisy, if $k\to\infty$ with $k=o(n^{2g/(1+2g)})$, where $g$ is the H\"older exponent; if the profiles separate at exactly that order, larger $k=o(n)$ gives the right order with probability tending to 1. For the discount $1/r$ and equal top values we characterise consistency when labels near the top are noisy. In the cases computed here, averaging over independent lists reduces the error in the usual way, while lengthening a single list does so slowly or not at all.
+\end{abstract}
+
+\section{Introduction}
+
+DCG with discount $D$ gives a ranked list the score $\sum_r D(r)\,y_{(r)}$, where $y_{(r)}$ is the label at rank $r$; NDCG divides by the score of the ideal order. Wang et al.~\cite{wang} call two rankers \emph{consistently distinguishable} if one fixed ranker scores strictly higher for all list lengths $n\ge N$ simultaneously, with probability $1-\mathrm{neg}(N)$, where $\mathrm{neg}(N)$ is eventually below every power $N^{-c}$. They prove this for the discount $1/\log(1+r)$ whenever the relevance profiles are H\"older continuous and differ, and disprove it for summable discounts. About $D(r)=1/r$ they write: ``we are not able to prove that consistent distinguishability holds for this ranking measure \dots\ Although we cannot disprove it distinguishability, we suspect that Zipfian does not have strong consistent distinguishability power.'' They also say that the distinguishability power of NDCG@$k$ with $k=o(n)$ ``is not clear''.
+
+The mechanism is simple. Because $\sum 1/r^2<\infty$, the label noise in DCG comes from the first few ranks and never averages out. Because $\sum 1/r=\infty$, this noise has unbounded range, so no fixed advantage elsewhere in the list can dominate it. The only thing that grows with $n$ is the difference of top relevance times $\ln n$, which is absent at a tie and slow near one.
+
+\section{Setting and results}\label{sec:results}
+
+Let $(X_j,Y_j)$ be i.i.d., $Y\in\{0,1\}$, $\eta(x)=\PP(Y=1\mid X=x)$. Two ranking functions have continuous score distributions, so there are no ties, and $T_i=T_i(X)\in[0,1]$, the population fraction of items that ranker $i\in\{0,1\}$ places above $X$, is uniform. Let $T_i(r)$ be the $r$-th smallest of the $n$ values of $T_i$, $Y_i(r)$ the label of that item, and $R_i(j)$ the rank of item $j$ in list $i$. Put
+\[
+h_i(t)=\PP(Y=1\mid T_i=t),\qquad q_i=h_i(0),\qquad D_n=\sum_{r=1}^n\frac{Y_0(r)-Y_1(r)}{r},\qquad H_n=\sum_{r=1}^n\frac1r .
+\]
+Both lists have the same ideal DCG, so list 0 has the higher NDCG exactly when $D_n>0$. Let
+\[
+\psi(e)=\PP(T_0<e\le T_1)=\PP(T_1<e\le T_0),
+\]
+the mass of items in the top fraction $e$ of one list only (the two are equal because both marginals are uniform); $\psi(e)=e(1-e)$ for independent lists. We assume throughout, for some $C\ge1$, $g\in(0,1]$,
+\begin{equation}\tag{H}
+|h_i(t)-q_i|\le Ct^{g},\qquad t\in[0,1],\ i=0,1,
+\end{equation}
+which follows from H\"older continuity. When $q_0=q_1$ let $\mu=\int_0^1 (h_0-h_1)(t)\,t^{-1}dt$, which converges absolutely. Consistent distinguishability (CD) fails if, for some $c$, both $\PP(D_n>0)\ge n^{-c}$ and $\PP(D_n<0)\ge n^{-c}$ hold for infinitely many $n$.
+
+\begin{theorem}[discount $1/r$]\label{thm:main}
+Fix $C,g$ in \textup{(H)}, $c,d,e_0\in(0,1)$ and $M\ge0$. There are $\delta_0,p>0$ and $n_0$, depending only on these, such that for every pair with $q_0,q_1\in[d,1-d]$, $\psi(e)\ge ce$ for $e\le e_0$, and $\delta:=|q_0-q_1|\le\delta_0$,
+\[
+\PP(D_n>M)\ge p\quad\text{and}\quad\PP(D_n<-M)\ge p\qquad\text{for all } n_0\le n\le e^{1/\delta}
+\]
+(for all $n\ge n_0$ if $\delta=0$). So if $q_0=q_1$, CD fails; moreover almost surely each ranker is strictly ahead for infinitely many $n$.
+\end{theorem}
+
+\begin{proposition}[unequal tops]\label{prop:unequal}
+If $q_0>q_1$, then \textup{(a)} CD holds, with ranker 0 the winner; \textup{(b)} with $\delta=q_0-q_1$, $\PP(D_n\le0)\le \dfrac{4C}{g\,\delta H_n}+2e^{-3\delta^2H_n^2/(4\pi^2)}$ for every $n$.
+\end{proposition}
+
+Together: for a class of pairs as in Theorem~\ref{thm:main} and $\varepsilon\le p$, the error is at least $\varepsilon$ for $n_0\le n\le e^{1/\delta}$ and is below $\varepsilon$ from $n=e^{A/\delta}$ on, with $A=A(\varepsilon,C,g)$. Exact equality of the top values is therefore needed for failure in the limit, but errors persist up to lengths exponential in $1/\delta$. The $p$ delivered by the proof is extremely small; the true probabilities are not (Section~\ref{sec:example}).
+
+For $\beta\in(0,1]$ let $D_n^\beta=\sum_{r\le n} r^{-\beta}(Y_0(r)-Y_1(r))$, and let $\zeta$ be the Riemann zeta function (negative on $(0,1)$).
+
+\begin{theorem}[limit law]\label{thm:limit}
+Let $\beta\in(1/2,1]$, assume \textup{(H)}, $\psi(e)/e\to1$ as $e\to0$, and that $q_0,q_1$ are not both in $\{0,1\}$. Assume either $\beta=1$ and $q_0=q_1$, or $\beta<1$ and $\int_0^1(h_0-h_1)(t)\,t^{-\beta}dt=0$. Then
+\[
+D_n^\beta\ \to\ m+Z_0-Z_1\ \text{ in law},\qquad m=\begin{cases}\mu,&\beta=1,\\ (q_0-q_1)\zeta(\beta),&\beta<1,\end{cases}
+\]
+where $Z_0,Z_1$ are independent and $Z_i=\sum_r r^{-\beta}(B_{i,r}-q_i)$ with $B_{i,r}$ i.i.d.\ Bernoulli$(q_i)$. The limit has no atoms and its support is $\mathbb{R}$. So each ranker wins with a probability that tends to a limit in $(0,1)$, and CD fails.
+\end{theorem}
+
+\begin{corollary}[a correction]\label{cor:corr}
+Theorem 4 of \cite{wang} (arXiv version; Theorem 8 in the COLT version) states that for $D(r)=r^{-\beta}$, $\beta\in(0,1)$, two rankers are distinguishable if \textup{(1)} $\int_0^1(h_0-h_1)t^{-\beta}dt\ne0$, or \textup{(2)} $h_0,h_1$ are H\"older with exponent $\alpha>3(1-\beta)$ and $h_0(0)\neq h_1(0)$. Condition \textup{(2)} is not sufficient. Let $\beta=3/4$, $T_0,T_1$ independent uniform, $\eta=\frac12+\frac1{20}(1-20T_0+27T_0^2)$. Then $h_0=\eta$, $h_1\equiv\frac12$, labels have $\eta\in[0.36,0.9]$, $\alpha=1>3/4$, $h_0(0)=0.55\ne h_1(0)$, and CD fails.
+\end{corollary}
+\begin{proof}
+$\int_0^1(1-20t+27t^2)t^{-3/4}dt=4-16+12=0$, so Theorem~\ref{thm:limit} applies.
+\end{proof}
+Here $\int(h_0-h_1)=1-10+9=0$ as well, as it must be. Numerically the better-at-the-top ranker loses with limiting probability $0.557$, and ranker 1 is a purely random order. The gap in \cite{wang} is in their Lemma 7, proved by ``almost the same'' argument as their Lemma 4 (Lemmas 4, 6, 7 of the arXiv version are Lemmas 23, 33, 34 of the COLT version): it bounds the deviation of NDCG from its centring by $O(n^{-\min(\alpha/3,1)})$, but for $\beta>1/2$ the label noise in NDCG is of exact order $n^{-(1-\beta)}$, which is larger when $\alpha>3(1-\beta)$ and equals the order of the gap in their Lemma 6. Since $\alpha\le1$ for non-constant profiles, condition (2) concerns only $\beta>2/3$, and Theorem~\ref{thm:limit} shows that it fails for \emph{every} pair with $\psi(e)/e\to1$ that does not already satisfy (1), unless the two top values are 0 and 1. Condition (1), and their result for the logarithmic discount, are not affected by this argument.
+
+\begin{theorem}[cut-off at $k$]\label{thm:cut}
+Let $D>0$ be nonincreasing, $k=k_n\to\infty$, $k/n\to0$, $S^2=\sum_{r\le k}D(r)^2$, and suppose $kD(k)^2\ge bS^2$ for some $b>0$ (true for $1/\log(1+r)$, for $r^{-a}$ with $a<1/2$, and for precision at $k$). Let $D_n^{(k)}=\sum_{r\le k}D(r)(Y_0(r)-Y_1(r))$ and $q_0=q_1$.
+\begin{itemize}
+\item[\textup{(a)}] Assume \textup{(H)} and, for some $c,d,e_0>0$, that $\psi(e)\ge ce$ for $e\le e_0$ and $d\le\eta(X)\le1-d$ a.s.\ on $\{\min(T_0,T_1)<e_0\}$. If $k=o(n^{2g/(1+2g)})$, then $\PP(D_n^{(k)}>0)$ and $\PP(D_n^{(k)}<0)$ both stay bounded away from 0, so CD fails.
+\item[\textup{(b)}] Assume $|h_i(s)-h_i(t)|\le C|s-t|^g$ on $[0,1]$ and $h_0(t)-h_1(t)=\kappa t^g+o(t^g)$ as $t\to0$, $\kappa\ne0$. If $k/n^{2g/(1+2g)}\to\infty$, then $D_n^{(k)}$ has the sign of $\kappa$ with probability tending to $1$.
+\end{itemize}
+\end{theorem}
+For Lipschitz profiles with different slopes at the top the threshold is $k\approx n^{2/3}$. This answers part of the question about $k=o(n)$ in \cite{wang}.
+
+\begin{theorem}[criterion for $1/r$ at a tie]\label{thm:crit}
+Assume \textup{(H)}, $q_0=q_1$, $d\le\eta(X)\le1-d$ a.s.\ on $\{\min(T_0,T_1)<e_0\}$ for some $d,e_0>0$, and $\PP(T_0\ne T_1,\,0<\eta(X)<1)>0$. Then CD holds if and only if $\mu\ne0$ and $\psi(e)=O(e^{k})$ as $e\to0$ for every $k$.
+\end{theorem}
+
+\begin{remark}\label{rem:01}
+If $q_0=q_1\in\{0,1\}$, the noise dies out and $D_n\to\mu$ in probability (end of Section~\ref{sec:limit}). So the right order has probability tending to 1 when $\mu\neq0$.
+\end{remark}
+
+\section{Size of the effect}\label{sec:example}
+
+All figures here are numerical: simulations by \texttt{verify.py}, inversion of the characteristic function for limits, and a normal approximation where stated. The lists have $n$ labelled items; $T_0,T_1$ are independent unless stated.
+
+\emph{Tied pair (failure in the limit).} $\eta=\frac12+\frac{1-2T_0}{5}+\frac{10(1-T_1)^9-1}{45}\in[\frac5{18},\frac9{10}]$. Then $h_0(t)=\frac12+\frac{1-2t}{5}$, $h_1(t)=\frac12+\frac{10(1-t)^9-1}{45}$, both tops are $0.7$, and $\mu=\frac15(\frac{10}9H_9-2)=0.2287$. Ranker 0 is ahead on average, but loses with limiting probability $0.389$.
+
+\emph{Ordinary pair.} $h_0(t)=0.7-0.4t$, $h_1(t)=0.65-0.3t$, $\eta=h_0(T_0)+h_1(T_1)-\frac12$: relevance $0.70$ against $0.65$ at the top.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{$n=100$} & \multicolumn{2}{c}{$n=1000$} & \multicolumn{2}{c}{$n=10\,000$}\\
+Frequency of wrong order & $1/r$ & log & $1/r$ & log & $1/r$ & log\\
+\midrule
+Tied pair & 0.39 & 0.33 & 0.40 & 0.11 & 0.39 & 0.00\\
+Tied pair, 80\% of items placed identically & 0.42 & & 0.42 & & 0.41 & \\
+Ordinary pair, one list & 0.43 & 0.41 & 0.36 & 0.23 & 0.31 & 0.01\\
+Ordinary pair, lists needed for 95\% & 64 & 40 & 25 & 6 & 14 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row averages $D_n$ over independent lists and uses a normal approximation. Extending one list helps little when the gap is small: for linear profiles with top gaps $0.05$, $0.10$, $0.20$ the normal approximation gives 5\% error only at about $5\times10^{12}$, $6\times10^{6}$ and $4\times10^{3}$ items.
+
+\emph{Who would act differently.} Take a team comparing two rankers on about ten lists of 400 to 2400 items with a $1/r$ discount. ExplainIt!~\cite[Table 6]{explainit} is a published evaluation of this shape: 11 incidents with 436 to 2337 candidate causes each, scored by $1/r$ with a cut-off of 20 (it credits only the first relevant item, so our theorems do not apply to it literally). For the ordinary pair above, about 25 lists of 1000 items would be needed. Labelling deeper helps little in a close comparison; labelling more lists, or using the logarithmic discount over a long prefix, helps much more. In ordinary TREC practice, with 50 or more topics, the effect is a cost in topics rather than a wrong conclusion. Kanoulas \cite[Table 5.1]{kanoulasthesis} estimated the topics needed for stability $0.95$ of nDCG at rank 100: 45, 58 and 104 with the $1/r$ discount on TREC 9, 10 and 12, against 29, 51 and 67 with the logarithmic one. Our result gives one reason, in a simplified model, why greater depth need not remove that penalty. For the cut-off result: with $n=10^4$ and the tied pair, log-discounted NDCG@$k$ errs in $48\%$ of lists at $k=39$, $19\%$ at $k=464\approx n^{2/3}$ and none of 1500 at $k=2511$.
+
+\section{Facts on ranks and the main lemma}
+
+Given $T_i(j)=t$, $R_i(j)-1\sim\Bin(n-1,t)$. Given all values $T_i$ of \emph{one} list, its labels are independent and the one at value $t$ is Bernoulli$(h_i(t))$. For $N\ge1$ and $t\in(0,1]$,
+\begin{equation}\label{eq:one}
+\EE\frac1{1+\Bin(N-1,t)}=\frac{1-(1-t)^N}{Nt}\le\min\Bigl(1,\frac1{Nt}\Bigr).
+\end{equation}
+For $\beta\in(0,1]$ let $\varphi_n(t)=\EE(1+\Bin(n-1,t))^{-\beta}$. By Jensen's inequality twice ($x^\beta$ concave with \eqref{eq:one}; $x^{-\beta}$ convex), $(nt+1)^{-\beta}\le\varphi_n(t)\le(nt)^{-\beta}$, so
+\begin{equation}\label{eq:phi}
+0\le (nt)^{-\beta}-\varphi_n(t)\le\min\bigl((nt)^{-\beta},\ (nt)^{-\beta-1}\bigr).
+\end{equation}
+Finally $T_i(r)\sim\mathrm{Beta}(r,n+1-r)$, so $\EE T_i(r)^2\le 2r^2/n^2$ and $\EE(T_i(r)-r/n)^2\le 2r/n^2$.
+
+\begin{lemma}\label{lem:main}
+Assume \textup{(H)} and $|q_0-q_1|H_n\le2$. For every $M\ge0$ there are $K$ and $n_1$, depending only on $M,C,g$, such that the following holds for $n\ge n_1$. Let $\frac1{n+1}\le e\le\frac1n$ and $0<a,b\le e$, and let $S,N$ be events in $(X,Y)$ with
+\[
+S\subset\{Y=1,\ T_0<a,\ T_1\ge b\},\qquad N\subset\{Y=0,\ T_0\ge a,\ T_1<b\},\qquad s=\PP(S),\ v=\PP(N).
+\]
+Then $\PP(D_n>M)\ge\frac1{32}(n^2sv/4)^K/(K!)^2$.
+\end{lemma}
+\begin{proof}
+Let $G=\{\min(T_0,T_1)<e\}\supset S\cup N$, so $\PP(G)\le2e\le2/n$. Let $E$ be the event that exactly $K$ items lie in $S$, $K$ in $N$ and none in $G\setminus(S\cup N)$. For $n\ge4K$,
+$\PP(E)\ge\frac{n!}{(K!)^2(n-2K)!}(sv)^K(1-\frac2n)^n\ge\frac1{16}(n^2sv/4)^K/(K!)^2$. It remains to show $\PP(D_n>M\mid E)\ge\frac12$.
+
+Given $E$, the other $m=n-2K$ items are i.i.d.\ from $\PP'=\PP(\cdot\mid G^c)$ and have $T_0,T_1\ge e$. In list 0 the $S$ items are the only ones below $a$; they fill ranks $1,\dots,K$ and contribute $H_K$. In list 1 the $N$ items fill ranks $1,\dots,K$, so the $S$ items contribute at most $H_{2K}-H_K\le\ln2$. The $N$ items have label 0. An item of rank $r$ among the others has rank between $K+r$ and $2K+r$ in the full list. With $w_r=1/(K+r)$ we have $\sum_r(w_r-\frac1{2K+r})\le H_{2K}-H_K\le\ln2$. Writing $Y_i'(r)$ for the label of the $r$-th other item in list $i$ and $B_i=\sum_{r\le m}(Y_i'(r)-q_i)w_r$,
+\[
+D_n\ \ge\ H_K-2\ln2+\sum_{r\le m}w_r\bigl(Y_0'(r)-Y_1'(r)\bigr)\ \ge\ H_K-2\ln2-2+B_0-B_1 .
+\]
+
+\emph{Bound on $\EE(|B_i|\mid E)$, free of $K$ and $n$.} Given the $T_i$ values of the others, the labels are independent, so the conditional variance of $B_i$ is at most $\frac14\cdot\frac{\pi^2}6<1$. For the conditional mean let $p(t)$ and $h'(t)$ be the density of $T_i$ and the profile under $\PP'$, and $\rho(t)=\PP(G\mid T_i=t)$. As $\PP(G^c)\ge\frac12$, for $t\ge e$ we have $|h'(t)-q_i|p(t)\le2(Ct^g+\rho(t))$, and $\int_e^1\rho\le\PP(T_{1-i}<e)\le1/n$. The expected weight of an other item at value $t$ is at most $\EE[1/(1+\Bin(m-1,F(t)))]$ with $F(t)=\PP'(T_i<t)\ge t-2e\ge t/2$ for $t\ge4e$; by \eqref{eq:one}, $m$ times it is at most $\min(n,2/t)$ for $t\ge 4e$ and at most $n$ always. So the conditional mean has expected absolute value at most
+\[
+2\Bigl[n\int_e^{4e}Ct^g\,dt+\int_{4e}^1Ct^g\,\frac2t\,dt+n\int_e^1\rho\,dt\Bigr]\le2\Bigl[3C+\frac{2C}g+1\Bigr]=:M_1 .
+\]
+Thus $\EE(|B_0|+|B_1|\mid E)\le2(M_1+1)$ and, by Markov, $|B_0-B_1|\le4(M_1+1)$ with conditional probability at least $\frac12$. Choose $K$ with $\ln K>M+2\ln2+2+4(M_1+1)$.
+\end{proof}
+Exchanging the lists gives the same bound for $\PP(D_n<-M)$ from events $S\subset\{Y=1,T_1<a,T_0\ge b\}$, $N\subset\{Y=0,T_1\ge a,T_0<b\}$. Nothing is assumed about how labels depend on the overlap of the lists. That matters: shared top items could, for example, all be relevant.
+
+\section{Proofs of Theorem \ref{thm:main} and Proposition \ref{prop:unequal}}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Take $\delta_0\le dc/32$, $n\le e^{1/\delta}$; then $\delta H_n\le\delta(1+1/\delta)\le2$. Let $e=1/n$, $\psi=\psi(e)\ge c/n$ and $n$ so large that $e\le e_0$ and $2Ce^{g}\le dc/32$. The hypotheses are symmetric in the lists, so it suffices to find $S,N$ in Lemma~\ref{lem:main} with masses at least $dc/(8n)$; then $p=\frac1{32}(d^2c^2/256)^K/(K!)^2$ works. By (H), for $u\le e$ the masses $\PP(Y=1,T_i<u)$ and $\PP(Y=0,T_i<u)$ differ from $q_iu$ and $(1-q_i)u$ by at most $Ce^{1+g}$. Put $u=\psi/4$; then $(\delta+2Ce^g)e\le dce/16\le d\psi/16$.
+
+\emph{Case 1: $\PP(Y=1,T_0<e\le T_1)\ge\psi/2$.} Let $a=e-u$, $b=e$ and let $S,N$ be the full events allowed in the lemma. Then $\PP(S)\ge\psi/2-u=\psi/4$ and
+$\PP(N)\ge\PP(Y=0,T_1<e)-\PP(Y=0,T_0<e-u)\ge(1-q_0)u-(\delta+2Ce^g)e\ge d\psi/4-d\psi/16\ge d\psi/8$.
+
+\emph{Case 2: otherwise $\PP(Y=0,T_0<e\le T_1)>\psi/2$.} The masses $\PP(Y=0,T_0<e)$ and $\PP(Y=0,T_1<e)$ differ by at most $(\delta+2Ce^g)e\le\psi/8$, so $\PP(Y=0,T_1<e\le T_0)\ge3\psi/8$. Let $a=e$, $b=e-u$. Then $\PP(N)\ge3\psi/8-u=\psi/8$, and $\PP(S)\ge\PP(Y=1,T_0<e)-\PP(Y=1,T_1<e-u)\ge q_1u-(\delta+2Ce^g)e\ge d\psi/8$.
+
+For $\delta=0$, $\PP(D_n>0\text{ infinitely often})\ge\limsup\PP(D_n>0)>0$. This event is invariant under finite permutations of the i.i.d.\ sequence, so it has probability 1 by the Hewitt--Savage law; likewise for $D_n<0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{prop:unequal}]
+Write $D_n=\delta H_n+A_0-A_1+N_0-N_1$ with $A_i=\sum_r(h_i(T_i(r))-q_i)/r$ and $N_i=\sum_r(Y_i(r)-h_i(T_i(r)))/r$. Given the values of $T_i$, Hoeffding's inequality gives $\PP(\pm N_i\ge x)\le\exp(-12x^2/\pi^2)$.
+
+(b) $\EE T_i(r)^g\le(r/n)^g$, so $\EE|A_i|\le Cn^{-g}\sum_{r\le n}r^{g-1}\le C/g$. If $D_n\le0$, then $|A_0|+|A_1|\ge\delta H_n/2$ or $-N_0\ge\delta H_n/4$ or $N_1\ge\delta H_n/4$. Use Markov and Hoeffding.
+
+(a) Choose $a$ with $Ca^g\le\delta/8$. Except with probability $2e^{-a^2n/2}$ both lists have at least $m=\lfloor an/2\rfloor$ values $T_i<a$. Then $\delta H_n+A_0-A_1=\sum_r[h_0(T_0(r))-h_1(T_1(r))]/r\ge\frac34\delta H_m-\sum_{m<r\le n}\frac1r\ge\frac\delta2\ln n$ for large $n$. So $D_n\ge\frac\delta4\ln n>0$ except with probability $2e^{-a^2n/2}+2\exp(-\frac{3\delta^2}{16\pi^2}\ln^2n)$, whose sum over $n\ge N$ is below every power of $N$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:limit}}\label{sec:limit}
+
+Decreasing $g$ keeps (H), since $t\le1$; so let $0<g<\beta$. Put $g_i=h_i-q_i$.
+
+\emph{Step 1: $A_i:=\sum_r g_i(T_i(r))r^{-\beta}=n^{1-\beta}\int_0^1g_i(t)t^{-\beta}dt+o(1)$ in $L^2$.} The mean is $n\int g_i\varphi_n$, and by \eqref{eq:phi} it differs from $n^{1-\beta}\int g_it^{-\beta}$ by at most
+\[
+Cn\int_0^1t^g\min\bigl((nt)^{-\beta},(nt)^{-\beta-1}\bigr)dt\le Cn^{-g}\Bigl(\int_0^1u^{g-\beta}du+\int_1^\infty u^{g-\beta-1}du\Bigr)\to0 .
+\]
+For the variance use the Efron--Stein inequality $\Var A_i\le\sum_j\EE(A_i-A_i^{(j)})^2$, where $A_i^{(j)}$ is the same sum for the $n-1$ items other than $j$. If item $j$ has rank $s$, the change is $g_i(T_i(s))s^{-\beta}-\sum_{r>s}g_i(T_i(r))\bigl((r-1)^{-\beta}-r^{-\beta}\bigr)$, and $(r-1)^{-\beta}-r^{-\beta}\le4r^{-\beta-1}$ for $r\ge2$. Since $\|T_i(r)^g\|_{2}\le2(r/n)^g$, Minkowski's inequality bounds its $L^2$ norm by a constant times $n^{-g}\bigl(s^{g-\beta}+\sum_{r>s}r^{g-\beta-1}\bigr)\le C'n^{-g}s^{g-\beta}$. (To be exact, sum over ranks: $\sum_j\EE(A_i-A_i^{(j)})^2=\sum_s\EE\Delta_s^2$, with $\Delta_s$ the change on deleting the item of rank $s$.) So $\Var A_i\le C'^2n^{-2g}\sum_{s\le n}s^{2g-2\beta}=O(n^{-2g}\ln n+n^{1-2\beta})\to0$.
+
+\emph{Step 2: $A_0-A_1+(q_0-q_1)\sum_{r\le n}r^{-\beta}\to m$ in $L^2$.} For $\beta=1$, $q_0=q_1$ this is Step 1. For $\beta<1$ use $\int(g_0-g_1)t^{-\beta}=-(q_0-q_1)/(1-\beta)$, by the balance assumption, and $\sum_{r\le n}r^{-\beta}=\frac{n^{1-\beta}}{1-\beta}+\zeta(\beta)+o(1)$.
+
+\emph{Step 3: the first labels.} Fix $\ell$ and $L$ and let $V_i=\{T_i<L/n\}$. The expected number of items in $V_0\cap V_1$ is $n(L/n-\psi(L/n))\to0$. The numbers of items in $V_0\setminus V_1$ and $V_1\setminus V_0$ converge to independent Poisson$(L)$ variables. Given the numbers, these items are independent samples from $\PP(\cdot\mid V_0\setminus V_1)$ and $\PP(\cdot\mid V_1\setminus V_0)$, whose total variation distances from $\PP(\cdot\mid V_0)$ and $\PP(\cdot\mid V_1)$ tend to 0. Under the latter laws, labels are conditionally independent given $T_i$ and Bernoulli$(h_i(T_i))$, with $h_i(T_i)\to q_i$ uniformly on $V_i$. Letting $n\to\infty$ and then $L\to\infty$, the labels $(Y_0(r),Y_1(r))_{r\le\ell}$ converge in law to independent Bernoulli$(q_0)$, Bernoulli$(q_1)$ variables.
+
+\emph{Step 4.} $D_n^\beta-\bigl[A_0-A_1+(q_0-q_1)\sum r^{-\beta}\bigr]=\sum_r r^{-\beta}\bigl[(Y_0(r)-h_0(T_0(r)))-(Y_1(r)-h_1(T_1(r)))\bigr]$. The part $r>\ell$ has variance at most $\sum_{r>\ell}r^{-2\beta}$, which is small for large $\ell$ because $\beta>\frac12$. In the part $r\le\ell$, $h_i(T_i(r))\to q_i$ in probability. Let $n\to\infty$, then $\ell\to\infty$.
+
+\emph{Atoms and support.} Say $q_0\in(0,1)$; by independence it is enough to treat $Z_0$. A convergent series of independent discrete variables has an atom only if the product of their largest point masses is positive (L\'evy); here that product is $\prod_r\max(q_0,1-q_0)=0$. For the support, let $x\in\mathbb{R}$, $z>0$ and take $\ell_0$ with $\ell_0^{-\beta}<z$ and $\sum_{r>\ell_0}r^{-2\beta}<z^2$. Because $\sum r^{-\beta}=\infty$ and the terms tend to 0, a greedy choice of values of $B_{0,1},\dots,B_{0,\ell}$ makes $\sum_{r\le\ell}r^{-\beta}(B_{0,r}-q_0)$ lie within $z$ of $x$ for some $\ell\ge\ell_0$. This finite pattern has positive probability and is independent of the tail, which is below $z$ in absolute value with positive probability by Chebyshev. So $\PP(|Z_0-x|<2z)>0$. \qed
+
+\emph{Remark \ref{rem:01}.} If $q_0=q_1=q\in\{0,1\}$ and $\beta=1$, Steps 1 and 2 still hold, and the noise of list $i$ has variance $\EE\sum_r h_i(1-h_i)(T_i(r))/r^2\le Cn^{-g}\sum_r r^{g-2}\to0$.
+
+\section{Proof of Theorem \ref{thm:cut}}
+
+By Cauchy--Schwarz $\sum_{r\le k}D(r)\le\sqrt k\,S$. Decompose
+\[
+D_n^{(k)}=A_0-A_1+N_0-N_1,\qquad A_i=\sum_{r\le k}D(r)(h_i(T_i(r))-q_i),
+\]
+with $N_i$ the label noise of list $i$; $\EE N_i^2\le S^2/4$.
+
+(a) By the assumption on $k$, $\|A_i\|_2\le C\sum_{r\le k}D(r)\|T_i(r)^g\|_2\le2C(k/n)^g\sqrt k\,S=o(S)$. So $\EE D_n^{(k)}=o(S)$ and $\EE(D_n^{(k)})^2\le(1+o(1))S^2$. For a lower bound on $\EE|D_n^{(k)}|$ write
+\[
+D_n^{(k)}=\sum_jY_jd_j,\qquad d_j=D(R_0(j))\one\{R_0(j)\le k\}-D(R_1(j))\one\{R_1(j)\le k\},
+\]
+and let $Y'$ be a copy of the labels, conditionally independent of $Y$ given the $X$'s. By the triangle inequality and Khintchine's inequality,
+\begin{equation}\label{eq:sym}
+\EE|{\textstyle\sum_jY_jd_j}|\ \ge\ \tfrac12\EE|{\textstyle\sum_j(Y_j-Y_j')d_j}|\ \ge\ \tfrac1{2\sqrt2}\,\EE\bigl({\textstyle\sum_j}(Y_j-Y_j')^2d_j^2\bigr)^{1/2}.
+\end{equation}
+Let $W=\{T_0<(k-k^{2/3})/n,\ T_1\ge(k+k^{2/3})/n\}$, so $\PP(W)\ge\psi(k/n)-2k^{2/3}/n\ge ck/(2n)$ for large $n$. By Chebyshev, with probability tending to 1 at most $k$ items have $T_0<(k-k^{2/3})/n$ and at least $k$ have $T_1<(k+k^{2/3})/n$; then every item in $W$ has $R_0\le k<R_1$ and $|d_j|\ge D(k)$. The number of items in $W$ with $Y_j\ne Y_j'$ is binomial with mean at least $d(1-d)ck$, so it is at least half of that with probability tending to 1. Hence $\EE|D_n^{(k)}|\ge c_1\sqrt k\,D(k)\ge c_1\sqrt b\,S$ with $c_1=c_1(c,d)>0$. The positive part has mean $\frac12(\EE|D_n^{(k)}|+\EE D_n^{(k)})\ge(\frac12c_1\sqrt b-o(1))S$, and by Cauchy--Schwarz $\PP(D_n^{(k)}>0)\ge(\EE (D_n^{(k)})^+)^2/\EE(D_n^{(k)})^2\ge c_1^2b/4-o(1)$. Likewise for the negative part.
+
+(b) Let $\kappa>0$ and $\Gamma=\sum_{r\le k}D(r)(r/n)^g$. As $k/n\to0$, $\sum_{r\le k}D(r)(h_0-h_1)(r/n)=(\kappa+o(1))\Gamma$, and $\Gamma\ge D(k)k(k/n)^g/(1+g)\ge\frac12\sqrt b\,S\sqrt k\,(k/n)^g$. Replacing $r/n$ by $T_i(r)$ costs in $L^1$ at most $C\sum_{r\le k}D(r)(\EE(T_i(r)-r/n)^2)^{g/2}\le2C\sqrt k\,S\,k^{g/2}n^{-g}=O(k^{-g/2})\Gamma$ for each list. The noise has standard deviation at most $S\le2\Gamma/(\sqrt b\sqrt k(k/n)^g)=o(\Gamma)$, because $\sqrt k(k/n)^g\to\infty$. So $D_n^{(k)}/\Gamma\to\kappa$ in probability. \qed
+
+\section{Proof of Theorem \ref{thm:crit}}
+
+Here $q:=q_0=q_1\in[d,1-d]$. ``Negligible'' means $O(n^{-c})$ for every $c$.
+
+\emph{(i) If $\psi$ is not $O(e^k)$ for some $k$, CD fails.} There are $e\to0$ with $\psi(e)\ge e^k$. Put $n=\lfloor1/e\rfloor$, $a=b=e$, $S=\{Y=1,T_0<e\le T_1\}$, $N=\{Y=0,T_1<e\le T_0\}$. Both masses are at least $d\psi(e)\ge d(n+1)^{-k}$. Lemma~\ref{lem:main} with $M=0$ gives $\PP(D_n>0)\ge c'n^{-2kK}$ with $K$ fixed, and by symmetry the same for $\PP(D_n<0)$, for infinitely many $n$.
+
+\emph{(ii) If $\psi(e)=O(e^k)$ for all $k$ and $\mu\ne0$, CD holds.} First, the top $m=\lfloor n^{7/8}/4\rfloor$ ranks hold the same items in the same order in both lists, up to negligible probability. Fix $l\ge3$ and the grid $t_i=in^{-l}$, $i\le I=\lfloor n^{l-1/8}\rfloor$. Consider the events: some item has exactly one of $T_0,T_1$ below some $t_i$ (probability at most $2nI\max_i\psi(t_i)=O(n^{1+l-k/8})$); two items have $T_0$ in the same cell $[t_{i-1},t_i)$ (at most $n^{2-l}$); fewer than $nt_I/2$ items have $T_0<t_I$ (at most $e^{-n^{3/4}/8}$). Off these events each item with $T_0<t_I$ or $T_1<t_I$ has both values in the same cell and is alone there, so these items occupy the same top ranks in both lists, and there are at least $m$ of them. Take $k=16l$; $l$ is arbitrary.
+
+On this event $D_n=\sum_{r>m}(Y_0(r)-Y_1(r))/r$. By Hoeffding and $\sum_{r>m}r^{-2}\le1/m$, the label noise of each list exceeds a given $x>0$ with negligible probability. It remains to show that $A_i'=\sum_{r>m}(h_i(T_i(r))-q)/r$ is within $x$ of $\mu_i=\int_0^1(h_i-q)t^{-1}dt$ up to negligible probability. By the Dvoretzky--Kiefer--Wolfowitz inequality $|T_i(r)-r/n|\le n^{-1/4}$ for all $r$ except with probability $2e^{-2\sqrt n}$. Then for $r>m$ and large $n$, $T_i(r)\ge n^{-1/8}/8$ and $|\frac1r-\frac1{nT_i(r)}|\le8n^{-1/8}/r$, with total effect at most $8n^{-1/8}H_n$. So $A_i'$ is, up to $o(1)$, $\frac1n$ times the sum of $G(T)=(h_i(T)-q)/T$ over items of rank above $m$. Replacing ``rank above $m$'' by ``$T_i>m/n$'' affects $O(n^{3/4})$ items with $|G|=O(n^{1/8})$, an effect $O(n^{-1/8})$. Finally $\frac1n\sum_jG(T_i(X_j))\one\{T_i(X_j)>m/n\}$ is a mean of i.i.d.\ terms of size $O(n^{1/8})$; by Hoeffding it is within $x$ of its mean except with probability $2\exp(-c_xn^{3/4})$, and its mean tends to $\mu_i$. So $D_n$ has the sign of $\mu$ except with negligible probability, and summing over $n\ge N$ gives CD.
+
+\emph{(iii) If $\psi(e)=O(e^k)$ for all $k$ and $\mu=0$, CD fails.} Let $J(t)=\int_0^t(h_0-h_1)=\PP(Y=1,T_0<t)-\PP(Y=1,T_1<t)$, so $|J(t)|\le\psi(t)\le C_3t^3$. By \eqref{eq:one} and $\mu=0$, $\EE D_n=-\int_0^1\frac{(1-t)^n}tdJ(t)=\int_0^1J(t)\frac{d}{dt}\frac{(1-t)^n}t\,dt$, so
+\[|\EE D_n|\le C_3\int_0^1\bigl(n(1-t)^{n-1}t^2+(1-t)^nt\bigr)dt=O(n^{-2}).\]
+On the other hand put $d_j=\frac1{R_0(j)}-\frac1{R_1(j)}$ in \eqref{eq:sym} and use Cauchy--Schwarz over the $n$ items:
+\begin{equation}\label{eq:abs}
+\EE|D_n|\ge\tfrac1{2\sqrt2}\,n^{-1/2}\,\EE\sum_j|Y_j-Y_j'||d_j|=\tfrac1{2\sqrt2}\,n^{1/2}\,\EE\bigl[2\eta(X_1)(1-\eta(X_1))|d_1|\bigr].
+\end{equation}
+As $n|d_1|\to|1/T_0(X_1)-1/T_1(X_1)|$ a.s., Fatou's lemma and $\PP(T_0\ne T_1,0<\eta<1)>0$ give $\EE|D_n|\ge c'n^{-1/2}$. So $\EE D_n^{\pm}=\frac12(\EE|D_n|\pm\EE D_n)\ge\frac{c'}3n^{-1/2}$ for large $n$, and since $|D_n|\le H_n$, both $\PP(D_n>0)$ and $\PP(D_n<0)$ are at least $\frac{c'}3n^{-1/2}/H_n$. \qed
+
+\begin{remark}
+For $0<\beta<\frac12$ and any pair with $\int(h_0-h_1)t^{-\beta}=0$ and $\PP(T_0\ne T_1,0<\eta<1)>0$, the last argument also shows that CD fails under $r^{-\beta}$: \eqref{eq:phi} gives $\EE D_n^\beta=O(1)$, the analogue of \eqref{eq:abs} gives $\EE|D_n^\beta|\ge c'n^{1/2-\beta}$, and $|D_n^\beta|\le n^{1-\beta}/(1-\beta)$. So $1/r$ is not the exact point at which ``every pair'' stops being distinguishable; what changes at $1/r$ is that equality at the single point $t=0$ is enough, with no integral to balance.
+\end{remark}
+
+\section{Related work}
+
+\emph{Wang et al.}~\cite{wang} (the statements were read in both the COLT and arXiv versions, the appendix proofs of Theorems 2, 4 and 6 in the arXiv version, whose numbering we use; these are Theorems 6, 8 and 10 in the COLT version). It has the model, the definition, the limit value of NDCG for $1/r$, distinguishability for the logarithmic discount and for $r^{-\beta}$ when limits differ, and failure for summable discounts. It lacks any result on distinguishability for $1/r$ or for $k=o(n)$, and its Theorem 4(2) needs the correction above.
+\emph{He, Wang, Chen and Liu}~\cite{he} is an earlier report on convergence of the same measures. It gives limits by decay type, including $1/r$; on that ground it recommends discounts $r^{-\beta}$, $\beta\in(0,1]$, for model selection. It does not study the order of two rankers at a common limit. I read its main theorems only.
+\emph{Kanoulas and Aslam}~\cite{kanoulas,kanoulasthesis} choose discounts by variance decomposition on TREC data and find $1/r$ among the least stable; empirical, with no asymptotics in list length. I read the thesis chapter, not the conference paper.
+\emph{Shang, Sun and Lam}~\cite{shang} transfer the logarithmic-discount theorem to a fairness measure and remark, without proof, that consistency ``is not exactly guaranteed'' for $r^{-\alpha}$.
+\emph{Jeunen, Potapov and Ustimenko}~\cite{jeunen} show that normalising DCG can reverse the order of rankers after averaging over contexts. That is a different effect: here both lists share one ideal DCG. The last two papers were read in part.
+
+Searches on 2 January 2027 found no earlier answer and no published correction. They covered the web; citation contexts of the 414 of 573 citing papers for which Semantic Scholar supplied text; GitHub issues of the Physics Commons tracker and its problem index; and the files of \texttt{ProgramComputer/\allowbreak open-math-research} and six smaller public collections of machine-made proofs (files below 300\,kB). For \texttt{lefttosolve2/\allowbreak open-math-agents} we searched a public mirror of the files below 300\,kB, and file names only in the original, whose listing was truncated by the server.
+
+\section{Limitations and open questions}
+
+Failure in the limit at $1/r$ needs exactly equal top relevance. Theorem~\ref{thm:main} shows that the finite-length effect does not. Labels are binary and scores have no ties. Lists are i.i.d.\ samples from one population, which real query results are not. No real ranking data were used. The constants $p,n_0$ are not useful numerically, and the probabilities in Section~\ref{sec:example} are not certified bounds. All proofs were written and checked by sessions of one AI model family.
+
+Open: (1) graded labels, where a tie of \emph{mean} gain at the top may coexist with different label distributions; (2) the best constant in the exponent $e^{\Theta(1/\delta)}$; (3) balanced pairs at $\beta=\frac12$, and for $\beta\in(\frac12,1)$ when $\psi(e)/e\not\to1$; (4) cut-offs of exact order $n^{2g/(1+2g)}$, and whether Theorem~\ref{thm:cut}(b) can be strengthened to full CD; (5) whether top values 0 or 1 admit a complete criterion like Theorem~\ref{thm:crit}.
+
+\begin{thebibliography}{9}\small
+\bibitem{wang} Y.~Wang, L.~Wang, Y.~Li, D.~He, W.~Chen, T.-Y.~Liu. A theoretical analysis of NDCG type ranking measures. \emph{COLT 2013}, PMLR 30:25--54. arXiv:1304.6480.
+\bibitem{he} D.~He, L.~Wang, W.~Chen, T.-Y.~Liu. Convergence analysis of ranking measures for web search. Microsoft Research technical report MSR-TR-2010-144.
+\bibitem{kanoulas} E.~Kanoulas, J.~A.~Aslam. Empirical justification of the gain and discount function for nDCG. \emph{CIKM 2009}, 611--620.
+\bibitem{kanoulasthesis} E.~Kanoulas. PhD thesis, Northeastern University, 2009, Chapter 5.
+\bibitem{shang} J.~Shang, M.~Sun, N.~S.~N.~Lam. List-wise fairness criterion for point processes. \emph{KDD 2020}. doi:10.1145/3394486.3403246.
+\bibitem{jeunen} O.~Jeunen, I.~Potapov, A.~Ustimenko. On (normalised) discounted cumulative gain as an off-policy evaluation metric for top-$n$ recommendation. \emph{KDD 2024}. arXiv:2307.15053.
+\bibitem{explainit} V.~Jeyakumar, O.~Madani, A.~Parandeh, A.~Kulshreshtha, W.~Zeng, N.~Yadav. ExplainIt! -- a declarative root-cause analysis engine for time series data. \emph{SIGMOD 2019}. arXiv:1903.08132.
+\end{thebibliography}
+\end{document}

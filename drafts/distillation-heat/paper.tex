@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\hF}{h_F}
+\newcommand{\eps}{\varepsilon}
+\title{The least heat input of any network of equilibrium stages\\ that separates a mixture with constant relative volatilities}
+\author{AI generated manuscript. Unconfirmed: no outside review.}
+\date{2 January 2027}
+\begin{document}\maketitle
+
+\begin{abstract}
+\noindent We consider networks of equilibrium stages, mixers, splitters, heaters and coolers, with arbitrary connections and recycles, that separate one feed into its pure components. Relative volatilities are constant and the same everywhere, and the enthalpies of boiling liquid and of saturated vapour are linear in composition. We prove that the total heat input is at least the highest peak of the feed's $V_{\min}$ diagram minus the heat content of the feed, and that finite networks with nearly pure products come arbitrarily close to this value. The feed may be subcooled, boiling, two-phase, saturated or superheated. The value is the one Halvorsen and Skogestad derived for the generalised Petlyuk arrangement. They conjectured in 2003 that no other arrangement needs less. A 2021 paper still describes the case of four or more components as open, in a version for standard column configurations that also allows some internal heat exchange. The lower bound also covers several feeds and impure products. All heat put in is counted. Heat passed between streams inside the network can reduce the external demand below the bound, except when no component of the condensing stream is lighter than any component of the boiling stream. The proof uses one convex function of a stream. We have not been able to open several earlier papers, which are listed.
+\end{abstract}
+
+\section{The question}
+Distillation columns can be joined in very many ways. For five components there are thousands of standard configurations \cite{nallasivam}. A designer who wants low heat use needs to know how far a given scheme is from the best possible one. Halvorsen and Skogestad \cite{hs3} found the minimum boil-up of the fully coupled (generalised Petlyuk) arrangement: it is set by the single hardest split between neighbouring components, the highest peak of the $V_{\min}$ diagram. They then wrote that this arrangement needs the least vaporisation of all arrangements without internal heat exchange. Halvorsen's thesis \cite{thesis} says of this: ``We have not presented a complete proof, so the above conclusion is a conjecture.''
+
+We prove the statement for every network, not only for a list of column configurations, and show that the value is the exact infimum over finite networks.
+
+\section{Model}
+There are $n\ge2$ components with constants $\alpha_1>\dots>\alpha_n>0$. A \emph{stream} is a pair $(w,h)$: $w\in\mathbb R^n_{\ge0}$ holds the component flows, $|w|=\sum_i w_i$, and $h$ is the heat content measured from boiling liquid, in units of the latent heat. Boiling liquid has $h=0$, saturated vapour $h=|w|$, a two-phase stream $0<h<|w|$, a subcooled liquid $h<0$ and a superheated vapour $h>|w|$. A network is a finite set of the following units at steady state, connected in any way.
+\begin{itemize}\itemsep0pt
+\item \textbf{Mixer:} adds the pairs $(w,h)$. \textbf{Splitter:} divides a stream into proportional parts.
+\item \textbf{Stage:} receives any streams and returns a boiling liquid $l=Lx$ and a saturated vapour $v=Vy$ in equilibrium, $y_i=\alpha_ix_i/S$, $S=\sum_i\alpha_ix_i$. Components and heat are conserved.
+\item \textbf{Heater} and \textbf{cooler:} change $h$ to $h+Q$ or $h-Q$, with $Q\ge0$.
+\end{itemize}
+Let $B$ be the sum of $Q$ over all heaters and $C$ that over all coolers. If all streams are saturated, a stage conserves liquid and vapour totals separately, which is the usual constant molar flow model, and $B$ is the total vaporisation. Reboilers, condensers, flashes, side draws and liquid-only or two-way couplings are all included. So is a stage with one vapour efficiency $E$ for all components: a fraction $1-E$ of the vapour bypasses an equilibrium stage.
+
+\begin{remark}[Unequal latent heats]
+Suppose boiling liquid has enthalpy $\sum_i a_iw_i$ and saturated vapour $\sum_i(a_i+\lambda_i)w_i$. Measure component $i$ in units of its latent heat, $\hat w_i=\lambda_iw_i$, and put $h=\text{enthalpy}-\sum_i a_iw_i$. Then saturated vapour has $h=|\hat w|$, and equilibrium reads $\hat y_i\propto\alpha_i\hat x_i$ with the same $\alpha_i$. Everything below then holds with $\hat w$ in place of $w$. The constant molar flow assumption is therefore not needed; this scaling is classical.
+\end{remark}
+
+\section{One function of a stream}
+Fix a split $j\in\{1,\dots,n-1\}$ and a number $\theta\in(\alpha_{j+1},\alpha_j)$. Let $k_i=\alpha_i/(\alpha_i-\theta)$, so that $k_i>1$ for $i\le j$ and $k_i<0$ for $i>j$. Define
+\[ \Phi(w,h)=\pos{k\cdot w-h},\qquad \pos t=\max(t,0). \]
+
+\begin{lemma}\label{lem:units}
+(a) $\Phi$ does not increase in a mixer and is conserved by a splitter. (b) It does not increase in a stage. (c) A heater does not increase it. (d) A cooler that removes $Q$ increases it by at most $Q$.
+\end{lemma}
+\begin{proof}
+The function is convex and homogeneous of degree one, which gives (a). Parts (c) and (d) hold because $0\le\pos{t+Q}-\pos{t}\le Q$. For (b) let $D=\sum_i\alpha_ix_i/(\alpha_i-\theta)$. For the liquid outlet $k\cdot l-0=LD$. For the vapour outlet, since $k_i-1=\theta/(\alpha_i-\theta)$,
+\[ k\cdot v-|v|=\sum_i(k_i-1)\frac{V\alpha_ix_i}{S}=\frac{V\theta}{S}\,D . \]
+Both have the sign of $D$. So the sum of $\Phi$ over the outlets is the positive part of the sum of $k\cdot w-h$ over the outlets. By conservation this is the same sum over the inlets, and its positive part is at most the sum of $\Phi$ over the inlets.
+\end{proof}
+
+\begin{theorem}[General bound]\label{thm:general}
+For every network, with any number of feeds and products, and every $\theta$ as above,
+\[ C\ge\sum_{\rm products}\Phi-\sum_{\rm feeds}\Phi,\qquad
+   B\ge\sum_{\rm products}(\Phi+h)-\sum_{\rm feeds}(\Phi+h). \]
+\end{theorem}
+\begin{proof}
+Sum (outlets minus inlets) of $\Phi$ over all units. Internal streams cancel, which leaves products minus feeds. By Lemma~\ref{lem:units} the sum is at most $C$. The heat balance $B-C=\sum_{\rm products}h-\sum_{\rm feeds}h$ gives the second form.
+\end{proof}
+
+\section{Lower bound for one feed}
+Let the feed be $(f,\hF)$ with all $f_i>0$ and any $\hF$. On $(\alpha_{j+1},\alpha_j)$ the function $\theta\mapsto\sum_i\alpha_if_i/(\alpha_i-\theta)$ increases from $-\infty$ to $+\infty$. Let $\theta_j$ be the point where it equals $\hF$ (Underwood's feed equation) and set
+\begin{equation}\label{eq:V}
+ V_j=\sum_{i\le j}\frac{\alpha_if_i}{\alpha_i-\theta_j},\qquad M=\max_{1\le j\le n-1}V_j .
+\end{equation}
+$V_1,\dots,V_{n-1}$ are the peaks of the $V_{\min}$ diagram \cite{hs3}, as top vapour flows.
+
+\begin{theorem}[Lower bound]\label{thm:lower}
+Let every product have $h\ge0$.\\
+(i) If every product is a pure component, then $B\ge M-\hF$.\\
+(ii) More generally, fix $j$ and assign each product to the light or the heavy side of split $j$. Let $\delta_i$ be the flow of component $i$ that leaves on the wrong side. Then, with $k_i=\alpha_i/(\alpha_i-\theta_j)$,
+\begin{equation}\label{eq:impure} B\ \ge\ V_j-\hF-\sum_{i\le j}k_i\delta_i-\sum_{i>j}|k_i|\delta_i . \end{equation}
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:general} at $\theta=\theta_j$. By definition $k\cdot f=\hF$, so the feed contributes $\Phi+h=\hF$. A product $(p,h)$ on the light side has $\Phi+h\ge k\cdot p$, and one on the heavy side has $\Phi+h\ge0$. Hence $B\ge\sum_{\rm light}k\cdot p-\hF$. The light products contain $f_i-\delta_i$ of each $i\le j$ and $\delta_i$ of each $i>j$, and $\sum_{i\le j}k_if_i=V_j$. This is (ii). For pure products put each on its own side, so $\delta=0$, and maximise over $j$.
+\end{proof}
+
+With all $\delta_i=0$, part (ii) also covers products that are groups of neighbouring components: the bound is then the largest $V_j-\hF$ over the splits $j$ that no product straddles. A finite network cannot make exactly pure products from a feed that contains every component. Part (ii) is the form for real products, and it tends to (i) as the $\delta_i$ tend to 0.
+
+If the feed arrives as separate liquid and vapour streams in equilibrium with each other, each has $\Phi=0$ at $\theta_j$ (the two values share a sign and add to 0), so nothing changes. If the two are not in equilibrium, the feed is already partly separated, and Theorem~\ref{thm:general} gives a smaller bound.
+
+\begin{corollary}[What costs extra]\label{cor:loss}
+Let all products be pure boiling liquids and let $V_{j^*}=M$. Each cooler that condenses $Q$ of pure saturated vapour $i>j^*$, and each heater that boils $Q$ of pure liquid $i\le j^*$, raises the lower bound by its full duty $Q$.
+\end{corollary}
+\begin{proof}
+At $\theta_{j^*}$ the first leaves $\Phi=0$ unchanged, while Lemma~\ref{lem:units}(d) allowed a rise of $Q$. The second lowers $\Phi$ by $Q$, while (c) allowed 0. Adding these unused amounts in the proof of Theorem~\ref{thm:general} gives the claim.
+\end{proof}
+
+\begin{corollary}[Ordered internal heat exchange is free of charge]\label{cor:exchange}
+Suppose some heat is passed inside the network from a stream $s$ to a stream $t$, both with $0\le h\le|w|$ before and after, and that no component of $s$ is lighter than any component of $t$. Then Theorems~\ref{thm:general} and~\ref{thm:lower} hold with $B$ and $C$ counting external heat only, without these exchanges.
+\end{corollary}
+\begin{proof}
+It is enough that $\Phi(s)+\Phi(t)$ does not increase when $Q$ passes from $s$ to $t$. If $t$ contains a component $i>j$, then every component of $s$ has index above $j$. So $k\cdot s\le0$ and $\Phi(s)=0$ before and after, while $\Phi(t)$ does not increase. If all components of $t$ have index at most $j$, then $k\cdot t\ge|t|\ge h_t$ before and after, so $\Phi(t)$ falls by exactly $Q$, and $\Phi(s)$ rises by at most $Q$.
+\end{proof}
+
+\section{The bound is the infimum over finite networks}
+\begin{theorem}[Sharpness]\label{thm:sharp}
+For every feed $(f,\hF)$ with all $f_i>0$ and every $\delta>0$ there is a finite network whose $n$ products are liquids of purity at least $1-\delta$, with $B\le M-\hF+\delta$. Hence $M-\hF$ is exactly the least heat input in the limit of pure products.
+\end{theorem}
+The second sentence follows from the first and \eqref{eq:impure}. The proof of the first has four steps.
+
+\paragraph{Step 1: compositions described by roots.} For $r=(r_1,\dots,r_{n-1})$ with $r_j\in(\alpha_{j+1},\alpha_j)$ put $R(z)=\prod_j(z-r_j)$, $D(z)=\prod_i(z-\alpha_i)$ and $X_i(r)=R(\alpha_i)/(\alpha_iD'(\alpha_i))$. Interlacing makes all $X_i>0$. Partial fractions give
+\begin{equation}\label{eq:pf}
+ \sum_i\frac{\alpha_iX_i}{\alpha_i-z}=-\frac{R(z)}{D(z)},\qquad \sum_i\alpha_iX_i=1,\qquad |X(r)|=\frac{\prod_jr_j}{\prod_i\alpha_i}.
+\end{equation}
+(The second is the leading coefficient, the third is $z=0$.) Replacing one root $r_m$ by $t$ multiplies $X_i$ by $(\alpha_i-t)/(\alpha_i-r_m)$. Boiling liquid of composition $X/|X|$ is in equilibrium with vapour $\alpha\circ X$, the vector $(\alpha_iX_i)$, which has total 1.
+
+\begin{lemma}[Section]\label{lem:section}
+Let $P$ and $Q$ be compositions $X(\cdot)$ that differ in one root only, which is $\rho$ for $P$ and $\tau<\rho$ for $Q$. A countercurrent section with vapour flow $V$ up and liquid flow $L=V\tau|P|=V\rho|Q|$ down has steady profiles whose bottom end is as close as we like to equilibrium at $P$ and whose top end is as close as we like to equilibrium at $Q$. Its net upward component flow is $w=V\,P\circ(\alpha-\tau)=V\,Q\circ(\alpha-\rho)$.
+\end{lemma}
+\begin{proof}
+The two forms of $L$ agree by \eqref{eq:pf}, and those of $w$ because $Q_i=P_i(\alpha_i-\tau)/(\alpha_i-\rho)$. Let the liquid leaving a stage have composition proportional to $P+cQ$, $c>0$. Its vapour is $V\alpha\circ(P+cQ)/(1+c)$. The liquid entering from above must be this minus $w$:
+\[ \frac{V}{1+c}\bigl[\alpha\circ P-P\circ(\alpha-\tau)+c\,(\alpha\circ Q-Q\circ(\alpha-\rho))\bigr]=\frac{V}{1+c}\,(\tau P+c\rho Q), \]
+which is proportional to $P+c'Q$ with $c'=c\rho/\tau>c$ and has total $L$. So $c$ grows geometrically up the section. Start with small $c$ and stop at large $c$.
+\end{proof}
+
+\paragraph{Step 2: the network with ideal ends.} Let $\theta_1,\dots,\theta_{n-1}$ be the roots in \eqref{eq:V}. For small $\eps>0$ let $s_j=\alpha_j-\eps$ and $t_j=\alpha_{j+1}+\eps$. For $1\le a\le b\le n$ let node $[a,b]$ be the composition $X$ whose root number $m$ is $s_m$ for $m<a$, $\theta_m$ for $a\le m<b$ and $t_m$ for $m\ge b$. As $\eps\to0$ it tends to a mixture of components $a,\dots,b$ only. A node is a junction where liquids of composition $X/|X|$ and vapours $\alpha\circ X$ are collected and redistributed. Each node with $a<b$ is joined by a section upwards to $[a,b-1]$ (root $\theta_{b-1}$ becomes $t_{b-1}$) and by a section downwards to $[a+1,b]$ (root $\theta_a$ becomes $s_a$). Both are sections of Lemma~\ref{lem:section}.
+
+\emph{Flows.} If a node receives net vapour $V_0$ and net liquid $L_0$, write $A=L_0/|X|$. By Lemma~\ref{lem:section} the liquid flows at this node are $V_Tt_{b-1}|X|$ and $V_Bs_a|X|$, so the vapour flows $V_T$ (upper section) and $V_B$ (lower section) must satisfy $V_T-V_B=V_0$ and $V_Bs_a-V_Tt_{b-1}=A$:
+\begin{equation}\label{eq:VT}
+ V_T=\frac{A+s_aV_0}{s_a-t_{b-1}},\qquad V_B=\frac{A+t_{b-1}V_0}{s_a-t_{b-1}} .
+\end{equation}
+They are positive if $A+uV_0>0$ for all $u\in[t_{b-1},s_a]$. At a lower node this sum is made of contributions $V_T'(u-\theta_b)$ from $[a,b+1]$, where the section ends with $L=V_T'\theta_b|X|$, and $V_B'(\theta_{a-1}-u)$ from $[a-1,b]$. Both are positive, because $\theta_b<t_{b-1}$ and $s_a<\theta_{a-1}$.
+
+\emph{Feed.} The feed enters node $[1,n]$, whose roots are the $\theta_j$. The function $\sum_i\alpha_if_i/(\alpha_i-z)-\hF$ vanishes at all $\theta_j$, has simple poles at the $\alpha_i$ and tends to $-\hF$ at infinity. So it equals $-(A+\hF z)R(z)/D(z)$ for some constant $A$. Comparing residues at $\alpha_i$ gives $f_i=(A+\hF\alpha_i)X_i$. Thus $A+\hF\alpha_i>0$ for all $i$, hence $A+\hF u>0$ for $u\in[\alpha_n,\alpha_1]$, and $f$ is the sum of $A|X|$ of liquid $X/|X|$ and $\hF$ of vapour $\alpha\circ X$ (formally, if one is negative). This holds for every $\hF$. Put one real stage at this node. It receives the feed, the liquid from the upper section and the vapour from the lower one. By the balances just shown, its outlets are the liquid and vapour that the two sections need.
+
+\emph{Pools.} Node $[i,i]$ is pool $i$; its composition tends to pure $i$. Let $W_j$ be the net vapour that reaches pools $1,\dots,j$. Consider all nodes $[a,b]$ with $b\le j$. The sections entering this set from outside are the upper sections of the nodes $[a,j+1]$, $a\le j$. Each has net flow $w=V\,X\circ(\alpha-t_j)$, where $X$ has root $\theta_j$. With $k_i=\alpha_i/(\alpha_i-\theta_j)$, \eqref{eq:pf} gives $k\cdot w=V\sum_i\alpha_iX_i+V(\theta_j-t_j)\sum_i\alpha_iX_i/(\alpha_i-\theta_j)=V$. Summing, $W_j=k\cdot g$, where $g$ is the net component flow into pools $1,\dots,j$. All flows have finite limits as $\eps\to0$, since $s_a-t_{b-1}\to\alpha_a-\alpha_b>0$. In the limit each pool receives its own component only, so by the overall balance it receives $f_i$ of it. Hence $W_j\to V_j$.
+
+\emph{Levelling.} Let $M_\eps=\max_jW_j$, which tends to $M$. Pools $j+1$ and $j$ differ only in root $j$, which is $s_j$ or $t_j$. Join them by a section of Lemma~\ref{lem:section} with $j+1$ at the bottom and vapour flow $M_\eps-W_j$ (none if this is 0). Its net component flow tends to 0 with $\eps$. Now the net vapour arriving is $M_\eps$ at pool 1, $\hF-M_\eps$ at pool $n$, and $(W_i-W_{i-1})+(M_\eps-W_i)-(M_\eps-W_{i-1})=0$ at every other pool. So pool $i$, $1<i<n$, needs no phase change, and its surplus is a boiling liquid of composition $X/|X|$ whose flow tends to $f_i$. This is product $i$.
+
+\paragraph{Step 3: condenser and reboiler.} Write $x=X/|X|$ and $y=\alpha\circ X$ at pool 1. Pool 1 receives vapour $M_\eps y$ and must return liquid $Rx$, where $R\to M-f_1\ge V_1-f_1=f_1\theta_1/(\alpha_1-\theta_1)>0$. Condense all the vapour. Use
+\[ Rx=(1-\kappa\eps)Ry+c,\qquad c=R\,(x-(1-\kappa\eps)y), \]
+with a constant $\kappa$. Here $y_i/x_i=\alpha_i|X|$ and $|X|=\alpha_1^{-1}\prod_{m\ge2}(1+\eps/\alpha_m)$. For $i\ge2$ the ratio tends to $\alpha_i/\alpha_1<1$, and $x_i$ is exactly of order $\eps$. For $i=1$ the ratio is $1+O(\eps)$. So if $\kappa$ is large, $c/\eps$ tends to a strictly positive vector. At pool $n$ the vapour $By$ with $B=M_\eps-\hF$ must be made from liquid $x$, where $B\to M-\hF\ge V_j-\hF=\sum_{i>j}\alpha_if_i/(\theta_j-\alpha_i)>0$. Use $By=(1-\kappa\eps)Bx+c'$ and boil this mixture. Now $|X|=\alpha_n^{-1}\prod_{m<n}(1-\eps/\alpha_m)$, and $c'/\eps$ tends to a strictly positive vector in the same way. The product compositions form a matrix $I+O(\eps)$, so for small $\eps$ both $c$ and $c'$ are positive combinations, with total $O(\eps)$, of the products themselves. Draw them from there. What is left at pools 1 and $n$ tends to $f_1$ and $f_n$ and is the product. All units now balance exactly, the only heater has duty $M_\eps-\hF$, and every impurity is $O(\eps)$.
+
+\paragraph{Step 4: finite sections.} Fix $\eps$. All compositions in Step 3 are strictly positive. Give each section $2K$ stages with $c$ in Lemma~\ref{lem:section} running from small to large. Each stream $p$ needed at a section inlet is then available only as some $p'$ with the same phase and total and $p'\to p$ as $K\to\infty$; the stage at the feed and the two mixtures of Step 3 are continuous in their inlets. Let $0<\eta<1$. Deliver $p=(1-\eta)p'+(p-(1-\eta)p')$. The second term tends to $\eta p$, so for large $K$ it is strictly positive. Provide it from a separate auxiliary plant that splits a small part of the feed into nearly pure products. Lemma~\ref{lem:crude} gives such a plant, finite, with purities so high that all the normalised correction terms are positive combinations of its products (for fixed $\eps$ these terms lie near finitely many strictly positive vectors). Corrections that must be vapour are boiled. Send the unused parts $\eta p'$, condensed if necessary, to product 1, and the unused auxiliary products to the matching products. The auxiliary plant needs a fraction $O(\eta)$ of the feed, and the main network is scaled down to the rest. The heat input exceeds $M_\eps-\hF$ by $O(\eta)$, and the impurities change by $O(\eta)$ plus a term that vanishes as $K\to\infty$. Choose $\eps$, then $\eta$, then $K$. This proves Theorem~\ref{thm:sharp}.\hfill$\square$
+
+\begin{lemma}[A crude plant]\label{lem:crude}
+For every $\zeta>0$ there is a finite network that splits the feed into $n$ liquid products, each with impurity at most $\zeta$.
+\end{lemma}
+\begin{proof}
+Take one column with a total condenser, $N$ stages, the feed on an inner stage, the reboiler heat put into the lowest stage, top vapour $V$ and distillate flow $D=\sum_{i\le j}f_i$. For large $V$ all section flows are positive. \emph{A steady state exists.} Given stage compositions $x$, fix the ratios $\alpha_i/S$ and solve the linear component balances. The matrix is a nonsingular $M$-matrix, since each component can leave, and the solution is positive. Normalise it stage by stage. This maps a product of simplices continuously to itself and has a fixed point (Brouwer). At a fixed point the sums over components before normalisation solve the total balances, whose only solution is 1, so nothing was rescaled.
+
+Keep $N$ and let $V\to\infty$. Passing streams differ in composition by $O(1/V)$, so in the limit (along a subsequence) each stage's vapour has the composition of the liquid on the stage above, and distillate $X$ and bottoms $Y$ satisfy $X\propto\alpha^N\circ Y$ (Fenske). Let $i\le j<m$, $G=|f|-D$ and $\rho=\min_i\alpha_i/\alpha_{i+1}$. From $DX+GY=f$ we get $(DX_m)(GY_i)=(\alpha_m/\alpha_i)^N(DX_i)(GY_m)\le\rho^{-N}f_if_m$. Summing over $i$ and $m$, (heavy flow in the distillate)$\times$(light flow in the bottoms)$\,\le\rho^{-N}|f|^2$. The choice of $D$ makes the two factors equal, so each is at most $\rho^{-N/2}|f|$. Take $N$ and then $V$ large. Apply this with $j=1$, then feed the bottoms to a column that takes the light group $\{1,2\}$ overhead, and so on. Each bottoms contains all components in positive amounts, so the argument repeats.
+\end{proof}
+
+\section{What it changes: examples}
+\paragraph{Agreement with published optima.} Table~\ref{tab} compares $M-\hF$ with fully coupled optima obtained by others. Small differences come from volatilities printed to three digits: for the aromatics, reading 1.17 as 1.165 or 1.175 moves the bound from 256 to 246~kmol/h.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llrr}\hline
+Feed, 100 kmol/h & Relative volatilities & published & $M-\hF$\\\hline
+Benzene, toluene, \emph{p}-, \emph{o}-xylene 55/15/15/15 \cite{mathew} & 6.24, 2.55, 1.17, 1 & 248 & 251.1\\
+Five paraffins 10/20/10/30/30 \cite{mathew} & 6.41, 5.00, 2.54, 2.10, 1 & 232 & 233.0\\
+Five alcohols 10/20/15/40/15 \cite{mathew} & 14.02, 8.16, 4.15, 2.00, 1 & 144 & 143.7\\
+Crude oil, $\hF=43.9$ \cite{gooty} & 45.3, 14.4, 4.7, 2, 1 & 69.96 & 69.96\\\hline
+\end{tabular}
+\caption{Least vaporisation in kmol/h. The published values are for the fully coupled configuration.}\label{tab}
+\end{table}
+
+\paragraph{A design decision.} For the aromatics feed, the best sequence of simple columns (one condenser and one reboiler each) needs 346 kmol/h. With the components' own latent heats (30.7, 33.2, 35.7 and 36.2 MJ/kmol) this is 3.29~MW, against a bound of 2.42~MW. A direct sequence with two thermal couplings needs 284 kmol/h \cite{mathew}. The bound now says that no further rearrangement of stages, however complex, can save more than about 13\,\% of that (the source gives 284 and 248 for the same volatilities; the printed three digits give 287 and 251). An engineer who needs more must leave the class: exchange heat between unordered streams, use several pressures, or add a heat pump. The same source shows the first: letting condensing \emph{p}-xylene boil the toluene--xylene mixture brings the demand down to 208 kmol/h. That exchange is not ordered in the sense of Corollary~\ref{cor:exchange}, because the boiling stream contains \emph{o}-xylene, which is heavier. The bound also justifies the common use of the fully coupled value as a lower bound when configurations are ranked by computer \cite{nallasivam}, beyond the configurations listed there.
+
+\paragraph{Ordinary and extreme cases.} For 17 feeds with four to six components from \cite{mathew,gooty}, all taken as boiling liquids, the best simple sequence needs 1.38 to 2.65 times the minimum, with a median of 1.86. That gap belongs to known technology; the new information is that nothing lies below it. Purity matters for close-boiling pairs. In the aromatics example $k=10.6$ and $-16.7$ for the xylenes at the critical split. If 1\,\% of each xylene leaves in the other's product, \eqref{eq:impure} falls by 4.1 kmol/h, or 1.6\,\%.
+
+\paragraph{Finite stages.} We simulated a ternary Petlyuk network ($\alpha=4,2,1$, equimolar boiling liquid). With 20 stages a section and 5\,\% more heat than the minimum the lowest product purity was 99.15\,\%. With 40 stages and 2\,\% more it was 99.93\,\%.
+
+\section{Related work}
+\begin{itemize}\itemsep1pt
+\item \textbf{Halvorsen and Skogestad} \cite{hs3}, \textbf{Halvorsen} \cite{thesis}. They derive the value $M-\hF$ for the generalised Petlyuk arrangement and show that direct coupling is best at a single junction between two columns. They state optimality over all arrangements as a conjecture. We read section 6 of the paper and the matching chapter of the thesis. They have the value and the attaining arrangement with infinite stages. They lack the bound for all networks.
+\item \textbf{Fidkowski and Kr\'olikowski} \cite{fk}. Cited in \cite{hs3} for a ternary proof against side strippers, side rectifiers and the direct and indirect sequences. In \cite{mathew} it is cited, together with a 1990 paper by the same authors and a 1999 paper by Agrawal and Fidkowski, for a ternary proof within regular-column configurations. We could not open it.
+\item \textbf{Fidkowski and Agrawal} \cite{fa}. Cited in \cite{mathew} for the same conjecture with more components. We could not open it.
+\item \textbf{Mathew et al.} \cite{mathew}. They restate the conjecture for regular-column configurations and extend it to a restricted set of internal heat exchanges. Of the extended form they write: ``For four and more components, the conjecture is yet to be proved or disproved.'' Theorem~\ref{thm:lower} settles the original part, without heat exchange. Corollary~\ref{cor:exchange} covers the exchanges in their set for which no component of the condensing stream is lighter than any of the boiling stream. Their set also allows overlapping streams, which we do not settle.
+\item \textbf{Nallasivam et al.} \cite{nallasivam}, \textbf{Tumbalam Gooty et al.} \cite{gooty}. Global optimisation over listed configurations. The first uses the fully coupled value as a lower bound within its search space; the second calls its optimality a hypothesis found true in simulations.
+\item \textbf{Drake and Manousiouthakis} \cite{drake}, \textbf{Takase and Hasebe} \cite{takase}. Linear programs over all distillation networks on a composition grid, for particular mixtures. From the summaries we saw, they give numerical optima. We could not open the full texts, which might contain a related bound.
+\item \textbf{Mathew, Tawarmalani and Agrawal} \cite{recovery}. Bounds on component recoveries in a single column, seen in abstract only.
+\end{itemize}
+Searches of Crossref, the lists of papers citing \cite{hs3}, \cite{fk} and \cite{fa}, and the web showed no earlier proof. The argument is short, so an earlier one in a source we did not see remains possible.
+
+\section{Limitations and open questions}
+\begin{itemize}\itemsep1pt
+\item \textbf{Constant relative volatilities} are essential to Lemma~\ref{lem:units}(b). If they vary from stage to stage the two outlets can have opposite signs, and we have no bound. Azeotropes and multi-pressure schemes are excluded for this reason.
+\item \textbf{Heat is counted by amount}, not by temperature. The attaining network takes in all heat at its hottest point and gives it off at its coldest, so the bound is not the minimum of exergy or of heat-pump work.
+\item \textbf{The attaining network is a proof device.} It needs very many stages and is not a recommended design. Capital cost and pressure drop are ignored.
+\item \textbf{Impure products and several feeds.} We do not know whether the best value over $\theta$ in Theorem~\ref{thm:general} is the exact minimum there.
+\item \textbf{Internal heat exchange.} Is there a sharp bound for overlapping streams, in particular for the rest of the restricted set in \cite{mathew}?
+\item \textbf{Checks.} The accompanying \texttt{verify.py} tests the unit inequalities, Theorem~\ref{thm:general} on 248 random networks, all balances of Steps 1--3 for 120 feeds with two to six components, and the numbers above. Step 4 and Lemma~\ref{lem:crude} are checked by reading only. Neither the proof nor the text has had an outside review.
+\end{itemize}
+
+\begin{thebibliography}{99}\small\itemsep1pt
+\bibitem{hs3} I.~J. Halvorsen, S. Skogestad, Minimum energy consumption in multicomponent distillation. 3. More than three products and generalized Petlyuk arrangements, \emph{Ind. Eng. Chem. Res.} 42 (2003) 616--629.
+\bibitem{thesis} I.~J. Halvorsen, \emph{Minimum energy requirements in complex distillation arrangements}, Dr.ing. thesis 2001:43, NTNU, chapter 6.
+\bibitem{fk} Z.~T. Fidkowski, L. Kr\'olikowski, Minimum energy requirements of thermally coupled distillation systems, \emph{AIChE J.} 33 (1987) 643--653.
+\bibitem{fa} Z.~T. Fidkowski, R. Agrawal, Multicomponent thermally coupled systems of distillation columns at minimum reflux, \emph{AIChE J.} 47 (2001) 2713--2724.
+\bibitem{mathew} T.~J. Mathew, R. Tumbalam Gooty, M. Tawarmalani, R. Agrawal, A simple criterion for feasibility of heat integration between distillation streams based on relative volatilities, \emph{Ind. Eng. Chem. Res.} 60 (2021) 10286--10302. Accepted version: osti.gov/servlets/purl/1976099.
+\bibitem{nallasivam} U. Nallasivam, V.~H. Shah, A.~A. Shenvi, J. Huff, M. Tawarmalani, R. Agrawal, Global optimization of multicomponent distillation configurations: 2. Enumeration based global minimization algorithm, \emph{AIChE J.} 62 (2016) 2071--2086. Accepted version: osti.gov/servlets/purl/1238668.
+\bibitem{gooty} R. Tumbalam Gooty, R. Agrawal, M. Tawarmalani, An MINLP formulation for the optimization of multicomponent distillation configurations, \emph{Comput. Chem. Eng.} 125 (2019) 13--30. Accepted version: osti.gov/servlets/purl/1511496.
+\bibitem{drake} J.~E. Drake, V. Manousiouthakis, IDEAS approach to process network synthesis: minimum utility cost for complex distillation networks, \emph{Chem. Eng. Sci.} 57 (2002) 3095--3106.
+\bibitem{takase} H. Takase, S. Hasebe, Synthesis of ternary distillation process structures featuring minimum utility cost using the IDEAS approach, \emph{AIChE J.} 64 (2018) 1285--1294.
+\bibitem{recovery} T.~J. Mathew, M. Tawarmalani, R. Agrawal, New and tighter recovery relations for distillation product streams -- partial reflux case, \emph{Sep. Purif. Technol.} 407 (2026) 139035.
+\end{thebibliography}
+\end{document}

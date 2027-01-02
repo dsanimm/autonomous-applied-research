@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\title{A knockout that never favours a weaker team\\ needs a draw for its first round}
+\author{AI-generated draft, unconfirmed, no outside review}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A balanced knockout for $n=2^r$ ranked teams is called ordered if, for every strongly stochastically transitive matrix of winning probabilities, a better team never has a smaller title probability than a worse one. We show that for $n\ge 8$ no format with a predetermined first round is ordered, even if all later pairings depend on earlier results or are drawn at random. It is enough that the opponents of the three lowest-ranked teams are predetermined. A completely random draw is ordered (Chen and Hwang), so in this sense a first-round draw cannot be avoided. This answers in the negative, for every $r\ge3$, a question of Fried on formats without any draw, when each round's pairings are fixed before the round starts. For eight teams we prove more: predetermining the opponents of teams 7 and 8 already rules out order, while the format with 1--8 predetermined and everything else drawn is ordered. A computer-assisted proof in exact arithmetic covers eight-team formats without a draw whose first round is paired game by game. The failures can be very small. For highest-against-lowest reseeding with eight teams, the largest reversal that we found is 0.20 percentage points, against 12.5 for the usual fixed bracket.
+\end{abstract}
+
+\section{Setting and results}
+
+There are $n=2^r$ teams, team 1 the best. Write $p_{ij}$ for the probability that $i$ beats $j$, with $p_{ij}+p_{ji}=1$ and $p_{ii}=\half$. Games are independent given the pairings. The matrix is \emph{strongly stochastically transitive} (SST) if $p_{ij}\le p_{ik}$ for all $i$ and all $j<k$; equivalently $p_{ik}\ge p_{jk}$ for all $k$ and $i<j$. A \emph{balanced knockout} has $r$ rounds. In each round all surviving teams are paired and the losers leave. The pairing of a round is fixed before that round starts. It may depend on all results so far, and it may be drawn at random with probabilities that depend on them. The organiser knows the ranking but not the matrix. Let $W_i$ be the title probability of team $i$. The format is \emph{ordered} if $W_1\ge W_2\ge\dots\ge W_n$ for every SST matrix.
+
+We say that the opponent of a team is \emph{predetermined} if its first opponent is the same in every play of the tournament.
+
+\begin{theorem}\label{main}
+Let $n=2^r\ge 8$. If the first-round opponents of teams $n$, $n-1$ and $n-2$ are predetermined, the format is not ordered, whatever the rules for the other first-round pairings and for all later rounds.
+\end{theorem}
+
+In particular a format with a predetermined first round is not ordered, and neither is a format that uses no draw. Fried \cite[Open Question 2.6.12]{fried} asks whether for all $r$ there is an ordered balanced knockout with no randomness other than that of the games, and conjectures that there is not. Theorem~\ref{main} confirms this for every $r\ge3$. For $r\le2$ there are ordered ones: 1--2, and 1--4 with 2--3 (Horen and Riezman \cite{hr}; proof also in \cite[Theorem 2.3.13]{fried}). If the whole draw is uniform, the format is ordered for every $r$ (Chen and Hwang \cite{ch}; proof also in \cite[Theorem 2.6.6]{fried}).
+
+\begin{theorem}\label{two}
+For $n=8$, if the first-round opponents of teams 8 and 7 are predetermined, the format is not ordered.
+\end{theorem}
+
+\begin{theorem}\label{one}
+For $n=8$, let the first round contain 1--8, let the other six teams be paired uniformly at random, and let the semifinals be paired uniformly at random. This format is ordered.
+\end{theorem}
+
+\begin{proposition}[computer-assisted]\label{seq}
+Let $n=8$. Suppose the first-round games are played one after the other, and each pairing is determined, without a draw, by the results so far. Let the semifinal pairing be arbitrary, possibly random. Then the format is not ordered.
+\end{proposition}
+
+Proposition \ref{seq} is not covered by Theorem \ref{main}, because the result of one first-round game may be used to choose the next pairing and so takes the place of a draw.
+
+By continuity of $W_i$ in the matrix, each failure also occurs for matrices with all $p_{ij}$ strictly between 0 and 1 and strictly increasing along rows. Theorem \ref{main}, Theorem \ref{two} and Proposition \ref{seq} therefore stay true if only such matrices are allowed.
+
+\section{Proof of Theorem \ref{main}}
+
+Assume the format is ordered. ``Even'' means probability $\half$. Throughout, $\eps\to0$ and constants in $O(\cdot)$ depend only on $n$. In each matrix below, entries not mentioned are even; that it is SST is seen by reading the rows from left to right.
+
+\paragraph{Step 1. Team $n+1-t$ meets team $t$ in the first round, $t=1,2,3$.}
+(The same argument, for fixed brackets, is in Vu \cite[Theorem 14]{vu}.) Suppose this holds for all $s<t$, and let $m$ be the predetermined opponent of $n+1-t$. Then $t\le m\le n-t$. Let teams $1,\dots,n-t$ beat each of the lowest $t$ teams surely. Each of the lowest $t$ teams meets one of $1,\dots,t-1,m$ and loses. So all survivors of round one are among $1,\dots,n-t$, all later games are even, and every survivor wins the title with probability $2^{-(r-1)}$ whatever the later rules. Team $m$ survives surely. If $m>t$, team $t$ has an even first game, so $W_t=2^{-r}<2^{-(r-1)}=W_m$, a contradiction. Hence $m=t$.
+
+\paragraph{Step 2. If 2 and $n$ survive round one, they meet in round two with probability 1.}
+Matrix $C$: team 1 beats each of $3,\dots,n$ with probability $1-\eps$; team 2 beats $n-1$ and $n$ with probability $1-\eps$. Team $n-1$ wins the title only if it beats 2 in round one and team 1 loses, in one of $r$ rounds, to one of $3,\dots,n$. So $W_{n-1}\le r\eps^2$. Let $\zeta$ be the probability that round two does not pair 2 with $n$, given that both survive round one. It does not depend on $\eps$, as all first-round games except 1--$n$ and 2--$(n-1)$ are even. With probability $\eps(1-\eps)\zeta$ both survive and are not paired. Then 2 loses its next game with probability $\half$ and, independently, $n$ wins its next game with probability $\half$; after that $n$ has only even games. So $W_n\ge \eps(1-\eps)\zeta 2^{-r}$. From $W_{n-1}\ge W_n$ we get $\zeta\le r2^r\eps/(1-\eps)$ for all small $\eps$, so $\zeta=0$.
+
+\paragraph{Step 3. If 1 and $n-1$ survive round one, they meet in round two with probability 1.}
+Matrix $D$: teams 1 and 2 beat $n-1$ and $n$ with probability $\frac34$. If 1 and 2 both survive round one, all their later games are even and they have equal title probabilities. If both lose they have none. The cases ``1 and $n-1$ survive'' and ``2 and $n$ survive'' have probability $\frac3{16}$ each. In the first of them, all later games of team 1 are even except a game against $n-1$, which it wins with probability $\frac34=\frac32\cdot\half$. So its title probability is $2^{-(r-1)}(1+\half T_1)$, where $T_1$ is the probability that 1 meets $n-1$ later if the games of team 1 are replaced by sure wins and all others are kept. In the second case the same holds for team 2 with $T_2=1$, by Step 2. So $W_1-W_2=\frac3{16}2^{-r}(T_1-1)$, and order gives $T_1=1$. If round two failed with positive probability to pair 1 with $n-1$, then $n-1$ would lose its second game with probability $\half$ and never meet team 1. So this failure has probability 0.
+
+Steps 2 and 3 concern pairing rules only. They hold for almost every first-round course in which the two teams survive, so they may be used with any other matrix.
+
+\paragraph{Step 4. Teams 1 and 2 must tend to meet late.}
+For $j\ge2$ let $K_j$ be the round in which 1 and $j$ meet if the games of 1 and of $j$ against all others are sure wins and all remaining games are even; they meet at the latest in the final. Let $\kappa_j=\mathbf E K_j$.
+
+Matrix $K$: team 1 beats every other team with probability $1-\eps$; all other games are even. If $j\geq 2$ is champion, team 1 has lost exactly once. Either it lost to $j$ in round $k$; then $j$ won $r-1$ even games and the game against 1, which contributes $\eps2^{-(r-1)}\Pr(K_j=k)(1+O(\eps))$. Or it lost in round $s$ to another team before meeting $j$; then $j$ won $r$ even games, which contributes $\eps2^{-r}\Pr(K_j>s)(1+O(\eps))$. Summing over $k$ and $s\ge1$, and using $\sum_{s\ge1}\Pr(K_j>s)=\kappa_j-1$,
+\[
+ W_j=\eps\,2^{-r}(\kappa_j+1)+O(\eps^2).
+\]
+The sum of these $W_j$ is $1-(1-\eps)^r=r\eps+O(\eps^2)$, so $\sum_{j=2}^n\kappa_j=rn-n+1$. By Step 1, $\kappa_n=1$. By Step 3, $\kappa_{n-1}=2$. Order gives $\kappa_2\ge\kappa_j$ for $j=3,\dots,n-2$. Hence
+\begin{equation}\label{late}
+ \kappa_2\ \ge\ \frac{rn-n+1-3}{n-3}\ =\ r-1+\frac{3r-5}{n-3}.
+\end{equation}
+
+\paragraph{Step 5. Teams 1 and 2 must tend to meet early.}
+Matrix $B$: teams 1 and 2 each beat every one of $3,\dots,n$ with probability $1-\eps$; all other games are even. For the champion to be among $3,\dots,n$, teams 1 and 2 must go out. Unless they meet, this takes two games won with probability $\eps$. If they meet in round $k$, the winner has $r-k$ further games and loses each with probability $\eps$. So
+\[
+ \sum_{j=3}^nW^B_j=\eps(r-\kappa_2)+O(\eps^2),\qquad
+ (n-4)W^B_{n-2}\le \eps(r-\kappa_2)+O(\eps^2),
+\]
+the second because $W^B_{n-2}\le W^B_j$ for $3\le j\le n-2$.
+
+Matrix $E$: as $B$, but team 3 beats $n-2$, $n-1$ and $n$ with probability $1-\eps$. Team $n-2$ first meets 3. Once it has won, 3 is out and every later game has the same probabilities as in $B$. So $W^E_{n-2}=2\eps W^B_{n-2}$.
+
+Team $n-1$ can win as follows. It beats 2 ($\eps$), 1 beats $n$ and 3 beats $n-2$ ($(1-\eps)^2$). By Step 3 round two pairs $n-1$ with 1, and $n-1$ wins ($\eps$). In the same round 3 meets one of $4,\dots,n-3$ and loses ($\half$). The remaining $r-2$ games of $n-1$ are even. So $W^E_{n-1}\ge\eps^2(1-\eps)^22^{-(r-1)}$. From $W^E_{n-1}\le W^E_{n-2}$,
+\[
+ (1-\eps)^2\,2^{-(r-1)}\le \frac{2(r-\kappa_2)}{n-4}+O(\eps).
+\]
+Letting $\eps\to0$ gives $r-\kappa_2\ge (n-4)/n$, that is $\kappa_2\le r-1+\frac4n$. With \eqref{late}, $\frac{3r-5}{n-3}\le\frac4n$. But $3r-5\ge4$ for $r\ge3$ and $\frac1{n-3}>\frac1n$. This contradiction proves the theorem. \qed
+
+\begin{remark}
+For $n=4$ the two bounds on $\kappa_2$ coincide, as they must, since 1--4, 2--3 is ordered.
+\end{remark}
+
+\section{Eight teams}
+
+\subsection{Proof of Theorem \ref{two}}
+Steps 1 (for $t=1,2$), 2 and 3 use only the opponents of teams $n$ and $n-1$. So the first round contains 1--8 and 2--7, and in the semifinals 1 meets 7 and 2 meets 8 whenever both survive. Teams 3--6 are paired somehow, so team 6 first meets one of 3, 4, 5.
+
+Matrix $M$: 1 and 2 beat each of $3,\dots,7$ with probability $1-\eps$ and beat 8 with probability $1-\eps/4$; 3, 4, 5 beat each of 6, 7, 8 with probability $1-\eps$; all other games are even. We compare $W_6$ and $W_7$ up to $\eps^4$. Write $a,b$ for survivors among 3, 4, 5, and let $q$ be the probability of a semifinal 7--8 given survivors $\{7,8,a,b\}$. All entries are to be read up to higher order terms.
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{lll}
+\text{survivors} & \text{contribution to } W_6 & \text{contribution to } W_7\\ \hline
+\{1,2,6,b\} & \eps^3(1-\frac54\eps) & 0\\
+\{1,7,a,b\} & 0 & \eps^3(1-\frac54\eps)\\
+\{1,7,6,b\} & \frac32\eps^4 & \frac32\eps^4\\
+\{2,8,6,b\} & \frac14(1+\frac18)\eps^4=\frac9{32}\eps^4 & 0\\
+\{7,8,a,b\} & 0 & \frac18q\eps^3+\frac38\eps^4+O(q\eps^4)\\
+\{7,8,6,b\} & \le\frac3{16}\eps^4 & \ge\frac18\eps^4
+\end{array}
+\]
+For example, with $\{2,8,6,b\}$ the first round has probability $\eps\cdot\frac\eps4$, 6 must beat $b$ ($\eps$), and then meets 2 ($\eps$) or, if 8 has beaten 2 ($\frac\eps4$), team 8 ($\half$). With $\{7,8,a,b\}$ and no semifinal 7--8, 7 beats $a$ ($\eps$) and then meets $b$ ($\eps$) or, if 8 has beaten $b$ ($\eps$), team 8 ($\half$). In the last row the first round has probability $\frac14\eps^3$, and each of the three semifinal pairings gives 6 and 7 a title probability of $\half\eps$ or $\frac34\eps$. Adding up,
+\[
+W_7-W_6\ \ge\ \tfrac18q\eps^3+\left(\tfrac38-\tfrac9{32}-\tfrac1{16}\right)\eps^4+O(q\eps^4)+O(\eps^5)
+ \ =\ \tfrac18q\eps^3+\tfrac1{32}\eps^4+O(q\eps^4)+O(\eps^5),
+\]
+which is positive for small $\eps$, whatever $q$ is. So the format is not ordered. \qed
+
+\subsection{Proof of Theorem \ref{one}}
+Let $w_i(X)$ be the title probability of $i$ in a uniformly drawn knockout of the four teams $X$. By Chen and Hwang $w_i(X)\ge w_j(X)$ for $i<j$ in $X$. Also $w_i(Y\cup\{i\})\ge w_j(Y\cup\{j\})$ for $i<j$, both outside $Y$, since $i$ and $j$ then have the same possible opponents. We use this last fact as (F).
+
+\paragraph{Teams $2\le i<j\le7$.} They are treated alike by the draw. Fix the other first-round games. If $i$ meets $j$, the claim follows from $p_{ij}\ge p_{ji}$ and (F). Otherwise let $a,b$ be the two opponents, $i$--$a$, $j$--$b$ and $i$--$b$, $j$--$a$ being equally likely, and $S$ the set of the other two survivors. If $i$ and $j$ both survive, $w_i(S\cup\{i,j\})\ge w_j(S\cup\{i,j\})$. If only one of them survives, compare $p_{ia}p_{bj}\,w_i(S\cup\{i,b\})$ with $p_{ja}p_{bi}\,w_j(S\cup\{j,b\})$, and the same with $a$ and $b$ exchanged. Each factor of the first is at least the corresponding factor of the second. So $W_i\ge W_j$.
+
+\paragraph{Teams 1 and 2.} Let 2 first meet $a$, and let $S=\{s,t\}$ be the other survivors. Put $x=p_{18}$, $y=p_{2a}$; then $x\ge p_{28}\ge y$. If 1 and 2 both survive, $w_1\ge w_2$. It remains to show
+\begin{equation}\label{xy}
+ x(1-y)\,w_1(\{1,a,s,t\})\ \ge\ y(1-x)\,w_2(\{2,8,s,t\}).
+\end{equation}
+We compare the three semifinal pairings, $a$ corresponding to 8. If the semifinals are 1--$a$ and 2--8, use $p_{1a}\ge y$, $p_{28}\le x$ and $p_{1u}\ge p_{2u}$ for the finalist $u\in S$. If they are 1--$s$ and 2--$s$, use $p_{1s}\ge p_{2s}$; for the final put $q=p_{2t}$. Then 1 wins it with probability at least $L=p_{ta}q+(1-p_{ta})y$, and 2 with probability at most $R=p_{t8}q+(1-p_{t8})x$, and $p_{ta}\le p_{t8}$. If $q\ge y$, then $L\ge y$ and $R\le x$, as $q\le p_{28}\le x$, and $x(1-y)y\ge y(1-x)x$. If $q<y$, then $L\ge p_{t8}q+(1-p_{t8})y$, and $x(1-y)q\ge y(1-x)q$, $x(1-y)y\ge y(1-x)x$. Semifinals with $t$ are the same. This proves \eqref{xy}, and $W_1\ge W_2$.
+
+\paragraph{Teams 7 and 8.} Write $v_u=p_{7u}$, $w_u=p_{8u}$ for $u\le6$, and $g=p_{78}\ge\half$. So $w_u\le v_u$ and $v_1\le v_u$. Put $O=\{2,\dots,6\}$. We sort the plays by the course of the draw.
+
+\emph{(i)} In the play of team 8, teams 7 and $a\in O$ meet in round one and 8 meets the winner in the semifinal. In the play of team 7, 7 and $a$ meet and then 7 meets the winner of 1--8. Both have probability $\frac13\cdot\frac15$ for each $a$, and the final is against the winner of a uniform draw of $O\setminus\{a\}$ in both. So it suffices that
+\[
+v_a\big[(1-w_1)v_1+w_1g\big]\ \ge\ w_1\big[v_a(1-g)+(1-v_a)w_a\big],
+\]
+and this holds since $g\ge1-g$, $w_1\le v_1\le v_a$ and $w_a\le v_a$.
+
+\emph{(ii)} In the remaining plays there are a pair $\{b,c\}\subset O$ and a partition of $X=O\setminus\{b,c\}$ into $\{a\}$ and a pair $\{d,e\}$. The first-round games are 1--8, 7--$a$, $b$--$c$, $d$--$e$. For 8 we consider the semifinal against the winner of $b$--$c$; for 7 the same. All these have equal probability. The semifinal gives 7 at least the factor that it gives 8, so this factor can be dropped. Let $D$ be the winner of $d$--$e$. For fixed $\{b,c\}$, what remains for 7 minus what remains for 8 is the sum over the three choices of $a\in X$ of
+\begin{align*}
+& v_a(1-w_1)\,\mathbf E\big[p_{1D}v_1+p_{D1}v_D\big]
+ + v_aw_1\,\mathbf E\big[w_Dg+(1-w_D)v_D-v_D(1-g)-(1-v_D)w_D\big]\\
+&\quad - w_1(1-v_a)\,\mathbf E\big[p_{aD}w_a+p_{Da}w_D\big].
+\end{align*}
+The second bracket equals $gv_D-(1-g)w_D\ge0$. Let $\beta=v_1$. As $v_D\ge\beta\ge w_1$, the first term is at least $v_a(1-\beta)\beta$. As $w\le v$ and $v_a\ge\beta$, the last is at most $\beta(1-\beta)U_a$ with $U_a=\mathbf E[p_{aD}v_a+p_{Da}v_D]$. So it suffices that $\sum_{a\in X}U_a\le\sum_{a\in X}v_a$. Now $\frac13\sum_aU_a$ is the mean of $v_u$ over the champion $u$ of the three-team knockout on $X$ in which one team, drawn uniformly, has a bye. For $i<j$ in $X$ with third team $k$, and $A=p_{ij}\ge\half$, $B'=p_{ik}\ge C'=p_{jk}$, the title probabilities $T$ there satisfy
+\[
+3(T_i-T_j)=3\big(A(B'+C')-C'\big)\ \ge\ \tfrac32(B'-C')\ \ge\ 0 .
+\]
+So better teams win this small knockout at least as often, while $v_u$ is at least as large for worse teams. Hence the mean of $v_u$ over the champion is at most $\frac13\sum_{u\in X}v_u$, as needed. So $W_7\ge W_8$. \qed
+
+\subsection{Proposition \ref{seq}: first round played game by game}
+After one game the next pairing may depend on who won. We branch on the pairing decisions: the first game, then the second game after each result of the first, then the third after each pair of results. With four teams left, only the split into two games matters. Decisions not yet branched on, and the semifinals, are left free and may even be random. For each of 160 partial decisions, which together cover all formats, the file \texttt{game\_by\_game.json} lists positive integer weights for some of the inequalities $W_i\ge W_{i+1}$ at 168 fixed SST matrices with entries that are multiples of $\frac1{100}$. For a fixed set of results, title probabilities are linear in the pairing decisions, so the largest value of the weighted sum over all completions is found by backward recursion over the results, in integers. It is negative in all 160 cases. The weights were found by linear programming; the check in \texttt{verify.py} does not use it.
+
+\section{Who is affected, and by how much}
+
+An organiser who wants the guarantee ``no team would be better off ranked lower'' for every SST matrix has to draw first-round opponents. Reseeding after every round, or drawing only the quarterfinals or the semifinals, cannot give it once the first round is set by rank. With eight teams the top seed can still be promised the lowest seed, but no promise about the opponent of team 7 can be added.
+
+\paragraph{A worked example.} Take eight teams paired 1--8, 2--7, 3--6, 4--5, with the highest survivor then meeting the lowest. Let 1 and 2 beat each of 4--8, let 3 beat each of 6--8, and let 4--7 beat 8, all with probability $0.8$ (about 241 Elo points); let other games be even. The title chances in per cent are
+\[ 34.92,\ 28.77,\ 21.63,\ 5.05,\ 5.05,\ 1.82,\ 1.95,\ 0.80 . \]
+Team 7 is better placed than team 6, by 0.13 percentage points. With 1--8 fixed and the rest drawn, the chances are $32.44$, $29.96$, $19.80$, $5.19$, $5.19$, $3.30$, $3.30$, $0.80$: no reversal, at the cost of 2.5 points for the best team.
+
+\paragraph{Worst case.} The next figures are floating-point results of local searches and linear or integer programmes over finite sets of matrices. They are not proved, and the reversals found by search could be exceeded. All are for eight teams, in percentage points.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Fixed bracket (1--8 winner against 4--5 winner): largest reversal found 12.5. It occurs at Vu's matrix \cite{vu}, where $W_1=\frac14$ and $W_2=\frac38$.
+\item Highest-against-lowest reseeding: largest reversal found 0.20.
+\item Best rule without a draw that we found: 0.18. It is highest-against-lowest reseeding except that survivors $\{3,4,7,8\}$ play 3--7, 4--8 and $\{4,6,7,8\}$ play 4--7, 6--8. An integer programme gives at least 0.179 for every such rule.
+\item First round predetermined, semifinals drawn: a linear programme gives at least 0.027 for every such format.
+\end{itemize}
+
+\paragraph{Ordinary case.} We drew 60{,}000 sets of eight Elo ratings from normal distributions with standard deviation 50, 100 or 200, and ranked each set. The fixed bracket reversed some pair in 4 to 7 per cent of the sets, by 0.1 to 0.2 points on average and at most 1.45. Reseeding reversed none. One favourite at 1800 and seven teams at 1500 show the same pattern. In the fixed bracket teams 2, 3, 6 and 7 get 6.2 per cent each and teams 4 and 5 get 5.1, while reseeding gives a nonincreasing list.
+
+So Theorem \ref{main} limits what can be guaranteed. It is not a reason to drop reseeding with eight teams, where the loss we could find is small. We have no such figures for 16 or more teams.
+
+\section{Related work}
+
+\textbf{Fried} \cite{fried} poses the question, defines ordered and balanced formats as used here, classifies ordered reseeded brackets, and shows that reseeding highest against lowest and Schwenk's cohort draw both fail for eight teams. He has no result on general result-dependent pairing rules, or on where a draw has to occur.
+\textbf{Vu} \cite[Theorem 14]{vu} proves that for every fixed bracket with $n=2^r\ge8$ some SST matrix violates order. Our Step 1 is his argument. His proof treats brackets set in advance and no re-pairing. A journal version is \cite{vs}; we read the thesis only. The fixed-bracket case is older: Edwards's theorem of 1991, as stated in \cite[Theorem 2.4.7]{fried}, excludes every balanced bracket with eight or more teams, and Karpov \cite{karpov} reports that Horen and Riezman had already excluded all eight-team brackets.
+\textbf{Arlegi and Dimitrov} \cite{ad} characterise the elimination trees that admit a seeding with no advantage for weaker players. They assume SST and also that two teams with $p_{ij}=\half$ are equally good against all others; by the continuity remark in Section 1 our failures occur under that condition too. Balanced trees with eight or more players do not. Their working paper, which we read in place of the journal version, says that random seedings and reseedings are excluded. \textbf{Arlegi} \cite{arl} gives a procedure that finds, for each seeding of a balanced tournament with eight or more players, a matrix that favours a weaker player. We could read only the abstract, which speaks of seedings and not of re-pairing.
+\textbf{Chen and Hwang} \cite{ch}, whose proof we read in \cite{fried}, show that the uniform draw is ordered for balanced knockouts, after Chung and Hwang \cite{chh} had conjectured it for all trees and Israel \cite{isr} had refuted that. As described there, the result says nothing on how much of the draw is needed.
+\textbf{Hwang} \cite{hwang} proposed reseeding and claimed that it is monotone. Fried shows that the claim fails for eight teams; Theorem \ref{main} shows that no other rule for the later rounds repairs it.
+\textbf{Horen and Riezman} \cite{hr} study four- and eight-team brackets, and \textbf{Schwenk} \cite{schwenk} the cohort draw. We know these three papers only through \cite{fried,karpov,vu} and the survey \cite{survey}, which covers monotonicity of knockouts and reports no result like Theorem \ref{main}.
+
+Our searches (web, arXiv listings, citation lists where available) found no earlier proof of Theorems \ref{main}--\ref{one}. They were not exhaustive: some services refused requests, and Edwards's 1991 thesis on ordered brackets, described in \cite{fried}, could not be opened.
+
+\section{Limitations and open questions}
+
+The results concern exact order for all SST matrices, for balanced knockouts without byes, independent games, and an organiser who knows the ranking only. If the matrix is known, or restricted to a parametric family such as Bradley--Terry, the theorems say nothing. Apart from Proposition \ref{seq}, pairings must be fixed before the round starts. Overlapping rounds are not covered. Nobody outside the drafting sessions has read the proofs, and the scripts share the author's reading of the definitions.
+
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Is there an ordered format without a draw for $n\ge16$ if the first round is paired game by game?
+\item Does Theorem \ref{two} hold for $n\ge16$? Linear programmes for $n=16$ with about 1{,}000 matrices did not exclude it or establish it.
+\item Is the format of Theorem \ref{one} ordered for $n\ge16$? The comparison among teams $2,\dots,n-1$ carries over; the two outer ones are open.
+\item Fried also asks for ordered formats that are \emph{dramatic}: as long as favourites win, the $m$ remaining teams are the top $m$. For $n=8$ a numerical search ended with a randomised format of this kind that passed about 15{,}000 random SST matrices. This suggests, but does not show, that such a format exists for eight teams. His conjecture, that they do not exist for all $r$, would not be refuted by that. It does not conflict with Theorem \ref{main}, since its first round is drawn.
+\item What is the smallest possible worst-case reversal without a draw, as a function of $n$?
+\end{enumerate}
+
+\paragraph{Checks.} The script \texttt{verify.py} recomputes in rational arithmetic that a positive combination of the order inequalities used in Theorem \ref{main} is negative for every format of the stated kind, for $n=8,16,32,64$. The largest values agree with $9-3r-12/n$, which the proof predicts as $\eps\to0$. It does the same for Theorem \ref{two}, tests Theorem \ref{one} on 500 random matrices, checks Proposition \ref{seq}, and recomputes the worked example. With the hypothesis of Theorem \ref{two} weakened to ``the opponent of team 8 is predetermined'', which Theorem \ref{one} shows to be insufficient, it fails as it should.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{arl} R. Arlegi, How can an elimination tournament favor a weaker player?, \emph{Int. Trans. Oper. Res.} 29 (2022) 2250--2262.
+\bibitem{ad} R. Arlegi, D. Dimitrov, Fair elimination-type competitions, \emph{European J. Oper. Res.} 287 (2020) 528--535; working paper: Fair competition design, DT 1803, Universidad P\'ublica de Navarra, 2018.
+\bibitem{ch} R. Chen, F. K. Hwang, Stronger players win more balanced knockout tournaments, \emph{Graphs Combin.} 4 (1988) 95--99.
+\bibitem{chh} F. R. K. Chung, F. K. Hwang, Do stronger players win more knockout tournaments?, \emph{J. Amer. Statist. Assoc.} 73 (1978) 593--596.
+\bibitem{survey} K. Devriesere, L. Csat\'o, D. Goossens, Tournament design: a review from an operational research perspective, \emph{European J. Oper. Res.} 324 (2025) 1--21; arXiv:2404.05034.
+\bibitem{fried} L. Fried, On tournament design, arXiv:2405.05281 (2024).
+\bibitem{hr} J. Horen, R. Riezman, Comparing draws for single elimination tournaments, \emph{Oper. Res.} 33 (1985) 249--262.
+\bibitem{hwang} F. K. Hwang, New concepts in seeding knockout tournaments, \emph{Amer. Math. Monthly} 89 (1982) 235--239.
+\bibitem{isr} R. B. Israel, Stronger players need not win more knockout tournaments, \emph{J. Amer. Statist. Assoc.} 76 (1981) 950--951.
+\bibitem{karpov} A. Karpov, A theory of knockout tournament seedings, Discussion Paper 600, Department of Economics, University of Heidelberg, 2015.
+\bibitem{schwenk} A. J. Schwenk, What is the correct way to seed a knockout tournament?, \emph{Amer. Math. Monthly} 107 (2000) 140--150.
+\bibitem{vu} T. Vu, Knockout tournament design: a computational approach, PhD thesis, Stanford University, 2010.
+\bibitem{vs} T. Vu, Y. Shoham, Fair seeding in knockout tournaments, \emph{ACM Trans. Intell. Syst. Technol.} 3 (2011), article 9.
+\end{thebibliography}
+\end{document}

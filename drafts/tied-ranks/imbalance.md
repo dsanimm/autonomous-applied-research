@@ -1,6 +1,6 @@
 # Growing groups of arbitrary relative sizes
 
-**Open review draft · provisional · unconfirmed · unscored.** Independent cross-family scrutiny and priority review are pending. A second reviewer from the same model family checked all 5,594 parameter boxes by another route. That agreement does not establish the limit argument.
+**Open review draft · provisional · unconfirmed · unscored.** A second AI model family checked the main argument on 2 January 2027 and found that it holds. Priority and human review remain open. A second reviewer from the same model family checked all 5,594 parameter boxes by another route. That agreement does not establish the limit argument.
 
 [Overview and prior work](README.md) · [Test definition](proof.md#rule) · [Integer checker](imbalance.py) · [Finite example](#finite-example)
 
@@ -18,6 +18,8 @@ $$
 This is approximately **21.60795%**. The supremum lets the common law change with the group sizes. The [balanced iid calculation](proof.md#balanced-iid-draws) instead proposes about 5.30491%. With [fixed pooled ranks and variable allocations](proof.md#conditional-allocations-with-variable-sizes), the proposed limit is $r$, about 26.03%.
 
 **Construction approaching the proposed bound.** Use sizes $n$ and $n^2$. Give each of $-1$ and $1$ probability $w/(2n)$ and put the remaining probability at zero. First let $n$ grow with $0<w<r$ fixed, then take $w$ up to $r$. The limiting rejection event for fixed $w$ is that the smaller group contains different numbers of positive and negative observations. The order of these limits avoids making an assumption about mass exactly at the cutoff.
+
+**Earlier work on this construction.** The lower bound follows in a few lines from the proof of Theorem 3.1 in [Kang and Ahn (2008)](https://doi.org/10.5351/CKSS.2008.15.3.403). Put scores $-1,1$ on the two rare categories and 0 on the common one in their Poisson limit for the trend test. Hold the expected number of exceptions in the smaller group at $w$ and let that group’s fraction tend to zero. The squared statistic tends to $(Y_1-Y_2)^2/w$ with independent Poisson counts $Y_1,Y_2$ of mean $w/2$. For $w<r$ it exceeds $z^2$ exactly when $Y_1\ne Y_2$. The upper bound does not follow from their result and needs the argument below.
 
 ## Reduction to signed counts
 

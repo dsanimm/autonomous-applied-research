@@ -1,0 +1,203 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\VE}{V_{\mathrm E}}
+\newcommand{\dtd}{\mathrm{D}}
+\newcommand{\opr}{\mathrm{R}}
+\title{The cost of capping expected route loads in vehicle routing with stochastic demands is less than a factor of three}
+\author{AI-generated manuscript, unconfirmed, no outside review}
+\date{2 January 2027}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the vehicle routing problem with stochastic demands it is common to require that the expected demand of each planned route fits the vehicle. We compare the optimal expected cost with and without this rule, when the number of routes is free, costs are distances satisfying the triangle inequality, and every customer's mean demand fits the vehicle. We prove that the rule multiplies the optimal cost by less than 3 on every finite instance, both when the vehicle returns to the depot only after running out (detour-to-depot) and when it may also return early (optimal restocking). The demands may be dependent. The constant 3 is best possible for both policies. Legault, Jodiawan, C\^ot\'e and Coelho had proved the value 3 in the limit of many independent, identically distributed customers in the plane and had left arbitrary instances open. The proof converts any set of routes into routes that obey the rule, using only mean demands. The instances we use to approach 3 have many customers and single demands above the vehicle capacity. In 48 small synthetic instances with more ordinary demands the increase was at most 29 percent.
+\end{abstract}
+
+\section{Problem and result}
+
+A depot $0$ and customers $1,\dots,n$ are given with symmetric distances $c_{ij}\ge 0$ satisfying the triangle inequality; $d_i=c_{0i}$. The vehicle capacity is $Q$, and we scale demands so that $Q=1$. Customer $i$ has a random demand $\xi_i\ge 0$ with mean $\mu_i\le 1$. The joint law of the demands is arbitrary. A solution is a partition of the customers into any number of routes, each with a fixed visiting order. Every customer on a route is visited, and its demand becomes known on arrival and is served in full before the vehicle moves on.
+
+\emph{Detour-to-depot} ($\dtd$). The vehicle returns only when it runs out. Let $S_{j}$ be the cumulative demand after the $j$-th customer of the route. At that customer there is one failure for each integer $l\ge1$ with $S_{j-1}\le l<S_j$, and each failure costs a round trip $2d$ to the depot. Each route is driven in its better direction.
+
+\emph{Optimal restocking} ($\opr$). After serving a customer the vehicle may also return preventively before going to the next one, at extra cost $d_i+d_j-c_{ij}$. The rule may depend on everything observed so far and is chosen to minimise the expected cost.
+
+Let $V^\pi$ be the minimum expected cost (planned length plus recourse) under policy $\pi$, and $\VE^\pi$ the minimum over solutions in which the mean demands of each route sum to at most 1. Clearly $V^\opr\le V^\dtd$ and $\VE^\opr\le\VE^\dtd$. If all $d_i=0$ every cost is zero; otherwise $V^\pi>0$.
+
+\begin{theorem}\label{main}
+If $V^\opr>0$ then $\VE^\dtd<3\,V^\opr$. Hence $\VE^\pi<3\,V^\pi$ for both policies. For both policies the constant $3$ cannot be lowered, even for independent, identically distributed demands at a single location.
+\end{theorem}
+
+So $\sup \VE^\pi/V^\pi=3$ for both policies, and the supremum is not attained. The first inequality says more than the second: capping expected loads \emph{and} giving up early returns together cost less than a factor 3.
+
+\section{Related work}
+
+\emph{Legault, Jodiawan, C\^ot\'e and Coelho} \cite{L} (version 2; we read the definitions and Section 8) define the two problems as above with independent demands. Their Corollary 1 shows that the supremum of the limiting ratio is 3 when customers are drawn independently in a compact part of the plane with demand independent of location. They write that the question ``remains open'' for arbitrary instances. Theorem \ref{main} answers it for costs that are pure distances, as in their Section 8. Their general model also allows fixed fees, with a preventive return charged no more than a failure; of this we cover only equal fees (Section \ref{limits}). Their result has exact limits for given laws, which ours does not.
+
+\emph{Hoogendoorn and Spliet} \cite{HS} raised the question. According to \cite{L}, their Theorem 5 gives one-location instances with ratio tending to 3 and they give no finite upper bound. We could not obtain the full text. Their abstract says that the cap, and also a fixed number of routes, can increase the optimal value arbitrarily in the worst case. In the setting of Theorem \ref{main} this can be true of the absolute increase but not of the ratio. Section \ref{limits} shows two changes of setting, a limit on the number of routes and costs without the triangle inequality, in which the ratio is unbounded.
+
+\emph{Tour splitting.} Altinkemer and Gavish \cite{AG} cut a tour into loads of at most the capacity at extra length at most twice $\sum_i 2d_i\mu_i$. \emph{Gupta, Nagarajan and Ravi} \cite{GNR} bound recourse by a random initial stock. Together these give the factor 4 under restocking: planned length at most $V+2V$, recourse at most $V$. They compare with a lower bound based on one tour and do not treat the cap on expected load. \emph{Zhao and Xiao} \cite{ZX} give sharp factors for fixed-order policies against fully adaptive ones, again without the cap.
+
+\emph{Split deliveries.} Archetti, Savelsbergh and Speranza \cite{ASS} showed that forbidding split deliveries costs at most a factor 2 when demands are known. The bound of two routes per unit of load in Lemma \ref{count} is of the same kind, but the cost in Section \ref{cost} also has to control where failures occur. We know \cite{AG,ASS} only from abstracts and secondary accounts, and read \cite{GNR,ZX} only in part.
+
+\section{Layers and a lower bound}
+
+Let $\varphi(t)=\#\{l\in\mathbb Z: 1\le l<t\}$, so $\varphi(0)=0$ and $\varphi(t)=\lceil t\rceil-1$ for $t>0$. Then
+\begin{equation}\label{phi}
+\varphi(s)+\varphi(t)\le\varphi(s+t),\qquad \varphi(t)\le t,\ \text{ strictly if } t>0 .
+\end{equation}
+A vehicle that returns only on running out has $\varphi(t)-\varphi(s)$ failures while cumulative demand rises from $s$ to $t$. If $X\ge 0$ and $\E X\le 1$ then $\E\varphi(X)<1$.
+
+Customers with $d_i=0$ get their own routes, at no cost, and are left out from now on. (If such a customer lies inside a route, the route can be cut there without changing its length, and no arc below contains it.) Fix a route $T=(1,\dots,m)$. Give customer $j$ the height $d_j$ and the gap between $j$ and $j+1$ the height $v_j=(d_j+d_{j+1}-c_{j,j+1})/2$. By the triangle inequality $0\le v_j\le\min(d_j,d_{j+1})$. For $x>0$, an \emph{arc at level $x$} is a maximal run of consecutive customers with all customer heights and all inner gap heights at least $x$. Two arcs, at any levels, are nested or disjoint. Write $\xi(I)$ and $\mu(I)$ for the total demand and total mean of an arc $I$.
+
+\begin{lemma}\label{trip}
+For $a\le b$ the trip $0\to a\to a+1\to\dots\to b\to0$ has length $2\int_0^\infty\#\{\text{arcs at level }x\text{ meeting }[a,b]\}\,dx$. A trip visiting only some customers of $[a,b]$, in order or in reverse order, is no longer.
+\end{lemma}
+\begin{proof}
+The length is $2\sum_{j=a}^{b}d_j-2\sum_{j=a}^{b-1}v_j$. So half the length is the integral over $x$ of the number of $j\in[a,b]$ with $d_j\ge x$ minus the number of gaps inside $[a,b]$ with $v_j\ge x$. A gap of height at least $x$ has both ends of height at least $x$, so this difference counts the runs at level $x$ inside $[a,b]$, one for each arc met. The last sentence is the triangle inequality.
+\end{proof}
+
+\begin{lemma}\label{lower}
+Put $W_I=\E\max(1,\lceil\xi(I)\rceil)=1+\E\varphi(\xi(I))$. Under any rule for returning to the depot, the expected cost of $T$ is at least $2\int_0^\infty\sum_{I\text{ at level }x}W_I\,dx$.
+\end{lemma}
+\begin{proof}
+Fix the demands. Returns to the depot cut the vehicle's path into closed trips, each visiting a run of consecutive customers; after a failure the next trip starts at the same customer, after a preventive return at the next one. The cost is the total length of these trips. By Lemma \ref{trip} it equals $2\int\sum_I N_I\,dx$, where $N_I$ is the number of trips meeting $I$. The trips meeting $I$ carry all of $\xi(I)$ and each carries at most 1, so $N_I\ge\lceil\xi(I)\rceil$. Also $N_I\ge1$ because every customer is visited. Take expectations.
+\end{proof}
+
+Note that $W_I\ge1$ and $W_I\ge\mu(I)$.
+
+\section{Rebuilding a route}
+
+Call an arc \emph{light} if $\mu(I)\le1$ and \emph{heavy} otherwise. We divide the customers of $T$ into \emph{bins} of total mean at most 1; each bin becomes a route. The \emph{load} of a bin is its total mean.
+
+The arcs that are maximal under inclusion are disjoint and are treated separately. A light maximal arc is one bin. Inside a heavy maximal arc we work upwards from small heavy arcs.
+
+\emph{Children.} For an arc $I$ let $h$ be the smallest height among its customers and inner gaps. Just above level $h$ the arc breaks into smaller arcs and single customers of height $h$; these, in order, are the children of $I$. A child that is light, or a single customer, is an \emph{item}. Items are never divided. Since $\mu_i\le 1$, a heavy child is always an arc with at least two customers.
+
+\emph{Blocks.} For each heavy arc we build a list of blocks that cover it in consecutive runs. A block has two \emph{core} bins $D$ and $E$, a left chain $A_1,A_2,\dots$ and a right chain $C_1,C_2,\dots$ of further bins; chains may be empty. Items are added to a block only at its two ends:
+\begin{itemize}
+\item \emph{Adding $a$ on the right.} If the right chain is empty, put $a$ into $E$ if it fits (load at most 1), otherwise into $D$ if it fits, otherwise start $C_1$ with $a$. If the right chain is not empty, put $a$ into its last bin if it fits, otherwise start a new last bin.
+\item \emph{Adding $a$ on the left.} If the left chain is empty, put $a$ into $E$ if it fits, otherwise start $A_1$ with $a$; $D$ is not tried. If the left chain is not empty, proceed as on the right.
+\end{itemize}
+
+\emph{Heavy arc with no heavy child.} Collect items from the left while the load stays at most 1. This set and the next item have total load above 1. The one with the larger load is $D$, the other $E$. So $D+E>1$ and $D>1/2$, where bins also denote their loads. Add the remaining items on the right.
+
+\emph{Heavy arc with heavy children.} Join the block lists of the heavy children in order. Add the items before the first heavy child, nearest first, on the left of the first block. Add every other item, from left to right, on the right of the block that precedes it.
+
+\begin{lemma}\label{count}
+At every moment the number of bins of a block is less than twice the sum of their loads.
+\end{lemma}
+\begin{proof}
+We show that $\sum(2\cdot\text{load}-1)>0$ over the bins of the block. Loads never decrease. Call a chain bin small if its load is below $1/2$. If $A_{k+1}$ is small ($k\ge1$), its first item did not fit into $A_k$, which has not changed since, so $A_k+A_{k+1}>1$; pair $A_{k+1}$ with $A_k$, whose load is above $1/2$. Do the same on the right. If $A_1$ is small, its first item did not fit into $E$, so $E+A_1>1$; pair $A_1$ with $E$. If $C_1$ is small, its first item fitted into neither $E$ nor $D$, so $D+C_1>1$ and $E>1/2$; pair $C_1$ with $D$. No bin is in two pairs, since a paired larger bin is not small and serves only the next bin outwards. Each pair contributes more than 0, and each unpaired chain bin at least 0. If neither core bin is paired, they contribute $2(D+E)-2>0$. If only $E$ is paired, $D>1/2$ contributes more than 0. If only $D$ is paired, $E>1/2$. If both are paired, the pairs contribute more than 0.
+\end{proof}
+
+The \emph{span} of a bin is the smallest run of consecutive customers containing it.
+
+\begin{lemma}\label{spans}
+A light arc meets at most two spans. A heavy arc $I$ meets fewer than $2\mu(I)$ spans, namely those of the bins that hold a customer of $I$.
+\end{lemma}
+\begin{proof}
+Let $I$ be heavy and consider the moment its list of blocks is complete. Its bins then hold exactly the customers of $I$, so by Lemma \ref{count} there are fewer than $2\mu(I)$. Items added later lie outside $I$. A bin started later is in a chain of the first or last block of $I$, so it lies on one side of $I$, as does its span; or it belongs to a block that covers a run disjoint from $I$.
+
+Let $I$ be light. If its maximal arc is light, it meets one span. Otherwise $I$ lies inside one item, hence customers of $I$ are in one bin. Chain bins are runs of consecutive items, disjoint from each other and from the run covered by the core, and different blocks cover disjoint runs. So at most one further span can pass over the item, that of the other core bin.
+\end{proof}
+
+\emph{Directions.} Drive $D$ and all $C_k$ from left to right and all $A_k$ from right to left. For $E$, say that a block is \emph{bare} at a heavy arc $I$ if, when $I$ is complete, it is the only block of $I$ and both its chains are empty. If the block is not bare at every heavy arc containing it, let $I^*$ be the smallest heavy arc containing it at which it is not bare. On one side of the block there is then a non-empty chain or another block of $I^*$. Call that side closed: $E$ receives no item from that side after $I^*$ is complete. Drive $E$ starting from the closed side. If there is no $I^*$, drive $E$ in either direction.
+
+\begin{lemma}\label{direction}
+Let $I$ be a heavy arc and $B$ a bin with customers in $I$. Unless $B$ is the bin $E$ of a block that is bare at $I$, the route $B$ serves its customers in $I$ before its customers outside $I$.
+\end{lemma}
+\begin{proof}
+Heavy arcs containing a given customer are nested. The customers of $B$ outside $I$ were therefore added after $I$ was complete, and lie beyond the ends of $I$. For $D$ and $C_k$ items are added only on the right after the block or the bin was started, and for $A_k$ only on the left. Let $B=E$ with the block not bare at $I$. Then $I\supseteq I^*$, because at heavy arcs containing the block and properly contained in $I^*$ it is bare. So customers of $E$ outside $I$ were added after $I^*$ was complete, hence on the side that is not closed, and they are served last.
+\end{proof}
+
+\section{Cost of the new routes}\label{cost}
+
+For an arc $I$ let $k_I$ be the number of spans it meets and $F_I$ the expected number of detour-to-depot failures at customers of $I$ on the new routes.
+
+\begin{lemma}\label{arc}
+$k_I+F_I<3W_I$ for every arc $I$.
+\end{lemma}
+\begin{proof}
+\emph{Light arcs.} $k_I\le2$. All customers of $I$ are on one route, whose total demand $X$ has mean at most 1, so $F_I\le\E\varphi(X)<1$. The sum is below $3\le3W_I$.
+
+\emph{Heavy arcs without a bare block.} By Lemma \ref{direction} each bin $B$ meeting $I$ serves $B\cap I$ first, so its expected failures there are $\E\varphi(\xi(B\cap I))\le\mu(B\cap I)$. Summing, $F_I\le\mu(I)$, and $k_I<2\mu(I)$. The sum is below $3\mu(I)\le3W_I$.
+
+\emph{Heavy arcs with a bare block.} The bins meeting $I$ are $D$ and $E$, so $k_I=2$. By Lemma \ref{direction} and (\ref{phi}) the failures of $D$ in $I$ have mean $\E\varphi(\xi(D\cap I))\le\E\varphi(\xi(I))=W_I-1$. The failures of $E$ in $I$ number at most $\varphi$ of its total demand, and have mean below 1. The sum is below $2+(W_I-1)+1=W_I+2\le3W_I$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem \ref{main}]
+Apply the construction to every route of an optimal solution for $V^\opr$; only the bound of Lemma \ref{lower} on its cost is used. All bins have load at most 1. A failure at customer $j$ costs $2d_j=2\int\mathbf 1[j\text{ lies in an arc at level }x]\,dx$. With Lemma \ref{trip} the expected detour-to-depot cost of the new routes made from $T$ is at most $2\int\sum_I(k_I+F_I)\,dx$. By Lemma \ref{arc} this is less than $3\cdot2\int\sum_IW_I\,dx$, which by Lemma \ref{lower} is at most three times the cost of $T$. Sum over the routes.
+\end{proof}
+
+The case of a bare block is the delicate one. If both core bins could grow on both sides, each could be filled by nearer customers on both sides and have failures pushed into $I$ from either direction; averaging the two directions then gives only the factor $3.5$ for detour-to-depot. Letting only the smaller core bin grow on both sides removes this loss, and the failures of $D$ are paid for by the term $\E\varphi(\xi(I))$ in the lower bound.
+
+\emph{Procedure.} Given any routes, the construction needs the distances and the mean demands, not the laws. It is a single pass over the nested arcs of each route.
+
+\section{Sharpness and limits}\label{limits}
+
+\begin{proof}[Proof of the lower bound in Theorem \ref{main}] This family is of the type used in \cite{HS,L}.
+Put $n$ customers at one point at distance $1/2$ from the depot. Let $0<\varepsilon<1/2$ and let the demands be independent, equal to $1+\varepsilon$ with probability $p=(1/2+\varepsilon)/(1+\varepsilon)$ and $0$ otherwise. Each mean is $1/2+\varepsilon$, so under the cap each route has one customer and costs $1+p$ under both policies. One route through all customers costs at most $\E\max(1,\lceil S_n\rceil)\le1+n(1/2+\varepsilon)$ with $S_n$ the total demand. So
+\[\frac{\VE^\pi}{V^\pi}\ \ge\ \frac{n(1+p)}{1+n(1/2+\varepsilon)}\ \xrightarrow[\varepsilon\to0]{}\ \frac{3n}{n+2}\ \xrightarrow[n\to\infty]{}\ 3.\qedhere\]
+\end{proof}
+
+\emph{Demands that never exceed the capacity.} The upper bound applies. With known demands $1/2+\varepsilon$ at one point the ratio tends to 2. We do not know the constant, which lies in $[2,3]$.
+
+\emph{Fixed fees.} Suppose each failure also costs a fee $b\ge0$ and, under restocking, each preventive return costs the same fee. Theorem \ref{main} still holds. By (\ref{phi}) the new routes made from $T$ have in total at most $\varphi(\xi(T))$ failures for each realisation of the demands, while serving $T$ needs at least $\varphi(\xi(T))$ returns. So the fees do not increase. Under detour-to-depot no condition on preventive returns is needed. We have no result for restocking with preventive returns cheaper than failures.
+
+\begin{proposition}
+For each $K\ge2$ there are instances in which, if at most (or exactly) $K$ routes may be used, the cap multiplies the optimal cost by at least $K/2$ under both policies.
+\end{proposition}
+\begin{proof}
+Take $K$ sites at distance 1 from the depot and 2 from each other. Site $k=0,\dots,K-1$ has $K$ customers with known demand $a_k=(K+1)^k$, and $Q=\sum_ka_k$. The total demand is $KQ$, so under the cap all $K$ routes are full. If a full route has $n_k\le K$ customers of site $k$, then $\sum_kn_k(K+1)^k=\sum_k(K+1)^k$, and uniqueness of digits in base $K+1$ gives $n_k=1$ for all $k$. So each route visits all sites and has length at least $2K$; the total is at least $2K^2$. Without the cap use one route per site. Site $k$ costs at most $2\max(1,\lceil Ka_k/Q\rceil)\le2(1+Ka_k/Q)$, in total at most $4K$.
+\end{proof}
+
+\begin{proposition}
+Without the triangle inequality the ratio is unbounded under both policies, already for three customers with independent demands.
+\end{proposition}
+\begin{proof}
+Let $Q=1$, $c_{01}=c_{03}=c_{12}=c_{23}=1$, $c_{13}=2$ and $c_{02}=M$. Customers 1 and 3 have demand $3/2$ with probability $2/3$ and otherwise $0$; customer 2 has demand $1/10$. Under the cap customer 2 is alone, at cost $2M$. On the route $(1,2,3)$ the cumulative demand before customer 2 is $0$ or $3/2$, so no failure occurs at customer 2 and the cost does not depend on $M$; it is $4+32/9$ under detour-to-depot, and no more under restocking.
+\end{proof}
+
+\section{Size of the effect}
+
+\emph{Who could act on this.} Planners and solver authors use the cap because it makes exact methods much faster \cite{HS}. Theorem \ref{main} tells them that, with free route numbers, an optimal capped plan is a plan for the uncapped problem within a factor 3, and that a capped plan within a factor $\alpha$ of the capped optimum is within $3\alpha$ of the uncapped optimum. The examples show when it is worth solving without the cap: when many customers have mean demand above half a truck.
+
+\emph{Worst kind of case, in field units.} A 10\,t truck serves 20 sites next to each other, 30\,km from the depot. Each site orders 10.5\,t with probability 0.55 and otherwise nothing, so its mean is 5.8\,t. Under the cap each site has its own route, and the expected distance is $20\cdot60\cdot1.55=1860$\,km. One route through all sites, with returns as needed, makes $1+N$ trips when $N$ sites order (at $N=0$ it still drives once), which is $60\cdot12=720$\,km on average. The factor is 2.58. If instead four such sites each need exactly 5.5\,t, the distances are 240\,km and 180\,km.
+
+\emph{The construction by hand.} Four shops on one route have depot distances 12, 30, 28, 10\,km, consecutive distances 20, 4, 20\,km, distances $c_{13}=c_{24}=24$\,km, and known demands 2.5, 6, 5.5, 2.5\,t for a 10\,t truck. The gap heights are 11, 27, 9. The smallest heavy arc is $\{2,3\}$ with $D=\{2\}$ and $E=\{3\}$. Shop 1 is added on the left and goes to $E$ (8\,t). Shop 4 is added on the right, does not fit into $E$, and goes to $D$ (8.5\,t). The original route is 66\,km plus one failure at shop 3, 122\,km in all. The new routes $(1,3)$ and $(2,4)$ have 64\,km each, 128\,km in all.
+
+\emph{Ordinary cases.} We solved random instances exactly (floating point) under detour-to-depot: 11 customers uniform in a square of side 60\,km, depot in the centre, 10\,t truck, demands in steps of 0.5\,t, 12 instances per row. ``Spread'' is the standard deviation divided by the mean before rounding to steps. The instances are synthetic and few.
+\begin{center}
+\begin{tabular}{lrrr}
+customer demand & median increase & largest & mean cost (km)\\\hline
+means 1--4\,t, spread 30\% & 0.3\% & 5.1\% & $261\to264$\\
+means 2--6\,t, spread 30\% & 6.5\% & 10.6\% & $327\to347$\\
+means 2--6\,t, spread 80\% & 13.6\% & 24.6\% & $334\to382$\\
+means 5.1--6\,t, spread 10\% & 21.9\% & 28.5\% & $423\to516$\\
+10.5\,t with probability 0.55, else 0 & 68.4\% & 78.6\% & $472\to788$
+\end{tabular}
+\end{center}
+
+\section{Checks, limitations and open questions}
+
+The program \texttt{verify.py} uses exact arithmetic. On 40\,000 random routes of up to 14 customers, with dependent demands given by up to five scenarios, it builds the bins and checks loads, Lemmas \ref{spans}, \ref{direction} and \ref{arc}, the fee statement, and the true cost of the new routes. On 300 instances with up to four customers it computes both optima under both policies. It fails when the constant is replaced by 2.9, when $D$ may also grow on the left, or when $E$ is driven the wrong way. The last two break Lemma \ref{direction}; in the sample they did not break the factor 3 itself. A separate search for bad dependent demands brought the ratio in Lemma \ref{arc} to 2.86, not above 3. Such tests do not replace a reading of the proof, which no person has checked.
+
+\emph{Limitations.} The number of routes must be free, and the triangle inequality is needed. The visiting order on each route is fixed in advance; we do not compare with plans that reorder customers or share them between vehicles. The factor 3 is a worst case and says little about a given instance. The text of \cite{HS} was not available to us, so an upper bound there cannot be excluded, although \cite{L} reports none. Our search of public lists of machine-made solutions, Zenodo, arXiv and GitHub repository names on 2 January 2027 found no earlier answer; it was not exhaustive.
+
+\emph{Open.} (1) The constant when no demand exceeds $Q$. (2) The effect of capping expected loads at $fQ$ with $f<1$. (3) Restocking with preventive returns cheaper than failures. (4) The constant when the capped plan may use a few more routes than the uncapped one.
+
+\begin{thebibliography}{9}
+\bibitem{AG} K. Altinkemer, B. Gavish, Heuristics for unequal weight delivery problems with a fixed error guarantee, \emph{Oper. Res. Lett.} 6(4) (1987) 149--158.
+\bibitem{ASS} C. Archetti, M. W. P. Savelsbergh, M. G. Speranza, Worst-case analysis for split delivery vehicle routing problems, \emph{Transp. Sci.} 40(2) (2006) 226--234.
+\bibitem{GNR} A. Gupta, V. Nagarajan, R. Ravi, Approximation algorithms for VRP with stochastic demands, \emph{Oper. Res.} 60(1) (2012) 123--127.
+\bibitem{HS} Y. N. Hoogendoorn, R. Spliet, An evaluation of common modeling choices for the vehicle routing problem with stochastic demands, \emph{Eur. J. Oper. Res.} 321(1) (2025) 107--122.
+\bibitem{L} R. Legault, P. Jodiawan, J.-F. C\^ot\'e, L. C. Coelho, Superadditivity-based valid inequalities and asymptotic bounds for the vehicle routing problem with stochastic demands, arXiv:2508.05877v2 (2026).
+\bibitem{ZX} J. Zhao, M. Xiao, Tight approximations for fixed-order vehicle routing with stochastic demands, arXiv:2610.16802 (2026).
+\end{thebibliography}
+\end{document}

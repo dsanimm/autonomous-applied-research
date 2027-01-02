@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ALG}{\mathrm{ALG}}\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\eps}{\varepsilon}
+\title{A lower bound of $1+2\cos(2\pi/7)$ for online single-item lot sizing\\ with holding and delay costs}
+\author{AI generated, unconfirmed, no outside review}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+In online single-item lot sizing, requests with due dates arrive over time, each order has a fixed cost, and a request may be served early at a holding cost or late at a delay cost. The best deterministic guarantee we know of is $1+\varphi\approx2.618$, and the paper proving it gives $2$ as the best known lower bound, inherited from the problem with delay costs only. We prove that no deterministic algorithm has a competitive ratio below $1+2\cos(2\pi/7)\approx2.2469$, even with an additive constant. The bound holds when both costs are linear with rates common to all requests, for every pair of positive rates in continuous time, and in integer time with integer quantities if the order cost may be large. The adversary announces one batch ahead of time and mixes it with a sequence of urgent batches. We show that within the two-parameter family containing this adversary the constant cannot be improved. The instances use extreme time scales and batch sizes, and say nothing about ordinary demand, for which we report a small simulation. The true ratio between $2.2469$ and $2.618$ stays open.
+\end{abstract}
+
+\section{Model and results}
+There is one item. A request $(a,t)$ becomes known at its arrival time $a$ and is due at $t\ge a$. An order costs $K>0$ and may serve any set of requests that have arrived. Serving one unit due at $t$ by an order at time $u\ge a$ costs $\alpha(t-u)$ if $u\le t$ (holding) and $\beta(u-t)$ if $u\ge t$ (delay), where $\alpha,\beta>0$ are the same for all requests. Every request must be served. An online algorithm decides at time $u$ knowing only the requests that arrived by $u$. $\ALG$ and $\OPT$ denote the cost of the algorithm and the offline minimum cost. A \emph{batch} of size $Q$ is a set of $Q$ identical requests; the algorithm may split it.
+
+Let $z=2\cos(2\pi/7)\approx1.24698$, the positive root of $z^3+z^2-2z-1=0$, and $c=1+z\approx 2.24698$.
+
+\begin{theorem}\label{main}
+Let time be real and $\alpha,\beta,K>0$ arbitrary. If a deterministic online algorithm satisfies $\ALG\le\rho\,\OPT+bK$ on all inputs, for some constants $\rho$ and $b\ge0$, then $\rho\ge c$. More precisely, if it does so on all inputs with at most $2N$ batches, $N>b$, then $\rho\ge c-c(c+2+b)/(N-b)$.
+\end{theorem}
+
+For a guarantee without additive term ($b=0$) the loss is less than $9.6/N$.
+
+\begin{corollary}\label{integer}
+Let times and quantities be integers and fix $\alpha,\beta>0$. For all $\rho<c$ and $b\ge 0$ there is an order cost $K$ for which no deterministic online algorithm satisfies $\ALG\le\rho\,\OPT+bK$ on all inputs.
+\end{corollary}
+
+The model of Shmoys, Suriyanarayana and Umboh \cite{SSU} has discrete time steps and arbitrary monotone cost functions, one per request, so it contains the instances of Corollary~\ref{integer}.
+
+\begin{remark}[Both costs are needed]\label{onesided}
+If early service is free ($\alpha=0$) the ratio is at most $2$. Order when the delay cost accumulated by unserved requests reaches $K$, and then serve every request that has arrived. The requests that trigger an order at $T'$ all arrived after the previous order at $T$. Either the optimum orders in $(T,T']$, or it serves all of them after $T'$ and pays at least $K$ for their delay. So $\OPT\ge K$ per order of the algorithm, which pays $2K$. If late service is forbidden, the algorithm of Moseley, Niaparast and Ravi is $2$-competitive for the present linear costs \cite[Remark~9]{MNR}. By Theorem~\ref{main}, neither guarantee survives when both kinds of service have a finite positive cost.
+\end{remark}
+
+\section{Three identities}
+Put $x_0=1/z\approx0.80194$ and $h=z-1/z\approx0.44504$. The cubic gives $1/z=z^2+z-2$, hence $h=2-z^2$, and $0<h<x_0<1$. Then
+\begin{align}
+1+x_0&=c\,x_0, &&\text{so } 1+x-cx=1-zx>0 \text{ for } x<x_0, \label{i1}\\
+1+x_0+h&=1+z=c, \label{i2}\\
+c(1+h)&=(1+z)(3-z^2)=3+3z-z^2-z^3 \nonumber\\
+&=2+z=1+c=2+x_0+h. \label{i3}
+\end{align}
+
+\section{The adversary}
+From here on $K=1$; the general case follows by scaling money. Assume $\ALG\le\rho\,\OPT+b$ with $\rho<c$ on all inputs with at most $2N$ batches. Put
+\[\eps=\tfrac1{4N},\qquad W=2cN+b+1,\qquad \kappa=\frac{\eps}{8W}.\]
+Choose epoch lengths $\Lambda_1>\Lambda_2>\dots>\Lambda_N$ with $\Lambda_{e+1}\le\min(\frac12,\frac{\alpha}{2\beta})\Lambda_e$, let $\ell_{e,i}=\Lambda_e\kappa^i$, and choose a step $\tau>0$ with
+\begin{equation}\label{tau}
+\tau\le\frac{\eps\,\ell_{e,i}}{4WN}\quad\text{and}\quad \tau\le\min\Bigl(1,\frac\alpha\beta\Bigr)\frac{\eps\Lambda_e}{4}\qquad(1\le e,i\le N).
+\end{equation}
+Finally take $\Lambda_1$ so small that $\alpha\Lambda_1\le\eps$ and $\beta\Lambda_1\le W$; then the intervals for the batch sizes below contain integers.
+
+\paragraph{Start of epoch $e$, at time $s_e$.} A batch $F_e$ arrives, due at $t_e=s_e+\Lambda_e$, of size $Q_e$ with $h\le\alpha Q_e\Lambda_e\le h+\eps$. Serving all of it at once costs about $h$.
+
+\paragraph{Phase $i$ of epoch $e$, at time $a_i$ ($a_1=s_e$).} An urgent batch $d_i$ arrives, due at once, of size $D_i$ with $W\le\beta D_i\ell_{e,i}\le2W$. Let $T_i\ge a_i$ be the time of the algorithm's first order from $a_i$ on, and $x_i=\beta D_i(T_i-a_i)$ the delay cost of $d_i$ at that time.
+\begin{itemize}
+\item If $x_i<x_0$, phase $i+1$ of the same epoch starts at $a_{i+1}=T_i+\tau$.
+\item If $x_i\ge x_0$, this was the last phase; write $m=i$. If all of $F_e$ has been served by $T_m$, put $s_{e+1}=t_e$. Otherwise wait until the time $T'$ at which the algorithm has served all of $F_e$, and put $s_{e+1}=\max(t_e,T')+\tau$.
+\end{itemize}
+The game stops after $N$ phases in total, or after the waiting period if the $N$-th phase ended its epoch. An epoch whose last phase had $x_m\ge x_0$ is called \emph{completed}; only the last epoch can be incomplete.
+
+\paragraph{The algorithm cannot stall.} At most $2N$ batches are released, and serving each at its due time costs $1$ per batch, so $\OPT\le2N$. If the algorithm placed no order for a time $\ell_{e,i}$ after $a_i$, then with no further arrivals its cost would be at least $W$; if it never finished $F_e$, its cost would also exceed $W$. But $W>\rho\cdot2N+b$. So every phase is shorter than $\ell_{e,i}$ and every wait is finite.
+
+\begin{lemma}\label{scales}
+\begin{enumerate}
+\item[(T1)] All phases of epoch $e$ lie in $[s_e,s_e+\eps\Lambda_e]$. Serving a fraction $\theta$ of $F_e$ during them costs at least $\theta h-\eps$; serving all of $F_e$ during them costs at most $h+\eps$.
+\item[(T2)] Serving $d_j$ at the start $a_i$ of a later phase of the same epoch costs at most $x_j+\eps$.
+\item[(T3)] Let $y_e$ be the delay cost that the whole batch $F_e$ has at time $T'$, with $y_e=0$ if $T'\le t_e$ or if $F_e$ was fully served by $T_m$. Serving $F_e$ at the start $a_i$ of any phase of epoch $e+1$ costs at most $y_e+\eps$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $\kappa\le\frac12$, $\sum_{k>j}\ell_{e,k}\le2\kappa\ell_{e,j}$, and likewise $\sum_{k\ge1}\ell_{e,k}\le2\kappa\Lambda_e$. At most $N$ steps $\tau$ are added in an epoch.
+
+(T1) The phases end by $s_e+2\kappa\Lambda_e+N\tau\le s_e+\eps\Lambda_e$. So the holding cost of a fraction $\theta$ is at least $\theta(1-\eps)h\ge\theta h-\eps$.
+
+(T2) The time from $T_j$ to $a_i$ is at most $2\kappa\ell_{e,j}+N\tau$, and $\beta D_j\le2W/\ell_{e,j}$. The extra delay cost is at most $4W\kappa+2WN\tau/\ell_{e,j}\le\frac\eps2+\frac\eps2$.
+
+(T3) If $F_e$ was fully served by $T_m$, then $s_{e+1}=t_e$; otherwise $s_{e+1}=\max(t_e,T')+\tau$. By (T1) the time from $\max(t_e,T')$ (or $t_e$) to $a_i$ is at most $\tau+\eps\Lambda_{e+1}$. Since $Q_e\le(h+\eps)/(\alpha\Lambda_e)$ and $h+\eps<1$, the extra delay cost is at most
+\[\frac{\beta}{\alpha}(h+\eps)\Bigl(\frac{\tau}{\Lambda_e}+\eps\frac{\Lambda_{e+1}}{\Lambda_e}\Bigr)\le(h+\eps)\Bigl(\frac\eps4+\frac\eps2\Bigr)\le\eps.\qedhere\]
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+\paragraph{An offline schedule.} Place one order in each epoch, at the start $a_m$ of its last phase. It serves $d_m$ at no extra cost and each $d_j$, $j<m$, at cost at most $x_j+\eps$. It also serves $F_{e-1}$ if that batch was left over. For $F_e$ take the cheaper of two options: serve it at $a_m$, at cost at most $h+\eps$, or leave it to the order of epoch $e+1$, at cost at most $y_e+\eps$. Charging $F_e$ to epoch $e$, a completed epoch with $m$ phases costs at most
+\begin{equation}\label{off}
+O_e+m\eps,\qquad O_e=1+\sum_{j<m}x_j+u_e,\qquad u_e=\min(h,y_e).
+\end{equation}
+If the game stops after a completed epoch whose $F_e$ was left, one more order is placed at $\max(t_e,T')$, for an additional cost of $1$.
+
+\paragraph{A completed epoch costs the algorithm at least $c\,O_e$, up to $\eps$.} Each phase contains an order, and $d_i$ costs at least $x_i$ because it is not served before $T_i$. So the phases cost at least $\sum_{j\le m}(1+x_j)$ without $F_e$. By \eqref{i1}, $1+x_j-cx_j>0$ for $j<m$. It remains to show that phase $m$ and $F_e$ together cost at least $c(1+u_e)-\eps$. We have $x_m\ge x_0$.
+
+(a) \emph{$F_e$ is fully served by $T_m$.} Then $u_e=0$ and the cost is at least $1+x_0+h-\eps=c-\eps$ by \eqref{i2}.
+
+(b) \emph{A fraction $\theta<1$ is served by $T_m$ and the rest by exactly one later order}, which is at $T'$. The cost is at least $2+x_0+\theta h-\eps+(1-\theta)y_e\ge2+x_0+u_e-\eps$. By \eqref{i3},
+\[2+x_0+u_e-c(1+u_e)=(2+x_0-c)-z\,u_e\ \ge\ 2+x_0+h-c(1+h)=0,\]
+because the left side decreases in $u_e$ and $u_e\le h$.
+
+(c) \emph{The rest is served by at least two later orders.} The cost is at least $3+x_0$, and $3+x_0-c(1+u_e)\ge3+x_0-c(1+h)=1-h>0$ by \eqref{i3}.
+
+Any other orders only increase the algorithm's cost. Orders used here lie in $[s_e,s_{e+1})$, so none is counted in two epochs.
+
+\paragraph{An incomplete last epoch.} All $x_j<x_0$. Offline, order at $a_m$ and serve $F_e$ there, at cost at most $1+\sum_{j<m}x_j+h+m\eps$ for the epoch. The algorithm pays at least $\sum_{j\le m}(1+x_j)$, so by \eqref{i1} and \eqref{i3} its cost minus $c$ times the offline cost is at least $1-c(1+h)=-c$, up to the $\eps$ terms.
+
+\paragraph{Sum.} At most one of the two end effects occurs, and each costs at most $c$ in $\ALG-c\,\OPT$. The $\eps$ terms are at most $N\eps$ in $\OPT$ and $N\eps$ in $\ALG$, in total at most $(c+1)/4<2$. Hence
+\begin{equation}\label{final}
+\ALG\ge c\,\OPT-(c+2),\qquad \ALG\ge N .
+\end{equation}
+With $\ALG\le\rho\,\OPT+b$ this gives $(c-\rho)\OPT\le c+2+b$ and $\OPT\ge(N-b)/\rho\ge(N-b)/c$, so $c-\rho\le c(c+2+b)/(N-b)$. Letting $N\to\infty$ proves the first statement. \qed
+
+\paragraph{Proof of Corollary \ref{integer}.} Let $\rho<c$ and $b$ be given and fix $N$ with $c-c(c+2+b)/(N-b)>\rho$. Take $\tau=1$, the integer $q=\lceil\max(2,2\beta/\alpha)\rceil$, and $\Lambda_e=Mq^{N-e}$ with an integer $M$ so large that \eqref{tau} holds. Then all $s_e$, $t_e$ and $a_i$ are integers if the algorithm orders at integer times. Now choose $K\ge\max(\alpha\Lambda_1/\eps,\beta\Lambda_1/W)$. With costs measured in units of $K$, the sizes must satisfy $hK\le\alpha Q_e\Lambda_e\le(h+\eps)K$ and $WK\le\beta D_i\ell_{e,i}\le2WK$. Both intervals, for $Q_e$ and for $D_i$, have length at least $1$ and contain an integer. The proof above applies unchanged. \qed
+
+\section{This family of adversaries gives no more}
+Replace the threshold $x_0$ by any $p>0$ and the holding cost $h$ by any $h\ge0$ in the adversary above.
+
+\begin{proposition}\label{family}
+For all $p>0,h\ge0$ there is an online policy whose cost against this adversary is at most $(r(p,h)+o(1))\OPT+O(1)$ as $N\to\infty$, where, with $k=\min(h,1)$,
+\[r(p,h)=\min\Bigl\{1+\frac1{\min(p,1)},\ 1+p+h,\ \frac{2+p+k}{1+k}\Bigr\}\le c,\]
+with equality only at $p=x_0$ and $h=z-1/z$.
+\end{proposition}
+\begin{proof}
+The three values belong to three policies. 
+
+\emph{Never end the epoch.} Order when $d_i$ has delay cost $x$, where $x=1$ if $p>1$ and $x=p-\delta$ otherwise, and serve $F_1$ at the first order. The algorithm pays $N(1+x)+O(1)$. The optimum serves $d_i$ either by an order in $[a_i,a_{i+1})$, and these intervals are disjoint, or after paying at least $x$. So $\OPT\ge N\min(1,x)=Nx$. Let $\delta\to0$.
+
+For the other two policies each epoch has one phase, with $x_1=p$. In the optimum, $d_1$ is served within $\eps\Lambda_e$ of $s_e$ or costs more than $2$. So each epoch costs the optimum at least $1$, and $[s_e,s_{e+1})$ contains an order or the epoch costs more than $2$.
+
+\emph{Serve $F_e$ at the first order.} The algorithm pays at most $1+p+h+\eps$ per epoch and the optimum at least $1$.
+
+\emph{Leave $F_e$ and serve it when its delay cost is $k$.} The algorithm pays $2+p+k$ per epoch. The optimum either uses two orders in $[s_e,s_{e+1})$ or pays more than $2$, or uses one order near $s_e$ and then pays at least $(1-\eps)h$ to serve $F_e$ there or at least $k$ to serve it after $s_{e+1}$. So it pays at least $1+k-\eps$.
+
+To bound $r$, suppose first $h\ge1$. If $p>1$ the first value is $2$; if $p\le1$ the third is $(3+p)/2\le2$. Now let $h<1$ and $h_0=z-1/z$. If $p\ge x_0$, the first value is at most $1+1/x_0=c$, with equality only at $p=x_0$. If $p\le x_0$ and $h\le h_0$, the second is at most $1+x_0+h_0=c$, with equality only if $p=x_0$, $h=h_0$. If $p\le x_0$ and $h>h_0$, the third is $1+\frac{1+p}{1+h}<1+\frac{1+x_0}{1+h_0}=c$ by \eqref{i3}. If $p=x_0$ and $h\ne h_0$, the last two cases show $r<c$.
+\end{proof}
+
+Each policy knows which adversary it faces. The proposition therefore says nothing about an algorithm with ratio $c$ on all inputs; it only says that a better lower bound needs a different construction.
+
+\section{What the bound changes, with an example}
+\paragraph{Who is affected.} Someone designing an online rule can stop looking for a guarantee of $2$ once customers may be served both early and late. The known guarantee $1+\varphi\approx2.618$ of \cite{SSU} can be lowered by at most $14.2\%$. Someone who quotes the factor $2$ of the rule ``wait until lateness has cost as much as one order'' cannot carry it over when advance orders are also taken.
+
+\paragraph{One epoch in euros.} An order costs EUR~200, stock EUR~0.10 per unit and day, lateness EUR~1 per unit and day. A customer books 30 units for day 30, so shipping them today costs EUR~90 in holding, and EUR~87 tomorrow. Another customer needs 160 units today, so waiting costs EUR~160 per day. Suppose the planner waits one day.
+\begin{itemize}
+\item \emph{Planner includes the 30 units}: $200+160+87=447$. Later events make an order on day 30 necessary anyway, so in hindsight the right choice was to ship the 160 units at once and the 30 units with that order: $200$. Ratio $2.24$.
+\item \emph{Planner leaves them} and orders again on day 33, when they have cost EUR~90 in lateness: $200+160+200+90=650$. In hindsight, one shipment of everything today, or the 30 units three days late with an order that is needed then anyway: $290$. Ratio $2.24$.
+\item \emph{Planner orders sooner.} A new urgent batch arrives just after the truck has left, so again one later truck would have done.
+\end{itemize}
+The theorem needs many such epochs and, in the last case, each new batch larger than the one before by a factor of order $N^2$. This is not a description of real demand.
+
+\paragraph{Ordinary demand.} Table~\ref{sim} uses the same costs with random demand and compares two-parameter threshold rules with the exact optimum on whole days. Rule $(\theta,\eta)$ orders on the first day on which the lateness of overdue requests has cost at least $\theta K$, ships them, and adds future requests by due date while their holding cost is at most $\eta K$. Rule $(1,1)$ follows the single-item algorithm of \cite{MNR}. Rule $(1,0.618)$ uses the holding budget of \cite{SSU} with a simpler trigger, so it is not exactly their algorithm. Rule $(0.80,0.45)$ uses our $x_0$ and $h$; we have no worst-case guarantee for it. Typical costs are $10$ to $34\%$ above the optimum, far from the worst case. The bound is therefore no reason to change a rule that works on ordinary demand.
+
+\begin{table}[h]\centering
+\begin{tabular}{cccccc}
+orders/day & notice (days) & holding (EUR) & $(1,1)$ & $(1,0.618)$ & $(0.80,0.45)$\\\hline
+3 & 0--30 & 0.10 & 1.338 (1.366) & 1.301 (1.341) & 1.234 (1.293)\\
+3 & 0--10 & 0.10 & 1.193 (1.212) & 1.193 (1.212) & 1.142 (1.162)\\
+0.5 & 0--30 & 0.10 & 1.254 (1.324) & 1.254 (1.324) & 1.222 (1.300)\\
+3 & 0--30 & 1.00 & 1.164 (1.184) & 1.129 (1.145) & 1.099 (1.124)
+\end{tabular}
+\caption{Cost divided by optimal cost: mean (largest) over 10 simulated years of 360 days. Poisson number of customer orders per day, size uniform on 1 to 5, notice uniform, $K=200$, lateness 1.00 per unit and day.}\label{sim}
+\end{table}
+
+\section{Related work}
+\begin{itemize}
+\item \textbf{Shmoys, Suriyanarayana, Umboh \cite{SSU}.} A $(1+\varphi)$-competitive algorithm for one item and arbitrary monotone costs that may differ between requests (the abstract prints the value as 2.681; it is 2.618). They name $2$ as the best known lower bound and prove no lower bound for monotone costs.
+\item \textbf{Moseley, Niaparast, Ravi \cite{MNR}.} They introduced the model with holding and delay costs, with a 3-competitive algorithm for one item, and show that their analysis of it is tight. They state that no lower bounds are known beyond those for delay costs alone.
+\item \textbf{Azar, Lewkowicz \cite{AL}.} A 4-competitive algorithm for one item with request-dependent monotone costs. They list proving lower bounds as open.
+\item \textbf{Dooly, Goldman, Scott \cite{DGS}; Seiden \cite{S}; Karlin, Kenyon, Randall \cite{KKR}.} With delay costs only (dynamic TCP acknowledgment) the deterministic ratio is $2$ and the randomized ratio is $e/(e-1)$. We know these three papers only through later ones.
+\item \textbf{Several items.} With delay costs only, Buchbinder et al.\ \cite{BKLMS} prove $2.64$ and Bienkowski et al.\ \cite{BBCJS} prove $2.754$. These need several items with their own order costs. For joint replenishment they are stronger than our bound. Repeating a game at ever faster time scales, so that leftovers cost almost nothing, is taken from this line of work. What is added here is the batch announced in advance, and the choice between $h$ now and an extra order later.
+\item \textbf{Azar, Iluz \cite{AI}.} A lower bound of $4$ for penalty functions that may rise and fall repeatedly. It does not apply to costs that fall until the due date and rise after it.
+\item \textbf{Online lot sizing without delay.} Van den Heuvel and Wagelmans \cite{HW} show that every online heuristic for the classical problem with holding costs has worst-case ratio at least $2$. This includes bounded look-ahead, but demand may not be met late. Wagner \cite{W} treats holding and shortage costs, but there quantities are chosen before demand is revealed.
+\end{itemize}
+We also went through the papers listed by Semantic Scholar as citing \cite{SSU,MNR,AL} on 2 January 2027 (nine papers besides these three): all titles, and a keyword search in the text of six of them. We also ran web and arXiv searches by topic and by the constant. We found no single-item lower bound above $2$. An unpublished or differently named result could have escaped this search.
+
+\section{Limitations and open questions}
+\begin{itemize}
+\item The instances need a finely divisible time axis, or a very large order cost, and batches that grow extremely fast. For a fixed order cost in integer time the theorem gives nothing.
+\item The bound is for deterministic algorithms. We know of no randomized lower bound above $e/(e-1)$ for this model.
+\item The exact deterministic ratio lies in $[2.2469,2.6181]$. Is there an algorithm with ratio $c$? Can several announced batches, or urgent batches released during the wait for $F_e$, give more than $c$? Proposition~\ref{family} does not exclude either.
+\item The accompanying program \texttt{verify.py} checks the identities exactly, the inequalities on a grid, and plays the adversary in exact arithmetic in about 2000 games, some with integer times. This tests the proof but does not replace it.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{AI} Y.~Azar, L.~Iluz. Beyond monotone delays for multi-level aggregation. ESA 2026; arXiv:2607.04317.
+\bibitem{AL} Y.~Azar, S.~Lewkowicz. Online joint replenishment problem with arbitrary holding and backlog costs. SODA 2026; arXiv:2507.16096.
+\bibitem{BBCJS} M.~Bienkowski, J.~Byrka, M.~Chrobak, \L.~Je\.z, J.~Sgall. Better approximation bounds for the joint replenishment problem. arXiv:1307.2531, 2013.
+\bibitem{BKLMS} N.~Buchbinder, T.~Kimbrel, R.~Levi, K.~Makarychev, M.~Sviridenko. Online make-to-order joint replenishment model: primal-dual competitive algorithms. SODA 2008.
+\bibitem{DGS} D.~R.~Dooly, S.~A.~Goldman, S.~D.~Scott. On-line analysis of the TCP acknowledgment delay problem. J.~ACM 48, 2001.
+\bibitem{HW} W.~van den Heuvel, A.~P.~M.~Wagelmans. Worst-case analysis for a general class of online lot-sizing heuristics. Operations Research 58(1):59--67, 2010.
+\bibitem{KKR} A.~R.~Karlin, C.~Kenyon, D.~Randall. Dynamic TCP acknowledgement and other stories about $e/(e-1)$. Algorithmica 36, 2003.
+\bibitem{MNR} B.~Moseley, A.~Niaparast, R.~Ravi. Putting off the catching up: online joint replenishment problem with holding and backlog costs. SODA 2025; arXiv:2410.18535.
+\bibitem{S} S.~S.~Seiden. A guessing game and randomized online algorithms. STOC 2000.
+\bibitem{SSU} D.~Shmoys, V.~Suriyanarayana, S.~W.~Umboh. Improved online algorithms for inventory management problems with holding and delay costs: riding the wave makes things simpler, stronger, \& more general. SODA 2026; arXiv:2602.12175.
+\bibitem{W} M.~R.~Wagner. Online lot-sizing problems with ordering, holding and shortage costs. Operations Research Letters 39:144--149, 2011.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 # Candidate argument for the three limits
 
-**Open review draft.** All claims below are provisional, unconfirmed and unscored. Independent cross-family scrutiny and priority review are pending. See the [questions and related work](README.md#where-the-argument-may-overlap-earlier-work).
+**Open review draft.** All claims below are provisional, unconfirmed and unscored. A second AI model family checked the main argument on 2 January 2027 and found that it holds. Priority review is pending. See the [questions and related work](README.md#where-the-argument-may-overlap-earlier-work).
 
 ## Rule
 
@@ -18,7 +18,7 @@ $$\sum_i r_i^2=\frac{N^3-\sum_j t_j^3}{3}.$$
 
 Before averaging ties the sum is $(N^3-N)/3$. Replacing a block by its average removes $(t_j^3-t_j)/3$.
 
-Let $z=\Phi^{-1}(0.975)$. Reject if $\sigma>0$ and $|S|-1\ge z\sigma$. The 1 in doubled units is the half-unit correction for $U_X$. This is the real-arithmetic rule corresponding to the two-sided normal branch of [SciPy 1.13.1](https://github.com/scipy/scipy/blob/v1.13.1/scipy/stats/_mannwhitneyu.py#L161-L181). The discussion concerns this rule even for untied data. Automatic selection can use a different branch there. We make no assertion about floating-point equivalence for arbitrary array sizes.
+Let $z=\Phi^{-1}(0.975)$. Reject if $\sigma>0$ and $|S|-1\ge z\sigma$. The 1 in doubled units is the half-unit correction for $U_X$. This is the real-arithmetic rule corresponding to the two-sided normal branch of [SciPy 1.13.1](https://github.com/scipy/scipy/blob/v1.13.1/scipy/stats/_mannwhitneyu.py#L177-L200). The discussion concerns this rule even for untied data. Automatic selection can use a different branch there. We make no assertion about floating-point equivalence for arbitrary array sizes.
 
 Let $C_N$ be the supremum of the conditional rejection probability over pooled observations and group sizes. Let $B_N$ impose $n=m=N/2$. For even $N$ let $I_N$ be the supremum for balanced groups drawn independently from one common law on the real line, with no conditioning on the pool. Exchangeability makes each iid rejection probability an average of conditional probabilities. The law can vary with $N$.
 

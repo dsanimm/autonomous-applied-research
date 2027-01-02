@@ -1,0 +1,284 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{For which numbers of states and seats can an apportionment rule satisfy both quota and population monotonicity?}
+\author{AI-generated draft. Unconfirmed: no outside review.}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An apportionment rule gives each of $n$ states a whole number of seats out of $h$. Quota asks that each state get its exact share rounded down or up. Population monotonicity asks that no state that did not shrink loses a seat while a state that did not grow gains one. We keep $h$ fixed in every comparison and do not assume that the rule treats states alike, respects scaling, or gives larger states at least as many seats. For $n\ge4$ we show that a rule with both properties exists exactly when $h\le 6$ ($n=4$), $h\le4$ ($n=5$), $h\le3$ ($n=6$) or $h\le2$ ($n\ge7$). For $n\ge5$ the impossibility has a short proof that compares three profiles from an explicit list. For $n=4$ it needs a longer argument, and holds already for total populations up to $3h(h+29)$. If every state must get a seat, and quota is required only where every exact share is at least one, the limit for four states is $h\le14$; we find the limit for every $n\ne5$, and for $n=5$ we leave $h=12$ and $h=13$ open. Balinski and Young proved the impossibility for $n\ge4$, $h\ge n+3$ in 1980 for rules that are, among other conditions, symmetric and scale-invariant. Without those assumptions, impossibility for $n=4$ at one house size was already public for $h=24$ and, by computer search, $h=23$ (Mack, 2026). For $n=4$ without the one-seat condition, what we add is the removal of the assumptions for every $h\ge7$ and the rules for $h\le6$.
+\end{abstract}
+
+\section{Results}
+
+Fix $n$ states and a house of $h$ seats. A \emph{profile} is a vector $p$ of positive integers with total $P=\sum p_i$, and $q_i=hp_i/P$ is the exact share of state $i$. A \emph{rule} on a set $D$ of profiles assigns to each $p\in D$ nonnegative integers $f_1(p),\dots,f_n(p)$ with sum $h$.
+\begin{itemize}
+\item \emph{Quota}: $f_i(p)\in\{\lfloor q_i\rfloor,\lceil q_i\rceil\}$ for all $i$. So $q_i\le k$ gives $f_i\le k$ and $q_i\ge k$ gives $f_i\ge k$, for every integer $k$.
+\item \emph{Population monotonicity} (PM): there are no $p,p'\in D$ and states $i,j$ with $p'_i\ge p_i$, $f_i(p')<f_i(p)$, $p'_j\le p_j$, $f_j(p')>f_j(p)$.
+\item \emph{Relative} PM: the same with $p'_i/p_i\ge p'_j/p_j$ in place of the two population conditions. It implies PM.
+\end{itemize}
+Nothing else is assumed. All impossibility proofs below use PM and all rules below satisfy relative PM, so both theorems hold for either version.
+
+\begin{theorem}\label{t1}
+Let $D$ be the set of all profiles. For $n\le3$ a rule with quota and PM exists for every $h$. For $n\ge4$ it exists if and only if $h\le H(n)$, where $H(4)=6$, $H(5)=4$, $H(6)=3$ and $H(n)=2$ for $n\ge7$. Moreover:
+\begin{itemize}
+\item[(a)] for $n\ge5$, $h>H(n)$ is the same as $(h-2)(n-4)>2$, and then no rule exists even on an explicit set of $(n-1)+\binom{n-1}2$ profiles;
+\item[(b)] for $n=4$ and $h\ge7$, no rule exists even on the profiles of total at most $3h(h+29)$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[one seat each]\label{t2}
+Let $n\ge4$, $h\ge n$, and let $D_1$ be the set of profiles with all $q_i\ge1$. Write $s=h-n$. A rule on $D_1$ with quota and PM
+\begin{center}
+\begin{tabular}{l|ccccc}
+$n$ & 4 & 5 & 6 & 7, 8, 9 & $\ge10$\\\hline
+exists if $s\le$ & 10 & 6 & 5 & 4 & 3\\
+does not exist if $s\ge$ & 11 & 9 & 6 & 5 & 4
+\end{tabular}
+\end{center}
+When it exists it can be taken on all profiles, with relative PM everywhere, at least one seat for every state, and quota on $D_1$.
+\end{theorem}
+
+For four states Theorem~\ref{t2} says $h\le14$. The cases $n=5$, $h\in\{12,13\}$ are open. On $D_1$ quota already gives every state a seat, so where no rule exists on $D_1$ there is no rule that guarantees one seat each, has PM, and meets quota whenever all exact shares are at least one.
+
+\section{Earlier work}\label{s:prior}
+
+\textbf{Balinski and Young, 1980} \cite{BY80}. Theorem 6.1 there reads: no partial method with $s\ge4$ states and $h\ge s+3$ seats is population monotone and stays within the quota. Its proof keeps $h$ fixed. Methods there are, by a standing assumption, symmetric, homogeneous, weakly proportional and complete, population monotonicity is the relative version, and ties may have several answers. So the impossibility for $n=4$, $h\ge7$ is theirs under those assumptions. That paper does not say what happens for $h\le n+2$ and has no one-seat version of the theorem. By Theorem~\ref{t1}, $n+3$ is not the limit for $n\ge5$; for instance $n=7$, $h=3$ is already impossible. Their Propositions 6.1 and 6.2 say that Webster's rule satisfies quota for two and three states. The bound $h\ge s+3$ is repeated in \cite{DT}. We could not open their book \cite{BY}, which may say more.
+
+\textbf{G\"olz, Peters and Procaccia} \cite{GPP} noted that the classical proofs assume that larger states get at least as many seats, and removed this for $n=5$ using three types of profile, all at $h=10$. They say the proof extends to more states, and they leave $n=4$ open. Our proof of Theorem~\ref{t1}(a) has the same character; what is added is profiles that work down to the exact limit for each $n$.
+
+\textbf{Varshney} \cite{V} proves impossibility for $n=4$ without regularity assumptions, by comparing houses of 3, 5, 8 and 10 seats. He lists as unsettled the version with one house size and the version with one seat per state. Theorems \ref{t1} and \ref{t2} address these for $n=4$. The single-house statement implies his, but his proof is much shorter than ours for $n=4$.
+
+\textbf{Mack} \cite{M} answers the one-house-size question for $n=4$ without regularity assumptions: there is no rule at $h=24$, by a set of 60 profiles whose refutation is checked in Lean. He also reports $h=23$ (104 profiles, by a SAT solver only) and says that it is open whether some $h\le22$ is impossible. So the bare fact that quota and PM conflict for four states at a single house size is his. Theorem~\ref{t1} adds all other $h\ge7$, the rules for $h\le6$ and a written proof. He has no one-seat version.
+
+We did not open \cite{RU}, and a web search cannot exclude an unindexed earlier source.
+
+\section{Impossibility for five or more states}
+
+\begin{proof}[Proof of Theorem \ref{t1}(a)]
+Let $n\ge5$ and $(h-2)(n-4)>2$; then $h\ge3$. Put $v=(h-2)(n-2)$ and choose a rational $\varepsilon>0$ with $(h-1)(2+(n-3)\varepsilon)\le v$. This is possible since $v-2(h-1)=(h-2)(n-4)-2>0$. We write profiles with rational entries; multiplying all of them by one common integer makes them integral. State 1 always has population $v$.
+\begin{itemize}
+\item $A_k$, for $k\ne1$: state $k$ has $n-2$, the other $n-2$ states have 1. The total is $h(n-2)$, so the shares are $h-2$ for state 1, $1$ for state $k$ and $1/(n-2)$ for the others.
+\item $B_{kl}$, for $k\ne l$ in $\{2,\dots,n\}$: states $k,l$ have 1, the other $n-3$ have $\varepsilon$. By choice of $\varepsilon$ we have $q_1\ge h-1$.
+\end{itemize}
+Suppose a rule has quota and PM. At $A_2$ state 1 gets $h-2$ and state 2 gets 1, so some $k\notin\{1,2\}$ with population 1 gets a seat. At $A_k$, likewise, some $l\notin\{1,k\}$ with population 1 gets a seat. At $B_{kl}$ state 1 gets at least $h-1$, so $k$ or $l$ gets none. If it is $k$, compare $A_2$ with $B_{kl}$: states 1 and $k$ have the same populations in both, state 1 gains and state $k$ loses. This contradicts PM. If it is $l$, compare $A_k$ with $B_{kl}$ in the same way.
+\end{proof}
+
+For $n\ge5$ the condition $(h-2)(n-4)\le2$ gives $h\le4$, $h\le3$, and $h\le2$ for $n=5$, $n=6$ and $n\ge7$, as claimed.
+
+\begin{proof}[Proof of Theorem \ref{t2}, impossibility for $n\ge5$]
+The last row of the table for $n\ge5$ is the condition $s(n-4)\ge3(n-2)$. Assume it; then $s\ge4$. Let state 1 have population $v=(s-1)(n-2)$.
+\begin{itemize}
+\item $A_k$: state $k$ has $2(n-2)$, the other $n-2$ states have $n-1$. The total is $h(n-2)$ and the shares are $s-1$, $2$ and $\frac{n-1}{n-2}$.
+\item $B_{kl}$: states $k,l$ have $n-1$ and the other $n-3$ states have $z=(v+2(n-1))/(s+3)$. The total is $(s+3)z+(n-3)z=hz$, so those $n-3$ states have share exactly 1.
+\end{itemize}
+In $B_{kl}$, $q_1=v/z\ge s$ is equivalent to $3v\ge2s(n-1)$, that is $s(n-4)\ge3(n-2)$, and $q_k=q_l=(n-1)/z\ge1$ is equivalent to $v\le(s+1)(n-1)$, which is true. So all these profiles are in $D_1$.
+At $A_k$ state 1 gets $s-1$ and state $k$ gets 2; the remaining $n-1$ seats go to $n-2$ states, so one of those gets at least 2. At $B_{kl}$ state 1 gets at least $s$ and $n-3$ states get 1, so $k$ and $l$ together get at most 3 and one of them gets at most 1. The argument now ends as before.
+\end{proof}
+
+\section{Four states, seven or more seats}\label{s:four}
+
+Let $n=4$. We treat both theorems together at first. Let $m=0$ and let $D$ be the set of profiles of total at most $N$, or let $m=1$ and $D=D_1$. Suppose a rule on $D$ has quota and PM. Fix a population $u$ for a \emph{reference} state $r$. For $j\ne r$, $c\ge m$ and a population $v$, call $v$
+\begin{itemize}
+\item \emph{high} for $(j,c)$ if no $p\in D$ with $p_r=u$, $p_j=v$ has $f_r\ge m+1$ and $f_j\le c$;
+\item \emph{low} for $(j,c)$ if no $p\in D$ with $p_r=u$, $p_j=v$ has $f_r\le m$ and $f_j\ge c+1$.
+\end{itemize}
+If $v_0$ is not high, every $v\le v_0$ is low. Indeed, take $p$ showing that $v_0$ is not high, and suppose $p'$ shows that $v$ is not low. From $p$ to $p'$ state $r$ keeps its population and loses, while $j$ does not grow and gains, against PM. Let $D_j(c)=1+\sup\{v: v\text{ not high for }(j,c)\}$, with $\sup\emptyset=0$. Then all $v\ge D_j(c)$ are high and all $v<D_j(c)$ are low.
+
+\begin{lemma}\label{l:ref}
+If $m=0$, $u\ge h\ge3$ and $N\ge3hu$, or if $m=1$, $h\ge5$ and $u$ is a large multiple of $h-1$, then for some state $r$ the reference $(r,u)$ gives $D_j(m)\le u$ for all $j\ne r$.
+\end{lemma}
+\begin{proof}
+Write $D_{j|i}$ for $D_j(m)$ with reference $(i,u)$. First, $D_{j|i}\le u$ or $D_{i|j}\le u$ for $i\ne j$. If $D_{j|i}>u$, there is $p$ with $p_i=u$, $p_j=v_0\ge u$, $f_i\ge m+1$, $f_j\le m$. If also some $u'\ge u$ is not high for $(i,m)$ with reference $(j,u)$, there is $p'$ with $p'_j=u$, $p'_i=u'$, $f_j\ge m+1$, $f_i\le m$. From $p$ to $p'$ state $i$ does not shrink and loses, and $j$ does not grow and gains, against PM.
+
+For each pair draw one arrow $i\to j$ with $D_{j|i}\le u$. It means: if $p_i=p_j=u$ and $f_i\ge m+1$, then $f_j\ge m+1$. Suppose $i\to j\to k\to i$, and give $i,j,k$ population $u$ and the fourth state $l$ population $z$. Then $f_i,f_j,f_k$ are all $\ge m+1$ or all $\le m$.
+If $m=0$: at $z=1$ we have $q_l<1$, so $f_i+f_j+f_k\ge h-1>0$ and all three are $\ge1$. At $z=\lceil 3u(h-2)/2\rceil$ we have $q_l\ge h-2$, so the three sum to at most 2 and all are 0.
+If $m=1$: the profile is in $D_1$ for $3u/(h-1)\le z\le(h-3)u$. At the lower end $q_l=1$, so the three sum to $h-1>3$ and all are $\ge2$. At the upper end their shares are 1, so all equal 1.
+So for some consecutive $z,z+1$ the three numbers go from all $\ge m+1$ to all $\le m$, and $f_l$ rises by at least 3. But $q_l$ rises by less than $h/(3u)\le1$, and $q_l-1<f_l<q_l+1$, so $f_l$ rises by less than 3. Hence there is no directed 3-cycle, the tournament is transitive, and its first vertex is the required $r$.
+\end{proof}
+
+From now on the reference is state 1, chosen by Lemma~\ref{l:ref}, and $(i,j,k)$ is any ordering of $(2,3,4)$. In the rest of this section $m=0$.
+
+\begin{lemma}\label{l:ul}
+Assume the profile named in the proof has total at most $N$ and at least $h$.
+\begin{itemize}
+\item[(U)] Let $b\ge2$, $b+c_j+c_k=h$. Let $v_j$ be low for $(j,c_j)$, or $v_j=1$ and $c_j\ge1$; the same for $k$. Then $(h-b+1)D_i(b-1)\ge(b-1)(u+v_j+v_k)$.
+\item[(L)] Let $a+1+c_j+c_k=h$, $c_j,c_k\ge1$, and let $v$ be low for $(i,a)$. Then $(h-a-1)v\le(a+1)(u+D_j(c_j-1)+D_k(c_k-1))$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(U) If not, the profile $(u,D_i(b-1),v_j,v_k)$, in the order $1,i,j,k$, has $q_i<b-1$, so $f_i\le b-1$. As $D_i(b-1)$ is high, $f_1=0$. Then $f_j\le c_j$, because $v_j$ is low or because $q_j=h/P\le1\le c_j$; the same for $k$. The seats sum to at most $b-1+c_j+c_k=h-1$, a contradiction.
+(L) If not, $(u,v,D_j(c_j-1),D_k(c_k-1))$ has $q_i>a+1$, so $f_i\ge a+1$. As $v$ is low, $f_1\ge1$, and as the other two are high, $f_j\ge c_j$ and $f_k\ge c_k$. The seats sum to at least $h+1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{t1}(b)]
+Let $h\ge7$, $u=h+29$, $N=3hu$. Put $x_j=D_j(0)$, $y_j=D_j(1)$, $m_j=D_j(2)$, $z_j=D_j(3)$, $t_j=D_j(h-4)$, $w_j=D_j(h-3)$. So $1\le x_j\le u$. Use (L) with $v=D-1$ (if $D=1$ the inequality is trivial), and (U) with $v=\max(D-1,1)\ge D-1$ when $c\ge1$. This gives
+\begin{align}
+2(w_i-1)&\le(h-2)(u+x_j+x_k) &&\text{(L), }a=h-3,\ (c_j,c_k)=(1,1)\\
+3w_i&\ge(h-3)(u+y_j+y_k-2) &&\text{(U), }b=h-2,\ (1,1)\\
+3(t_i-1)&\le(h-3)(u+x_j+y_k) &&\text{(L), }a=h-4,\ (1,2)\\
+4t_i&\ge(h-4)(u+m_j+y_k-2) &&\text{(U), }b=h-3,\ (2,1)\\
+(h-2)m_j&\ge2(u+t_i+y_k-2) &&\text{(U) for }j,\ b=3,\ (c_i,c_k)=(h-4,1).
+\end{align}
+\emph{Here $x_j\ge2$.} Put $\sigma=u+y_k-1\ge u$. From (4) and (5), $4(h-2)t_i\ge(h-4)\bigl[(h-2)(\sigma-1)+2(\sigma-1)+2t_i\bigr]$, so $t_i\ge(h-4)(\sigma-1)/2$. With (3), $x_j\ge\frac{3(t_i-1)}{h-3}-\sigma-1\ge\frac{(h-6)\sigma-5h+12}{2(h-3)}$, and this exceeds 1 because $(h-6)(h+29)>7h-18$ for $h\ge7$. So $x_j-1$ is a positive low population for $(j,0)$, and (U) also applies with $c_j=0$:
+\begin{align}
+4t_i&\ge(h-4)(u+x_j+z_k-2) &&\text{(U), }b=h-3,\ (0,3)\\
+(h-3)z_k&\ge3(u+x_j+t_i-2) &&\text{(U) for }k,\ b=4,\ (c_i,c_j)=(h-4,0).
+\end{align}
+Average (1), (2), (3), (6), (7) over the six orderings and write $X,Y,Z,T,W$ for the averages over the three states. From (6) and (7), $T[4(h-3)-3(h-4)]\ge(h-4)\,h\,(u+X-2)$, that is $T\ge(h-4)(u+X-2)$. Then (3) gives $(h-3)Y\ge(2h-9)(u+X)-6h+21$. Eliminating $W$ from (1) and (2) gives $2(h-3)(u+2Y-2)\le3(h-2)(u+2X)+6$. Together,
+\[(7h-36)u+(2h-24)X\le28h-90 .\]
+The left side is linear in $X\in[1,u]$. If $h\ge12$ it is at least $(7h-36)(h+29)$, and if $7\le h\le11$ it is at least $(9h-60)(h+29)$. Both exceed $28h-90$ (at $h=7$ the numbers are 108 and 106). This is a contradiction.
+
+\emph{Totals.} If an inequality fails, it also fails for the smallest violating low values, since populations below a low one are low. With this choice, and with $W_0=1+\frac32(h-2)u$, $Y_0=\frac{3W_0}{h-3}-u+1$, $T_0=1+\frac{h-3}3(2u+Y_0)$ as successive upper bounds for $w$, $y$, $t$, the profiles used have totals at most
+\begin{gather*}
+\tfrac32hu+1,\quad W_0+\max\bigl(u+2,\tfrac{3W_0}{h-3}+1\bigr),\quad \tfrac h3(2u+Y_0)+1,\quad T_0+\max\bigl(u+2,\tfrac{4T_0}{h-4}+1\bigr),\\
+\tfrac h{h-2}(u+T_0+Y_0),\quad \tfrac h{h-3}(2u+T_0),
+\end{gather*}
+for (1), (2), (3), (4) and (6), (5), (7) in turn; Lemma~\ref{l:ref} needs less than $\frac32hu+3u+1$. Divided by $hu$, each is bounded by a decreasing function of $h$ that is below 3 at $h=7$. (For $h=7$ the largest bound is below 751, and $N=756$.) Each total is at least $h$ because $u\ge h$.
+\end{proof}
+
+\section{Four states, one seat each, fifteen or more seats}\label{s:one}
+
+Now $m=1$, $D=D_1$, and every profile we build must have all shares at least 1. Let $u\to\infty$ through multiples of $h-1$ for which Lemma~\ref{l:ref} gives the same state, called 1, and along a subsequence on which the limits
+$x_j,y_j,m_j,z_j,t_j,w_j\in[0,\infty]$ of $D_j(c)/u$ exist for $c=1,2,3,4,h-7,h-6$ respectively. Then $x_j\le1$ and $x_j\le y_j$.
+
+\begin{lemma}\label{l:u1}
+Let $1+b+c_j+c_k=h$, $c_j,c_k\ge1$, $b\ge3$, $\rho=h-b+1\ge4$. Let $\tau=\lim D_i(b-1)/u<b-1$, $e_j=\lim D_j(c_j)/u$, $e_k=\lim D_k(c_k)/u$ and $g_0=\tau/(b-1)<1$. Then $\rho g_0\ge1+\max(e_j,g_0)+\max(e_k,g_0)$.
+\end{lemma}
+\begin{proof}
+Suppose not. We find $g\in(g_0,1)$ and $\pi_j,\pi_k$ with $1+\pi_j+\pi_k=\rho g$, where $\pi_j$ equals $g$ or lies strictly between $g$ and $e_j$, and the same for $k$. For $g$ slightly above $g_0$ we have $\rho g<1+\max(e_j,g)+\max(e_k,g)$. If $\rho g\ge1+2g$ for some such $g$, suitable $\pi_j,\pi_k$ exist by continuity. Otherwise $g_0<1/(\rho-2)$, and we take $g=1/(\rho-2)\le\frac12$ and $\pi_j=\pi_k=g$.
+
+Take $p_1=u$, $p_i\approx\pi_iu$ with $\tau<\pi_i<(b-1)g$ and $\pi_i$ close to $(b-1)g$, $p_j\approx\pi_ju$ and $p_k\approx\pi_ku$. States among $j,k$ with $\pi=g$ are given share exactly 1: if there are $\nu$ of them, move $p_i$ by at most $h$ so that the sum $S$ of the other populations is divisible by $h-\nu$, and give each of them $S/(h-\nu)=P/h$. Since $1+\pi_j+\pi_k=\rho g$ and $\pi_i<(b-1)g$, $P/(hu)$ is slightly below $g$, so state 1 and every state with $\pi>g$ has share above 1. Also $q_i<b-1$, because $\rho\pi_i<(b-1)\rho g$, and $q_i$ is close to $b-1\ge2$. So $p\in D_1$. Now $f_i\le b-1$ and $p_i$ is high, so $f_1\le1$. A state with share exactly 1 gets $1\le c$ seats. The others among $j,k$ are at low populations and get at most $c$. The seats sum to at most $1+(b-1)+c_j+c_k=h-1$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{l:l1}
+Let $a+2+c_j+c_k=h$, $c_j,c_k\ge2$, $a\ge1$, $\rho=h-a-1\ge4$, and let $e_j=\lim D_j(c_j-1)/u$ and $e_k=\lim D_k(c_k-1)/u$ be finite. Let $g^*$ solve $\rho g=1+\max(e_j,g)+\max(e_k,g)$; it is unique as $\rho>2$. If $g^*<1$ then $\lim D_i(a)/u\le(a+1)g^*$.
+\end{lemma}
+\begin{proof}
+If not, take $g<1$ slightly above $g^*$ with $(a+1)g<\lim D_i(a)/u$. Then $\rho g>1+\max(e_j,g)+\max(e_k,g)$, so there are $\pi_j>\max(e_j,g)$ and $\pi_k>\max(e_k,g)$ with $1+\pi_j+\pi_k=\rho g$. Let $p\approx u(1,\pi_i,\pi_j,\pi_k)$ with $\pi_i$ slightly above $(a+1)g$ and below $\lim D_i(a)/u$. Then $q_i>a+1$ and $P/(hu)$ is close to $g$, so the other shares exceed 1 and $p\in D_1$. So $f_i\ge a+1$; $p_i$ is low, so $f_1\ge2$; $p_j,p_k$ are high, so $f_j\ge c_j$, $f_k\ge c_k$. The seats sum to at least $h+1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{t2}, impossibility for $n=4$, $h\ge15$]
+\emph{Step 1.} Lemma \ref{l:l1} with $a=h-6$, $(c_j,c_k)=(2,2)$, $\rho=5$: as $x\le1$, $g^*\le\frac35$ and $w_i\le(h-5)g^*\le\frac35(h-5)<h-6$.
+
+\emph{Step 2.} Lemma \ref{l:u1} with $b=h-5$, $(2,2)$, $\rho=6$ gives $6w_i\ge(h-6)(1+y_j+y_k)$. So $1+y_j+y_k\le\frac{18(h-5)}{5(h-6)}\le4$ and each $y\le3$.
+
+\emph{Step 3.} Lemma \ref{l:l1} with $a=h-7$, $(2,3)$, $\rho=6$: $6g^*\le1+1+3$, so $t_i\le(h-6)g^*\le\frac56(h-6)<h-7$.
+
+\emph{Step 4.} Lemma \ref{l:u1} with $b=h-6$, $\rho=7$: $(1,4)$ gives $7t_i\ge(h-7)(1+x_j+z_k)$ and $(3,2)$ gives $7t_i\ge(h-7)(1+m_j+y_k)$.
+
+\emph{Step 5.} We have $(h-4)z_k\ge4(1+x_j+t_i)$: if $z_k<4$ this is Lemma \ref{l:u1} for $k$ with $b=5$, $(c_i,c_j)=(h-7,1)$, and if $z_k\ge4$ it holds since $1+x_j+t_i\le2+\frac56(h-6)<h-4$. Likewise $(h-3)m_j\ge3(1+y_k+t_i)$: if $m_j<3$ use $b=4$, $(c_i,c_k)=(h-7,2)$, and otherwise $1+y_k+t_i\le4+\frac56(h-6)<h-3$.
+
+\emph{Step 6.} Steps 4 and 5 give $3h\,t_i\ge(h-7)h(1+x_j)$ and $4h\,t_i\ge(h-7)h(1+y_k)$, that is $t_i\ge\frac{h-7}3(1+x_j)$ and $t_i\ge\frac{h-7}4(1+y_k)$.
+
+\emph{Step 7.} In Step 3, $x_j\ge g^*$ and $y_k\ge g^*$. Otherwise one of three cases holds. If both are smaller, $g^*=\frac14$ and $t_i\le\frac{h-6}4<\frac{h-7}3\le t_i$. If only $x_j$ is smaller, $g^*=\frac{1+y_k}5$ and $t_i\le\frac{h-6}5(1+y_k)<\frac{h-7}4(1+y_k)\le t_i$. If only $y_k$ is smaller, $t_i\le\frac{h-6}5(1+x_j)<\frac{h-7}3(1+x_j)\le t_i$. All are impossible. So $6t_i\le(h-6)(1+x_j+y_k)$.
+
+\emph{Step 8.} By Steps 6 and 7, $x_j\ge\frac{6t_i}{h-6}-(1+y_k)\ge(1+y_k)\frac{h-9}{2(h-6)}\ge\frac{1+y_k}3\ge\frac{1+x_k}3$, using $h\ge15$.
+
+\emph{Step 9.} In Step 1, $x_j,x_k\ge g^*$. If only $x_j$ is smaller, $g^*=\frac{1+x_k}4<\frac{1+x_k}3\le x_j$; if both are, $g^*=\frac13\le x_j$. Both are impossible. So $5w_i\le(h-5)(1+x_j+x_k)$.
+
+Average over the orderings. Steps 6 and 7 give $T\ge\frac{h-7}3(1+X)$ and $Y\ge(1+X)\frac{h-8}{h-6}$. Steps 2 and 9 give $1+2Y\le\frac{6(h-5)}{5(h-6)}(1+2X)$. Hence
+\[0\ge5(h-6)+10(h-8)(1+X)-6(h-5)(1+2X)=(9h-80)-(2h+20)X .\]
+For $0\le X\le1$ the right side is at least $7h-100>0$, a contradiction.
+\end{proof}
+Here the impossibility is by a limit, so we give no bound on populations. A finite set of profiles without a rule does exist for each $h\ge15$: each profile has finitely many quota allotments and PM restricts pairs of profiles, so if every finite set had a rule, all of $D_1$ would, by compactness.
+
+\section{The rules}\label{s:rules}
+
+Let $0<d(m)<d(m+1)<\cdots$, with $m=0$ for Theorem \ref{t1} and $m=1$ for Theorem \ref{t2}. Give every state $m$ seats, then award seats one at a time: a state with population $p_i$ holding $a$ seats has priority $p_i/d(a)$, and the highest priority wins. Ties are broken by a fixed strict order of the labels $(i,a)$.
+
+\emph{Relative PM.} Suppose $\lambda=p'_i/p_i\ge\mu=p'_j/p_j$, state $i$ falls from $A$ to at most $A-1$ and $j$ rises from $B$ to at least $B+1$. At $p$, $i$'s claim with $A-1$ seats won and $j$'s claim with $B$ seats did not, so the first ranks higher. This ranking is unchanged if both populations are multiplied by $\mu$, and stays if $i$'s is then raised to $\lambda p_i$. But at $p'$ the second won and the first did not. Contradiction.
+
+\begin{lemma}\label{l:q}
+On all profiles ($m=0$) or on $D_1$ ($m=1$) the rule satisfies quota if for all integers $c_j\ge m$ ($n-1$ of them)
+\begin{align*}
+(h-b+1)\,d(b-1)&>(b-1)\textstyle\sum_jd(c_j)&&\text{whenever }b+\sum c_j=h,\ b\ge\max(2,m+1),\\
+(h-\nu-a-1)\,d(a)&<(a+1)\textstyle\sum_{c_j>m}d(c_j-1)&&\text{whenever }a+\sum c_j=h,\ a\ge m,\text{ some }c_j>m,
+\end{align*}
+where $\nu$ is the number of $c_j$ equal to 1 if $m=1$, and $\nu=0$ if $m=0$.
+\end{lemma}
+\begin{proof}
+If $f_i\ge q_i+1$, put $b=f_i$ and $c_j=f_j$. Then $p_j/d(c_j)\le p_i/d(b-1)$ for all $j$, so $P\le p_i(1+\sum d(c_j)/d(b-1))$, and $hp_i\le(b-1)P$ contradicts the first line. If $f_i\le q_i-1$, put $a=f_i$. If $c_j>m$ then $p_j/d(c_j-1)\ge p_i/d(a)$. If $c_j=m$ then $p_j>0$, and $p_j\ge P/h$ if $m=1$. So $P(1-\nu/h)\ge p_i(1+\sum_{c_j>m}d(c_j-1)/d(a))$, and $hp_i\ge(a+1)P$ contradicts the second line. If all $c_j=m$ then $a=h-m(n-1)\ge q_i$.
+\end{proof}
+
+For $h=1$ take $d=(1)$ and for $h=2$ take $d=(1,n)$. For $m=1$ and $s=1,2,3$ take $d=(1)$, $(1,2)$ and $(n,2n-1,3n)$. For $s=2$ the conditions are $d(2)<3$, $nd(2)>2(n-1)$, $1<d(2)$ and $3<4$. For $s=3$, scaled to $d(1)=1$, the conditions are $d(2)<\frac52$, $d(3)<4$, $(n-1)d(2)>2(n-2)$, $nd(3)>3(n-1)$ from the first line and $3<2d(3)$, $4<2(d(2)+1)$, $5<6$, $2d(2)<3d(2)$, $d(2)<2$, $d(3)<4$ from the second, and $(1,2-\frac1n,3)$ meets them for all $n\ge4$. The other rules needed are:
+\begin{center}\small
+\begin{tabular}{ll|ll}
+\multicolumn{2}{l|}{$m=0$: $(n,h)$ and $d(0),d(1),\dots$}&\multicolumn{2}{l}{$m=1$: $(n,h)$ and $d(1),d(2),\dots$}\\\hline
+(4,3)&1, 3, 7&(4,8)&3, 5, 7, 13\\
+(4,4)&2, 5, 10, 20&(4,9)&3, 5, 7, 9, 16\\
+(4,5)&4, 9, 17, 26, 49&(4,10)&7, 11, 15, 20, 26, 45\\
+(4,6)*&9, 20, 36, 54, 80, 140&(4,11)&6, 9, 13, 17, 21, 26, 45\\
+(5,3)&2, 7, 17&(4,12)&12, 18, 25, 33, 41, 50, 60, 104\\
+(5,4)*&1, 3, 6, 13&(4,13)&17, 26, 35, 46, 58, 69, 81, 97, 167\\
+(6,3)*&1, 4, 11&(4,14)&114, 173, 231, 305, 382, 458, 534, 615, 723, 1249\\
+&&(5,9); (5,10)&4, 7, 10, 17; \ 7, 11, 16, 22, 40\\
+&&(5,11)*; (6,11)*&4, 6, 9, 12, 15, 28; \ 5, 8, 12, 16, 30\\
+&&(6,10); (7,11)&4, 7, 10, 18; \ 7, 12, 18, 33\\
+&&(8,12); (9,13)&8, 14, 21, 38; \ 14, 25, 37, 69
+\end{tabular}
+\end{center}
+Without a star all conditions are strict, a finite integer check made by \texttt{verify.py}. With a star some hold with equality. Then quota can fail only if every inequality in the proof of Lemma~\ref{l:q} is an equality, which fixes the profile up to scale and order, and for $m=0$ excludes $c_j=0$ in the second line. These profiles, the tied claims for the last seats, and what quota requires are:
+\begin{center}\small
+\begin{tabular}{lll}
+$(n,h)$&profile&last seats, and requirement\\\hline
+(5,4)&(6,3,1,1,1)&one seat: a state of population 1 must win\\
+(6,3)&(4,4,1,1,1,1)&one seat: a state of population 1 must win\\
+(4,6)&(6,4,1,1)&one seat: a state of population 1 must win over $(i,3)$ and $(j,2)$\\
+&(6,1,1,1)&three seats, four claims: $(i,3)$ must be one of the winners\\
+(5,11)&(28,4,4,4,4)&one seat: $(i,6)$ must win\\
+&(15,6,4,4,4), (12,9,4,4,4)&one seat: a state of population 4 must win\\
+&(60,20,20,20,12)&three seats, four claims: $(i,4)$ must be one of the winners\\
+(6,11)&(30,5,5,5,5,5)&one seat: $(i,5)$ must win\\
+&(16,8,5,5,5,5), (12,12,5,5,5,5)&one seat: a state of population 5 must win\\
+&(12,5,5,5,3,3)&three seats, four claims: $(i,3)$ must be one of the winners
+\end{tabular}
+\end{center}
+For (5,4) and (6,3) let the claim with fewer seats held win. In the other cases these orders, highest first and with all unlisted labels last, do what is required for every assignment of the populations to the states:
+\begin{itemize}
+\item (4,6): (1,0), (2,0), (4,3), (3,0), (1,3), (2,3), (3,3), (4,0);
+\item (5,11): all $(i,6)$, then (1,1), (2,1), (4,4), (5,4), (3,1), (1,4), (2,4), (3,4), (4,1), (5,1);
+\item (6,11): all $(i,5)$, then (1,1), (2,1), (4,3), (5,3), (6,3), (3,1), (1,3), (2,3), (3,3), (4,1), (5,1), (6,1).
+\end{itemize}
+For instance, for (4,6) at (6,1,1,1): if the large state is 4, its claim $(4,3)$ is above $(3,0)$; otherwise $(i,3)$ is above $(4,0)$. At (6,4,1,1): if the large state is 4, one of the small states is 1 or 2 and its claim is above $(4,3)$; otherwise one of the small states is 1, 2 or 3, and these claims are above $(1,3)$, $(2,3)$, $(3,3)$. The claim $(j,2)$ is unlisted. \texttt{verify.py} checks every permutation in all cases.
+
+For $n\le3$ Webster's rule, $d(a)=2a+1$, satisfies quota \cite[Prop.\ 6.1, 6.2]{BY80}. This completes both theorems. \qed
+
+\begin{remark}
+In \cite{BY80} a divisor method returns all tied answers, and all of them must satisfy quota. Then the starred rules fail, and for $m=0$ nothing replaces them. For a sequence $d$ with all ties admitted, $(4,6)$ would need $2d(2)>2d(0)+d(3)$, $d(3)>2d(0)+d(2)$ and $d(3)<6d(0)$, but the first two give $d(2)>4d(0)$ and $d(3)>6d(0)$. So for divisor methods that must satisfy quota in every resolution of ties the limits $6,4,3,2$ become $5,3,2,2$; the cases (5,4) and (6,3) are equally short.
+\end{remark}
+
+\section{What changes in practice}
+
+\emph{Who would act differently.} Someone drafting a rule for a small body that shares seats in proportion to changing sizes, such as committee seats among party groups, can promise both properties for the sizes in the theorems and should not promise both above them.
+
+\emph{Worked example.} A committee has 5 seats and the council has five groups, two more than the three for which Webster's rule is always safe. With groups of 72, 24, 8, 8, 8 councillors (120 in all) the exact shares are 3, 1 and $\frac13,\frac13,\frac13$, so one group of 8 gets the last seat; call it $K$. If instead $K$ has 24 and the others 8, another group of 8, $L$, gets a seat. Now let the council be 72, with 8 each for $K$ and $L$ and two single members (90 in all). The largest group is entitled to exactly 4 seats, so $K$ or $L$ has none. That group lost its seat to the group of 72 although neither changed size. Every rule that respects quota does this for some choice of $K$ and $L$. With 4 seats instead of 5, $d=(1,3,6,13)$ avoids it.
+
+With four groups, 14 seats and a seat guaranteed to each, sizes 11, 2, 2, 2 give exact shares 9.06, 1.65, 1.65, 1.65. Webster's rule after one seat each gives 8, 2, 2, 2 and breaks quota. The rule for (4,14) gives 9, 2, 2, 1. With 15 seats no rule can do this for all sizes without a paradox.
+
+\emph{Size of the effect.} The theorems are about the worst case. In an ordinary case the conflict is rare. For 400{,}000 share vectors drawn uniformly, Webster's rule, which has no paradox, broke quota in 0.14\% ($n=4$, $h=7$), 0.36\% ($n=5$, $h=5$) and 0.92\% ($n=7$, $h=3$). Hamilton's rule, which has quota, showed the paradox between a profile and a copy with about 5\% random changes in 0.06\%, 0.03\% and 0.01\%. Uniform shares are a convenience, not a model of real bodies. We did not measure how many seats are involved; in the worked examples it is one seat, which is a fifth of a five-seat committee.
+
+\section{Limits and open questions}
+
+Both theorems concern deterministic rules defined for all sizes, with $h$ and $n$ fixed. They say nothing about lotteries, about rules needed only on a restricted range of sizes, or about how often real bodies meet the bad profiles.
+
+The proofs for $n=4$ have been checked by AI sessions and by the script, not by a person or a proof assistant. For $n\ge5$ the explicit sets were also refuted by exhaustive search for $n\le8$ and several $h$ each. For $n=4$ exhaustive search refutes one set of 58 profiles at $h=12$ and one of 46 at $h=40$ with every share at least 1. At the limits themselves, $h=7$ and $h=15$, no small set was found, and there the written proof is the only full argument. A linear program over all the inequalities of Lemma~\ref{l:ul} in the limit confirms infeasibility for $h=7,\dots,12$ and feasibility for $h=6$.
+
+Open: (1) $n=5$ with one seat each and $h=12$ or $13$. No priority rule of the kind in Section~\ref{s:rules} works there by a numerical linear program, and about thirty random sets of profiles on which the search finished all admitted a rule. (2) A short proof, or a small set of profiles, for $n=4$, $h=7$. (3) A population bound for $n=4$, $h\ge15$ with one seat each.
+
+\begin{thebibliography}{9}\small
+\bibitem{BY80} M. L. Balinski and H. P. Young, \emph{The theory of apportionment}, IIASA Working Paper WP-80-131, 1980. Sections 2, 4 and 6 read.
+\bibitem{BY} M. L. Balinski and H. P. Young, \emph{Fair Representation: Meeting the Ideal of One Man, One Vote}, 1982; 2nd ed., Brookings, 2001. Not opened.
+\bibitem{DT} T. N. Dhamala and G. B. Thapa, Apportionment approach for just-in-time sequencing problem, \emph{J. Institute of Engineering} 7(1), 1--14. Theorem 4.4.1.
+\bibitem{GPP} P. G\"olz, D. Peters and A. D. Procaccia, In this apportionment lottery, the house always wins, \emph{Operations Research}; arXiv:2202.11061. Section 3.1 read.
+\bibitem{M} G. A. Mack, \emph{Quota and population monotonicity are incompatible for four states at a fixed house size (Lean-verified)}, software, 12 October 2026, doi:10.5281/zenodo.23320196, \texttt{github.com/GabeeeM/apportionment-4-states}. README and PROOF.md read; the Lean proof was not rebuilt.
+\bibitem{RU} E. A. Robinson and D. H. Ullman, \emph{A Mathematical Look at Politics}, CRC Press, 2010. Not opened.
+\bibitem{V} L. R. Varshney, Quota and population monotonicity across house sizes are incompatible for apportionment to four states, arXiv:2608.02759, 2026. Read in full.
+\end{thebibliography}
+\end{document}

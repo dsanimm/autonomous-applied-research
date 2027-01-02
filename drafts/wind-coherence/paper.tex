@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\AGM}{\operatorname{AGM}}
+\newcommand{\eps}{\varepsilon}
+\title{The Fr{\o}ya (NPD) two-point coherence formula\\ is not positive semidefinite}
+\author{AI-generated manuscript. Unconfirmed; no outside review.}
+\date{2 January 2027}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Offshore design documents give a formula for the coherence of along-wind turbulence between two points, based on measurements at Fr{\o}ya. We show that it cannot be the coherence modulus of any wind field, whatever the phase: for every frequency, every wind speed and every neighbourhood of every point of the rotor plane, some finite set of points on three heights gives a cross-spectral matrix with a negative eigenvalue. The reason is the vertical exponent $1.25$ next to the lateral exponent $1$ under a square root. More generally, for $1\le s\le 2$ and $p,q>0$ the function $(|y|^{ps}+|z|^{qs})^{1/s}$ is conditionally negative definite if and only if $s\max(p,q)\le 2$. The height factor of the formula is a second defect, which appears at low frequency; for any two different heights we give an explicit frequency below which it must fail on some finite set. So the failed Cholesky factorizations reported for the program TurbSim on the two grids we recomputed are not caused by rounding. In practice the defect is small if handled properly. On five grids, setting negative eigenvalues to zero changed the variance of the rotor-averaged wind, and of its vertical and lateral gradients, by about $0.01\,\%$. A workaround posted by a user, which freezes the coherence below the lowest usable frequency, reduced the rotor-averaged variance up to $0.1$\,Hz by $40$ to $70\,\%$. We did not run TurbSim or compute turbine loads.
+\end{abstract}
+
+\section{The formula and the question}
+
+Let $P=(y,z)$, $z>0$, be a point of a plane normal to the mean wind, $U$ the one-hour mean wind speed at 10\,m in m/s, $f$ the frequency in Hz, and lengths in metres. The formula is
+\begin{equation}\label{froya}
+K(P_1,P_2)=\exp\Bigl\{-\tfrac1U\bigl(A_y^2+A_z^2\bigr)^{1/2}\Bigr\},\quad
+A_y=45 f^{0.92}\,|y_1-y_2|\,g^{-0.4},\quad A_z=13 f^{0.85}\,|z_1-z_2|^{1.25}g^{-0.5},
+\end{equation}
+with $g=\sqrt{z_1z_2}/10$. A third term, for along-wind separation, vanishes in the plane. We took the formula from Appendix~1 of the floating wind turbine guide of the American Bureau of Shipping \cite{abs}, which attributes it to API RP 2MET (2021), and from the source of TurbSim \cite{turbsim}, which uses \eqref{froya} as the matrix entry. We did not see API RP 2MET itself. The guide calls the function a ``squared correlation''. If \eqref{froya} is a squared coherence, the modulus is $K^{1/2}$, which is \eqref{froya} with $2U$ for $U$. All results below hold for every $U$, so they cover both readings.
+
+At a fixed frequency the cross-spectral matrix of the wind at $P_1,\dots,P_n$ is $DHD$, where $D$ is the diagonal matrix of square roots of the spectra, $H_{ii}=1$ and $|H_{ij}|=K(P_i,P_j)$. It is Hermitian and positive semidefinite (PSD) for every wind field. Since $D$ is invertible, $H$ must be PSD. Simulation programs factorize this matrix, usually with zero phase, and stop if the factorization fails.
+
+Such failures are on record for \eqref{froya}. In OpenFAST issue 386 \cite{issue} a user reports one at $2.63\times10^{-4}$\,Hz and concludes that a determinant is ``below the machine precision (although it should not be zero)''. Further users report the same error there and in a forum thread \cite{forum}. Advice given includes using fewer grid points, raising the lowest frequency, and looking for the nearest positive definite matrix. A maintainer writes that failures generally come from ``too high (i.e., unphysical) spatial coherence''. Neither thread says, or shows, that the formula itself is invalid. That is the question settled here.
+
+\paragraph{Terms.} A real symmetric kernel $\psi$ with zero diagonal is \emph{conditionally negative definite} (CND) if $\sum_{i,j}c_ic_j\psi(P_i,P_j)\le0$ for all finite sets and all real $c_i$ with $\sum c_i=0$. A function $\psi$ on $\R^2$ is CND if $\psi(P_i-P_j)$ is. We use two standard facts: $|x|^r$ is CND on $\R$ if and only if $0<r\le2$ (for $r>0$), and $\psi^\theta$ is CND if $\psi$ is and $0<\theta\le1$ \cite{schoenberg}.
+
+\section{Which pairs of exponents are possible}
+
+\begin{theorem}\label{thm:exp}
+Let $1\le s\le2$, $p,q>0$ and $\psi(y,z)=(|y|^{ps}+|z|^{qs})^{1/s}$. Then $\psi$ is CND on $\R^2$ if and only if $s\max(p,q)\le2$. If $qs>2$ and $q\ge p$, the condition is violated by finitely many points on three equally spaced heights with weights that on each lateral position are proportional to $1,-2,1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Sufficiency.} $|y|^{ps}$ and $|z|^{qs}$ are CND because $ps,qs\le2$. So is their sum, and so is its power $1/s\in(0,1]$.
+
+\emph{Necessity.} Let $s\max(p,q)>2$; by symmetry let $q\ge p$, and put $G=qs>2$. Suppose the violation claimed does not occur. Use heights $0,1,2$ with weights $1,-2,1$, at lateral positions $0,\delta,\dots,(n-1)\delta$. The weights sum to zero. The sequence $1,-2,1$ has autocorrelation $6$ at lag $0$, $-4$ at lags $\pm1$ and $1$ at lags $\pm2$, so the quadratic form is $\sum_{k,l}F((k-l)\delta)\le 0$ with
+\[F(t)=6\psi(t,0)-8\psi(t,1)+2\psi(t,2).\]
+Multiply by $\delta^2$, let $\delta\to0$ with $n\delta\to T$, and divide by $T$:
+\begin{equation}\label{cesaro}
+A(T):=\int_{-T}^{T}\Bigl(1-\frac{|t|}{T}\Bigr)F(t)\,dt\le0\qquad\text{for all }T>0 .
+\end{equation}
+For $t>0$ and $0\le z\le2$, $\psi(t,z)=t^p(1+z^Gt^{-ps})^{1/s}=t^p+\frac1s z^Gt^{-p(s-1)}+O(t^{p-2ps})$ as $t\to\infty$. The terms $t^p$ cancel because $6-8+2=0$, and
+\begin{equation}\label{tail}
+F(t)=\frac{2^{G+1}-8}{s}\,t^{-p(s-1)}\bigl(1+O(t^{-ps})\bigr),
+\end{equation}
+with a positive constant since $G>2$.
+
+\emph{Case $p(s-1)\le1$.} Then $F$ is positive for $t\ge T_0$, and its integral over $[T_0,\infty)$ diverges. As $1-t/T\ge\frac12$ for $t\le T/2$, $A(T)\to+\infty$. This contradicts \eqref{cesaro}.
+
+\emph{Case $p(s-1)>1$.} Then $F$ is integrable and $A(T)\to\int_\R F$. For $z>0$ let $D(z)=\int_\R[\psi(t,z)-\psi(t,0)]\,dt$, which is finite and positive. Substituting $t=z^{q/p}u$ gives $D(z)=z^{q+q/p}D(1)$. Hence
+\[\int_\R F=-8D(1)+2D(2)=D(1)\bigl(2^{1+q+q/p}-8\bigr).\]
+Here $p>1/(s-1)\ge1$ and $q\ge p$, so $q+q/p\ge q+1>2$ and the integral is positive. This again contradicts \eqref{cesaro}. In both cases the sums approximating $A(T)$ are positive for suitable finite $n$ and $\delta$.
+\end{proof}
+
+For \eqref{froya}, $s=2$, $p=1$, $q=1.25$, so $s\max(p,q)=2.5$. With a square root and lateral exponent $1$ no vertical exponent above $1$ is possible. With exponents $1$ and $1.25$ the largest admissible $s\in[1,2]$ is $1.6$. We do not treat $s>2$.
+
+\section{The formula fails everywhere}
+
+The next lemma removes any assumption about phase.
+
+\begin{lemma}\label{lem:phase}
+Let $\psi_{ij}$ be real and symmetric with $\psi_{ii}=0$, and let $c$ be real with $\sum c_i=0$ and $\sum c_ic_j\psi_{ij}>0$. For a sequence $\eps\downarrow0$ let $H^{(\eps)}$ be Hermitian with unit diagonal and $|H^{(\eps)}_{ij}|=1-\eps\psi_{ij}+o(\eps)$. Then $H^{(\eps)}$ is not PSD once $\eps$ is small enough.
+\end{lemma}
+\begin{proof}
+Suppose $H=H^{(\eps)}$ is PSD for arbitrarily small $\eps$. Replacing $H$ by $E^*HE$ with a diagonal unitary $E$ changes neither this nor the moduli, so we may take $H_{i1}=|H_{i1}|$ for all $i$. The $3\times3$ principal minors containing index $1$ give
+\[|H_{ij}-H_{i1}H_{1j}|^2\le(1-H_{i1}^2)(1-H_{1j}^2)=O(\eps^2).\]
+Since $H_{i1}H_{1j}$ is real, $\operatorname{Im}H_{ij}=O(\eps)$, and $\operatorname{Re}H_{ij}=1+O(\eps)>0$. Hence $\operatorname{Re}H_{ij}=|H_{ij}|+O(\eps^2)=1-\eps\psi_{ij}+o(\eps)$. As $c$ is real, $0\le c^TH c=c^T(\operatorname{Re}H)c=-\eps\sum c_ic_j\psi_{ij}+o(\eps)<0$ for small $\eps$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Fix $f>0$, $U>0$, $y_0\in\R$, $z_0>0$ and a neighbourhood $N$ of $(y_0,z_0)$. There is a finite set of points in $N$, on three heights, for which no PSD Hermitian matrix has unit diagonal and moduli $K(P_i,P_j)$. So \eqref{froya} is not the coherence modulus of any wind field on $N$, with any phase.
+\end{theorem}
+\begin{proof}
+Let $g_0=z_0/10$, $a=45f^{0.92}g_0^{-0.4}/U$, $b=13f^{0.85}g_0^{-0.5}/U$, and $\psi(y,z)=(y^2+|z|^{2.5})^{1/2}$. Theorem \ref{thm:exp} gives points $(y_i,z_i)$ on three heights and weights $c_i$ of zero sum with $\sum c_ic_j\psi(y_i-y_j,z_i-z_j)>0$. Put $P_i=(y_0+\eps y_i/a,\;z_0+(\eps/b)^{0.8}z_i)$. For small $\eps$ these lie in $N$, and $g\to g_0$ for every pair. Therefore the exponent in \eqref{froya} is $-\eps(\psi(y_i-y_j,z_i-z_j)+o(1))$. Apply Lemma \ref{lem:phase}.
+\end{proof}
+
+The proof uses only the exponents. It applies to any positive continuous height factors and any positive coefficients, and to any vertical exponent above $1$. Three heights are needed for this mechanism:
+
+\begin{proposition}\label{prop:two}
+Let $h\ge0$, $1\le s\le2$. On the two lines $\R\times\{0,1\}$ the kernel $\psi=|y|$ for equal heights and $\psi=(|y|^s+h)^{1/s}$ for different heights is CND. So with constant height factor \eqref{froya} is PSD on any two heights, whatever the vertical exponent.
+\end{proposition}
+\begin{proof}
+Write $\psi_0=|y|$ and $\psi_1=(|y|^s+h)^{1/s}$ as convolution kernels, and let $u,v$ be the sum and difference of the weight vectors on the two lines (on a common set of lateral positions). The form is $\frac12[u^T(\psi_0+\psi_1)u-v^T(\psi_1-\psi_0)v]$. Here $\sum u_i=0$, and $\psi_0$ and $\psi_1$ satisfy the CND inequality on $\R$, so the first term is $\le0$. For $y>0$ the derivative of $\psi_1-\psi_0$ is $(1+hy^{-s})^{1/s-1}-1$, which is nonpositive and nondecreasing. So $\psi_1-\psi_0$ is even, nonnegative, and convex and nonincreasing on $(0,\infty)$; it is positive definite by P\'olya's criterion and the second term is $\le0$. The exponential of minus a CND kernel is PSD \cite{schoenberg}.
+\end{proof}
+
+Theorem \ref{thm:main} does not say that a given grid fails. The points must be numerous and close enough. In a lattice search with constant height factor, three rows needed $17$ lateral points and eight rows needed $12$.
+
+\paragraph{A failing set of ordinary size.} Take $U=20$\,m/s, $f=0.005$\,Hz, heights $85,90,95$\,m and $31$ lateral points $2$\,m apart. The smallest eigenvalue is $-0.0030$. With integer weights the negative quadratic form was confirmed in 40-digit arithmetic.
+
+\section{The height factor}
+
+At equal heights \eqref{froya} is $\exp(-a(z)|y_1-y_2|)$ with $a(z)=45f^{0.92}(z/10)^{-0.4}/U$. This alone limits the coherence between heights. Let $\AGM$ denote the arithmetic--geometric mean.
+
+\begin{theorem}\label{thm:agm}
+Let $k$ be a PSD kernel on $\R\times\{z_1,z_2\}$, continuous, depending on lateral positions only through $y_1-y_2$, and equal to $e^{-a_i|y_1-y_2|}$ on height $z_i$, $a_i>0$. Then the coherence of two points one above the other satisfies
+\begin{equation}\label{agm}
+|k_{12}(0)|\le\frac{\sqrt{a_1a_2}}{\AGM(a_1,a_2)},
+\end{equation}
+which is below $1$ if $a_1\ne a_2$. Equality is attained.
+\end{theorem}
+\begin{proof}
+By the matrix form of Bochner's theorem $k_{ij}(y)=\int e^{i\xi y}dm_{ij}(\xi)$ with $(m_{ij}(B))$ PSD for each Borel set $B$. The diagonal measures have densities $\frac1\pi a_i/(a_i^2+\xi^2)$. So $m_{12}$ has a density bounded by the geometric mean of these two, and
+\[|k_{12}(0)|\le\frac{\sqrt{a_1a_2}}{\pi}\int_{-\infty}^{\infty}\frac{d\xi}{\sqrt{(a_1^2+\xi^2)(a_2^2+\xi^2)}}=\frac{\sqrt{a_1a_2}}{\AGM(a_1,a_2)}\]
+by Gauss's formula. Choosing the density of $m_{12}$ equal to the geometric mean gives equality. Finally $\AGM(a_1,a_2)>\sqrt{a_1a_2}$ if $a_1\ne a_2$.
+\end{proof}
+
+\begin{corollary}\label{cor:f0}
+Let $z_1\neq z_2$ and let $\beta=\sqrt{a_1a_2}/\AGM(a_1,a_2)$, which depends only on $z_2/z_1$. If $\exp\{-13f^{0.85}|z_1-z_2|^{1.25}g^{-0.5}/U\}>\beta$, then \eqref{froya} with zero phase is not PSD on some finite set on these two heights. This holds for all $f$ below an explicit $f_0>0$. The same is true if the square root of the sum of squares in \eqref{froya} is replaced by any combination that reduces to $A_y$ when $A_z=0$ and to $A_z$ when $A_y=0$ and is continuous.
+\end{corollary}
+
+So repairing the exponents is not enough. Since $a_1/a_2=(z_2/z_1)^{0.4}$, $\beta=0.954$ for heights $30$ and $270$\,m, while \eqref{froya} tends to $1$ as $f\to0$. Maximizing $f_0$ over $z_2$ numerically gives $z_2\approx4.12\,z_1$ and
+\[f_0\approx7.0\times10^{-5}\,\mathrm{Hz}\;\Bigl(\frac{U}{10\,\mathrm{m/s}}\Bigr)^{1.176}\Bigl(\frac{z_1}{10\,\mathrm m}\Bigr)^{-0.882}.\]
+At $z_1=30$\,m and $20$\,m/s this is $6\times10^{-5}$\,Hz, below the resolution of a one-hour record. The corollary is only a sufficient condition for failure and uses two heights. The defect matters in practice for grids reaching close to the sea: for the first grid of Table~\ref{tab} at $1/3800$\,Hz the smallest eigenvalue is $-0.403$, but $-0.007$ if $g$ is frozen at its hub-height value, and $-0.30$ if instead the vertical exponent is set to $1$.
+
+\begin{proposition}
+On a single vertical line, \eqref{froya} fails for three heights and all sufficiently low frequencies, with any phase, if the heights are $z_1$, $cz_1$, $Mz_1$ with $c>1$ and $M$ large enough.
+\end{proposition}
+\begin{proof}
+Here the exponent is $-\eps\psi$ with $\eps\propto f^{0.85}/U$ and $\psi(z,z')=|z-z'|^{1.25}(zz')^{-0.25}$. If $\psi$ were CND, $\sqrt\psi$ would satisfy the triangle inequality \cite{schoenberg}. But as $M\to\infty$, $\sqrt{\psi(z_1,Mz_1)}\sim z_1^{3/8}M^{1/2}$, whereas $\sqrt{\psi(z_1,cz_1)}+\sqrt{\psi(cz_1,Mz_1)}\sim c^{-1/8}z_1^{3/8}M^{1/2}$. Apply Lemma \ref{lem:phase}.
+\end{proof}
+The heights $2$, $15$ and $320$\,m are an example. For $30$ to $270$\,m we saw no failure on one line.
+
+\section{What to do about it}
+
+\paragraph{Who is affected.} Two groups would act differently. Users whose run stops should not look for more precision, and should not change the coherence over a whole frequency band. Maintainers of simulation programs can replace the stop by an eigenvalue correction. We compare three remedies.
+
+\emph{Clipping.} Where the matrix has negative eigenvalues, set them to zero and rescale the diagonal to $1$. This is a standard step (compare \cite{higham,sichani}).
+
+\emph{Lowest usable frequency.} A modification posted in issue 386 finds the first frequency at which the factorization succeeds and uses its coherence matrix at all lower frequencies. Its author expects the error not to be significant because very low frequencies ``do not have an important role in the wind spectrum''. Another user reported that the error persisted with it.
+
+\emph{A valid formula.} Theorem \ref{thm:valid} below gives one.
+
+We evaluated the formula's own quadratic forms for three linear quantities over the rotor disc: the mean, and the means weighted by relative vertical and lateral position, called tilt and yaw here. Each uses the NPD spectrum of \cite{abs} at each point, all bins of width $1/T$ up to $0.1$\,Hz, and $T=3600$\,s ($3800$\,s for the first grid). For these smooth weights the forms of the published formula are positive although the matrix is not PSD, so a comparison makes sense.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+grid points & $32^2$ & $41^2$ & $29^2$ & $25^2$ & $25^2$\\
+side (m) & 250 & 138 & 140 & 240 & 240\\
+lowest point (m) & 6.38 & 21 & 20 & 30 & 30\\
+$U$ (m/s) & 17.94 & 16.86 & 15 & 20 & 10\\
+\midrule
+first usable frequency (Hz) & 0.0113 & 0.0250 & 0.0122 & 0.0086 & 0.0042\\
+smallest eigenvalue below it & $-0.443$ & $-0.042$ & $-0.017$ & $-0.011$ & $-0.010$\\
+\midrule
+std of rotor mean (m/s), formula & 1.097 & 1.113 & 0.934 & 1.311 & 0.464\\
+\quad after clipping & 1.097 & 1.113 & 0.934 & 1.311 & 0.464\\
+\quad lowest usable frequency & 0.712 & 0.614 & 0.656 & 1.001 & 0.360\\
+\quad valid formula & 1.081 & 1.100 & 0.923 & 1.295 & 0.458\\
+\midrule
+variance change (\%), clipping: mean & $-0.01$ & $-0.01$ & $-0.01$ & $-0.01$ & $-0.01$\\
+\quad lowest usable frequency: mean & $-58$ & $-70$ & $-51$ & $-42$ & $-40$\\
+\quad lowest usable frequency: tilt & $+21$ & $+20$ & $+40$ & $+42$ & $+29$\\
+\quad lowest usable frequency: yaw & $+45$ & $+39$ & $+56$ & $+57$ & $+42$\\
+\quad valid formula: mean & $-2.9$ & $-2.3$ & $-2.4$ & $-2.4$ & $-2.6$\\
+\quad valid formula: tilt & $+4.3$ & $+5.5$ & $+5.1$ & $+4.4$ & $+2.4$\\
+\bottomrule
+\end{tabular}
+\caption{Frequencies up to $0.1$\,Hz. Size, height and wind speed of the first two grids are those of inputs posted in issue 386. For the first we used the record length $3800$\,s implied by the quoted error message; the posted file has $4000$\,s. Clipping changes tilt and yaw variance by at most $0.01\,\%$ as well.}\label{tab}
+\end{table}
+
+\paragraph{Worked example.} Consider a rotor of $140$\,m with $5$\,m spacing (the resolution suggested in issue 386 for large rotors), lowest point $20$\,m, $U=15$\,m/s. All bins below $0.0122$\,Hz fail. The standard deviation of the rotor-averaged wind is $0.934$\,m/s from the formula and the same after clipping, where single coherences change by at most $0.0003$. With the lowest-usable-frequency rule it is $0.656$\,m/s. The reason is simple: about nine tenths of the variance of the rotor average lies in the band whose coherence was replaced. In the worst of our cases ($32\times32$) clipping changes single coherences by at most $0.014$, at $2/3800$\,Hz.
+
+So for a given grid we recommend clipping. Some grids need nothing: $11\times11$ points over $140$\,m (lowest point $20$\,m) passed at $25$ frequencies between $1/3600$ and $0.3$\,Hz and five wind speeds from $5$ to $50$\,m/s. Clipping is tied to one grid, however. A formula valid for all points exists, at the price of larger changes:
+
+\begin{theorem}\label{thm:valid}
+Let $l(z)=U(z/10)^{0.4}/(45f^{0.92})$, $\Gamma(z)=(13f^{0.85}/U)^{0.8}\,\tfrac{50}{3}(z/10)^{0.6}$ and $Q=(l(z_1)^2+l(z_2)^2)/2$. Then
+\[R(P_1,P_2)=\Bigl(\frac{l(z_1)l(z_2)}{Q}\Bigr)^{1/2}\exp\Bigl\{-\Bigl[\bigl(|y_1-y_2|/Q^{1/2}\bigr)^{1.6}+(\Gamma(z_1)-\Gamma(z_2))^2\Bigr]^{5/8}\Bigr\}\]
+is PSD on $\R\times(0,\infty)$, has $R(P,P)=1$, and equals \eqref{froya} at equal heights.
+\end{theorem}
+\begin{proof}
+At equal heights $Q=l^2$ and $R=\exp(-|y_1-y_2|/l)$, which is \eqref{froya}. The functions $e^{-x^{5/8}}$ and $e^{-x^{4/5}}$ are mixtures of $e^{-ux}$, $u\ge0$, by Bernstein's theorem. Using the first, it suffices that for each $u\geq0$ the product of $e^{-u(\Gamma_1-\Gamma_2)^2}$, which is PSD, and $(l_1l_2/Q)^{1/2}\exp(-u|y_1-y_2|^{1.6}/Q^{0.8})$ is PSD. Using the second with $x=(y_1-y_2)^2u^{5/4}/Q$, the latter is a mixture of kernels $(l_1l_2/Q)^{1/2}\exp(-\kappa(y_1-y_2)^2/Q)$, $\kappa\ge0$. For $\kappa>0$ each is a positive constant times
+\[\int_\R l_1^{-1/2}e^{-2\kappa(x-y_1)^2/l_1^2}\;l_2^{-1/2}e^{-2\kappa(x-y_2)^2/l_2^2}\,dx,\]
+an inner product of a function of $P_1$ and the same function of $P_2$; $\kappa=0$ follows by a limit. Products and mixtures of PSD kernels are PSD.
+\end{proof}
+The prefactor is the usual one for kernels with varying length scale \cite{paciorek}. On the first three test matrices of \texttt{verify.py} single coherences change by up to $0.20$, $0.04$ and $0.05$. At $1/3600$\,Hz the tilt variance rises by $28$ to $75\,\%$ on the four grids of Table~\ref{tab} with one-hour records, although Table~\ref{tab} shows that little of this remains after integration. $R$ is an existence result, not a fit to data, and it is not the closest valid formula.
+
+\section{Related work}
+
+\emph{OpenFAST issue 386} \cite{issue} and the \emph{forum thread} \cite{forum} have the failures, the suggestion that rounding is the cause, the remark that the coherence may be too high and unphysical, and the suggestion of a nearest positive definite matrix. They have no proof and do not say that the formula is invalid.
+
+\emph{Andersen and L{\o}vseth} \cite{andersen} is the source of the measurements. We could read only the abstract and excerpts.
+
+\emph{Sichani, Pedersen and Nielsen} \cite{sichani} found cross-spectral matrices that are not positive definite at low frequency for a different coherence formula, and repaired them, among other ways, by replacing negative eigenvalues. They do not treat \eqref{froya} or give a criterion. \emph{Chabaud} \cite{chabaud} applies nearest-correlation-matrix corrections to aggregated coherence in wind farms; we saw excerpts only. Nearest correlation matrices are due to Higham \cite{higham}.
+
+\emph{Positive definite functions of homogeneous functions} are a classical subject. For $p=q$ Theorem \ref{thm:exp} concerns powers of $\ell_r$ norms on the plane, that is, Schoenberg's problem \cite{schoenberg,koldobsky}. Guillot et al.\ \cite{guillot} show that $(\|x\|+|t|)^\alpha$ is a variogram if and only if $\alpha\le1$, citing Zastavnyi \cite{zastavnyi}. Zastavnyi \cite{zastavnyi} and Zastavnyi and Manov \cite{manov} study functions of a homogeneous function in general; we read only their abstracts. We found no statement for two different exponents, but Theorem \ref{thm:exp} follows from standard ideas, and a specialist may know it or find it in these papers. We claim no priority for it.
+
+\emph{Bounds on cross-covariances by the geometric mean of two spectra}, as in Theorem \ref{thm:agm}, are the usual tool for multivariate random fields \cite{gneiting}. We have not seen \eqref{agm} written out for wind coherence.
+
+\section{Limitations and open questions}
+
+API RP 2MET, ISO 19901-1 and NORSOK N-003 were not opened. TurbSim was not run; the matrices were rebuilt from its source in double precision. Issue 386 quotes failing order $21$. We get $46$ with row-by-row ordering ($45$ with the posted record length of $4000$\,s, $161$ with column ordering). The message names the frequency $1/3800$\,Hz, which does not belong to the posted input, so it comes from another run. No turbine or mooring loads were computed, and no comparison with measured coherence was made. Variances of linear rotor averages are not loads. Nothing here says that the Fr{\o}ya data are wrong: a fit to separate lateral and vertical measurements need not combine into a valid formula. The grids were chosen knowing that they fail, apart from the $11\times11$ one. The effect of using a coarser grid was not evaluated.
+
+Open: (i) Which grid spacing and size guarantee that \eqref{froya} is PSD? (ii) Does Corollary \ref{cor:f0} hold for every phase? Our proof needs lateral homogeneity and real coherence at equal heights. (iii) What is the valid height-dependent formula closest to \eqref{froya}? By \eqref{agm} any laterally homogeneous one with the published values at equal heights must differ by at least $1-\beta$ at low frequency. (iv) What is the criterion in Theorem \ref{thm:exp} for $s>2$?
+
+\begin{thebibliography}{99}\small
+\bibitem{abs} American Bureau of Shipping, \emph{Guide for Building and Classing Floating Offshore Wind Turbines}, January 2024, Appendix 1, Section 1.
+\bibitem{andersen} O.~J. Andersen, J. L{\o}vseth, The Fr{\o}ya database and maritime boundary layer wind description, \emph{Marine Structures} 19 (2006) 173--192.
+\bibitem{chabaud} V. Chabaud, Synthetic turbulence modelling for offshore wind farm engineering models using coherence aggregation, \emph{Wind Energy} (2024), doi:10.1002/we.2875.
+\bibitem{forum} NREL (now NLR) forum, thread 1673, ``API wind spectrum'', 2017--2021, \url{https://forums.nlr.gov/t/api-wind-spectrum/1673}.
+\bibitem{gneiting} T. Gneiting, W. Kleiber, M. Schlather, Mat\'ern cross-covariance functions for multivariate random fields, \emph{J. Amer. Statist. Assoc.} 105 (2010) 1167--1177.
+\bibitem{guillot} G. Guillot, R.~L. Schilling, E. Porcu, M. Bevilacqua, Validity of covariance models for the analysis of geographical variation, \emph{Methods Ecol. Evol.} 5 (2014) 329--335; arXiv:1311.4136.
+\bibitem{higham} N.~J. Higham, Computing the nearest correlation matrix---a problem from finance, \emph{IMA J. Numer. Anal.} 22 (2002) 329--343.
+\bibitem{issue} OpenFAST issue 386, ``Cholesky error in TurbSim API turbulence model'', 2020--2022, \url{https://github.com/OpenFAST/openfast/issues/386}.
+\bibitem{koldobsky} A. Koldobsky, Schoenberg's problem on positive definite functions, arXiv:math/9210207.
+\bibitem{paciorek} C.~J. Paciorek, M.~J. Schervish, Spatial modelling using a new class of nonstationary covariance functions, \emph{Environmetrics} 17 (2006) 483--506.
+\bibitem{schoenberg} I.~J. Schoenberg, Metric spaces and positive definite functions, \emph{Trans. Amer. Math. Soc.} 44 (1938) 522--536.
+\bibitem{sichani} M.~T. Sichani, B.~J. Pedersen, S.~R.~K. Nielsen, Stochastic subspace modelling of turbulence, \emph{Proc. World Acad. Sci. Eng. Technol.} 58 (2009) 1140 ff.
+\bibitem{turbsim} OpenFAST, TurbSim source file \texttt{TSsubs.f90}, routine \texttt{CalcFourierCoeffs\_API}, main branch.
+\bibitem{zastavnyi} V.~P. Zastavnyi, On positive definiteness of some functions, \emph{J. Multivariate Anal.} 73 (2000) 55--81.
+\bibitem{manov} V.~P. Zastavnyi, A.~D. Manov, On the positive definiteness of some functions related to the Schoenberg problem, \emph{Math. Notes} 102 (2017) 325--337.
+\end{thebibliography}
+\end{document}

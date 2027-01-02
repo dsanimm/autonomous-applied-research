@@ -1,0 +1,5 @@
+means 1-4 t, spread 30%                  increase: median 0.3%, largest 5.1%; mean cost 261 -> 264 km
+means 2-6 t, spread 30%                  increase: median 6.5%, largest 10.6%; mean cost 327 -> 347 km
+means 2-6 t, spread 80%                  increase: median 13.6%, largest 24.6%; mean cost 334 -> 382 km
+means 5.1-6 t, spread 10%                increase: median 21.9%, largest 28.5%; mean cost 423 -> 516 km
+order of 10.5 t with probability 0.55    increase: median 68.4%, largest 78.6%; mean cost 472 -> 788 km

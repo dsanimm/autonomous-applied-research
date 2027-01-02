@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tc}{T_{\mathrm c}}
+\newcommand{\hs}{h_{\mathrm{step}}}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\sgn}{sgn}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\title{Head after a valve closure in lossless pipes in series:\\ no bound in time for instant closure, explicit bounds for gradual closure}
+\author{AI generated, unconfirmed, no outside review}
+\date{2 January 2027}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the head at a valve in linear, frictionless water-hammer theory without cavitation. Let $J$ be the Joukowsky head of the valve pipe. (1) In any network of uniform pipes, if all outlet flows fall linearly to zero over a time $\Tc$, the head change in pipe $i$ is at most $\bigl(2Z_i\sum_j L_jQ_j^2/(gA_j)/\Tc\bigr)^{1/2}$ for all time, provided $\Tc\le L_i/a_i$, or $\Tc\le 2L_i/a_i$ at a closed end; here $Z=a/(gA)$. The constant is attained for one pipe with $\Tc=2L/a$. (2) For any number of pipes in series the valve head after closure is at most $J\,S(\Tc)$, where $S$ is an explicit series and $S(\Tc)=\frac2\pi\ln(1/\Tc)+C+o(1)$ as $\Tc\to0$. (3) For two pipes with different $Z$, and for all but countably many ratios of the two travel times, $J\,S(\Tc)$ is the exact supremum, so after an instant closure the head is unbounded in time. If the travel times are commensurate, the head after an instant closure is bounded. The growth is logarithmic and slow, so the unbounded limit itself has no direct engineering meaning. What matters in practice is that the largest head can come several wave periods after the closure: in a worked example with ordinary pipe friction it is $1.6J$ and comes in the fourth period.
+\end{abstract}
+
+\section{Setting}
+
+Pipe $j$ has length $L_j$, area $A_j$, wave speed $a_j$, one-way travel time $T_j=L_j/a_j$ and impedance $Z_j=a_j/(gA_j)$, so $Z_jT_j=L_j/(gA_j)$. Let $h$ be the head minus its initial value and $q$ the flow. With distance $\xi$ measured in travel time,
+\begin{equation}\label{wave}
+h_t=-Zq_\xi,\quad q_t=-h_\xi/Z,\qquad h=f+g,\quad q=(f-g)/Z ,
+\end{equation}
+where $f$ moves at unit speed towards increasing $\xi$ and $g$ towards decreasing $\xi$. At a junction $h$ is common and the flows balance; at a closed end $q=0$; at a reservoir $h=0$. All reservoirs have the same head, since without friction no other state is steady. Initially $h=0$ and $q=Q_j$ in pipe $j$.
+
+Let $\hs$ be the solution when every outlet shuts at $t=0$, with $\hs=0$ for $t<0$. Suppose all outlet flows follow one law: each equals its steady value times $1-F(t)$, where $F$ rises from $0$ to $1$ and $F'\ge0$. By linearity
+\begin{equation}\label{super}
+h(t)=\int \hs(t-u)\,F'(u)\,du .
+\end{equation}
+Linear closure is $F'=1/\Tc$ on $[0,\Tc]$. Note that the \emph{flow}, not the valve opening, is prescribed.
+
+For pipes in series we number from the valve: pipe $1$ ends at the valve, the last pipe at the reservoir, the steady flow is $Q$, and $J=Z_1Q=a_1V_1/g$.
+
+\section{Bound for any network}
+
+\begin{theorem}\label{energy}
+Consider a finite network of uniform pipes with junctions, loops, closed ends and reservoirs at one head, and a point $P$ of pipe $i$. Let $d=2T_i$ if $P$ is an end of pipe $i$ that is closed once the outlets are shut, and $d=T_i$ otherwise. If $F'\le m$ and the closure lasts at most $kd$, $k$ a positive integer, then for all $t$
+\[
+|h(P,t)|\le B,\qquad B^2=2km\,Z_i\sum_j Z_jT_jQ_j^2=2km\,\frac{a_i}{gA_i}\sum_j\frac{L_jQ_j^2}{gA_j}.
+\]
+In particular linear closure over $\Tc\le d$ gives $B^2=2Z_i\sum_jZ_jT_jQ_j^2/\Tc$.
+\end{theorem}
+
+\begin{proof}
+For the step solution let $E=\sum_j\int(f^2+g^2)/Z_j\,d\xi$. Since $f^2+g^2=(h^2+Z^2q^2)/2$, this is the usual wave energy. Its rate of change is a sum over nodes of $h$ times net inflow, which vanishes at junctions, closed ends and reservoirs. Hence $E=\frac12\sum_jZ_jT_jQ_j^2$ for $t>0$.
+
+\emph{Any point.} Take a window $[s,s+T_i]$, $s\ge0$. Let $l_A,l_B$ be the travel times from $P$ to the ends where $f$ enters and leaves pipe $i$, so $l_A+l_B=T_i$. At the single time $t^*=s+l_B$ all values of $f$ that pass $P$ during $[t^*-l_B,t^*+l_A]=[s,s+T_i]$ lie in pipe $i$ at different places. Hence $\int f^2dt\le Z_iE$ over the window, and likewise for $g$ with its own time. As $h^2\le2f^2+2g^2$, $\int\hs^2dt\le4Z_iE$.
+
+\emph{Closed end.} There $f=g=h/2$. Let $t_0$ be the middle of a window of length $2T_i$. The waves that arrive in its second half and those that left in its first half are all in pipe $i$ at time $t_0$, as the two different waves $g$ and $f$. So $\int h^2/4\,dt\le Z_iE$, and again $\int\hs^2dt\le4Z_iE$.
+
+Windows that start before $t=0$ only lose mass. By Cauchy--Schwarz with the weight $F'$, whose integral is $1$, $h(t)^2\le\int\hs(t-u)^2F'(u)\,du\le m\cdot k\cdot4Z_iE=B^2$.
+\end{proof}
+
+\begin{corollary}\label{comm}
+For pipes in series with $T_k=p_k\delta$, $p_k$ positive integers, the valve head after an \emph{instant} closure satisfies $|h|\le J\bigl(\sum_kp_kZ_k/Z_1\bigr)^{1/2}$ for all $t$.
+\end{corollary}
+\begin{proof}
+Every echo returns after an even multiple of $\delta$, so $\hs$ is constant on $[2n\delta,2(n+1)\delta)$. These windows have length $2\delta\le2T_1$; apply the closed-end estimate with $m=1/(2\delta)$, $k=1$.
+\end{proof}
+
+\paragraph{Sharpness.} For one pipe with $\Tc=2T$, $B=ZQ=J$, which is attained. For two pipes with $T_1=T_2=T$ write $z=Z_2/Z_1$ and $r=(z-1)/(z+1)=\cos\theta$. Let $y=e^{-2sT}$, $s$ the Laplace variable. Formula \eqref{M} below becomes $M=(1-y^2)/(1-2ry+y^2)$, so the $n$-th plateau of $\hs/J$, of length $2T$, is the coefficient of $y^n$ in $(1+y)/(1-2ry+y^2)$:
+\[
+h_n/J=\frac{\sin((n+1)\theta)+\sin(n\theta)}{\sin\theta}=\frac{\sin((n+\frac12)\theta)}{\sin(\theta/2)} .
+\]
+If $\theta/\pi$ is irrational the supremum is $1/\sin(\theta/2)=(1+z)^{1/2}$, which is $B/J$ for $\Tc=2T$; linear closure over $2T$ averages over a whole plateau at times $2nT$ and has the same supremum. For the countably many $z$ with $\theta/\pi$ rational it can be less: $z=1/3$ gives $\theta=120^\circ$ and a supremum of $1$, against $1.155$. We claim sharpness only in these cases.
+
+\section{Pipes in series: the supremum grows like a logarithm}
+
+Let $y_k=e^{-2sT_k}$ and $r_k=(Z_{k+1}-Z_k)/(Z_{k+1}+Z_k)$. Looking from the valve, the reflection at the far end of pipe $k$ is $R_N=-1$ at the reservoir and $R_k=(r_k+y_{k+1}R_{k+1})/(1+r_ky_{k+1}R_{k+1})$ for $k<N$. Put $U=y_1R_1$. Shutting the valve injects $Q$ into a line at rest, so the Laplace transform of $\hs/J$ at the valve is $M(s)/s$ with
+\begin{equation}\label{M}
+M=\frac{1+U}{1-U}.
+\end{equation}
+
+\begin{theorem}\label{series}
+Let $N\ge1$ pipes in series be given. On the imaginary axis $U(i\omega)=e^{-i\vartheta(\omega)}$ with $\vartheta$ real-analytic, $\vartheta(0)=\pi$ and $\vartheta'\ge2T_1$. Let $\omega_j>0$ be the root of $\vartheta(\omega_j)=2\pi j$, $j=1,2,\dots$, and $\rho_j=4/\vartheta'(\omega_j)$. For linear closure over $\Tc$ and $t\ge\Tc$,
+\begin{equation}\label{modes}
+\frac{h(t)}J=\sum_{j\ge1}\frac{\rho_j}{\omega_j}\,\sigma_j\sin\omega_j\bigl(t-\tfrac{\Tc}2\bigr),\qquad \sigma_j=\frac{\sin(\omega_j\Tc/2)}{\omega_j\Tc/2},
+\end{equation}
+so $|h(t)|\le J\,S(\Tc)$ with $S(\Tc)=\sum_j(\rho_j/\omega_j)|\sigma_j|$. Moreover there is a constant $C$, depending on the pipes, with
+\[
+S(\Tc)=\frac2\pi\ln\frac1{\Tc}+C+o(1)\qquad(\Tc\to0).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Properties of $U$.} As $|r_k|<1$, the map $w\mapsto(r_k+w)/(1+r_kw)$ sends the closed unit disc to itself and has no pole there. So, as functions of $(y_1,\dots,y_N)$, all $R_k$ have modulus at most $1$ on the closed unit polydisc, and $U$ is analytic on a slightly larger polydisc. Three facts follow. (a) $|U|\le e^{-2T_1\Re s}$ for $\Re s\ge0$, and $|U|=1$ on the imaginary axis. (b) $|dU/ds|\le K$ on some strip $|\Re s|\le x_0$. (c) For real parameters $U(-s)=1/U(s)$, hence $M(-s)=-M(s)$. From (a), $\vartheta'(\omega)=-\partial_x|U(x+i\omega)|_{x=0}\ge2T_1$, and $\vartheta'\le K$ by (b). Since $U(0)=-1$, $\vartheta(0)=\pi$. The poles of $M$ are the points with $U=1$; by (a) and (c) they are $\pm i\omega_j$, and near $i\omega_j$ we have $1-U\approx\vartheta'(\omega_j)(s-i\omega_j)$, so each pole is simple with residue $2/\vartheta'(\omega_j)=\rho_j/2$.
+
+\emph{Bounds on $M$.} Let $W_n$ solve $\vartheta(W_n)=(2n+1)\pi$, so $U(iW_n)=-1$. If $K|x|\le\frac12$ and $|x|\le x_0$ then $|U(x+iW_n)+1|\le\frac12$ and $|M(x+iW_n)|\le1/3$. For larger $|x|$, (a) and (c) bound $|M|$ by a constant. So $|M|\le K_1$ on all lines $\Im s=\pm W_n$, uniformly in $n$. Likewise $|M|$ is bounded on $\Re s=\pm\sigma$ uniformly for $\sigma\ge1/T_1$.
+
+\emph{Formula \eqref{modes}.} For linear closure $h(t)/J=\frac1{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}M(s)e^{st}(1-e^{-s\Tc})/(\Tc s^2)\,ds$. There is no pole at $0$ because $M(0)=0$. Move the line to $\Re s=-\sigma$, closing along $\Im s=\pm W_n$; these pieces are $O(W_n^{-2})$. For $t>\Tc$ the integral over $\Re s=-\sigma$ is $O(e^{-\sigma(t-\Tc)})$ and vanishes as $\sigma\to\infty$. The residues at $\pm i\omega_j$ add to the terms of \eqref{modes}. The series converges uniformly, since $\rho_j\le2/T_1$ and $\omega_j\ge(2j-1)\pi/K$, so $t=\Tc$ follows by continuity.
+
+\emph{Counting.} Let $R(W)=\sum_{\omega_j\le W}\rho_j$ and $D(W)=R(W)-\frac2\pi W$. We show that $D$ is bounded. Integrate $M$ around the rectangle with sides $\Re s=\pm\sigma$, $\Im s=\pm W_n$. The residues add to $R(W_n)$. The horizontal sides contribute $O(1)$. By (c) the two vertical sides contribute equally, in total $2i\int_{-W_n}^{W_n}M(\sigma+i\omega)\,d\omega$. Expanding $M=1+2\sum_kU^k$ in powers of the $y_k$ gives, for $\sigma$ large, an absolutely convergent series $1+\sum_\lambda c_\lambda e^{-\lambda s}$ with all $\lambda\ge2T_1$; each term integrates to at most $2|c_\lambda|e^{-\lambda\sigma}/\lambda$, so the integral is $2W_n+O(1)$. Hence $2\pi R(W_n)=4W_n+O(1)$. The gaps $W_{n+1}-W_n\le\pi/T_1$ and the $\rho_j$ are bounded, so $D$ is bounded for all $W\geq 0$.
+
+\emph{Logarithm.} Put $\kappa(u)=|\sin u|/u$, $k(W)=\kappa(W\Tc/2)/W$ and fix $\omega_*\in(0,\omega_1)$. Integrating by parts,
+\[
+S(\Tc)=\int_{\omega_*}^\infty k\,dR=\frac2\pi\int_{\omega_*}^\infty k\,dW-k(\omega_*)D(\omega_*)-\int_{\omega_*}^\infty Dk'\,dW .
+\]
+With $u=W\Tc/2$ the first integral is $\int_{\omega_*\Tc/2}^\infty|\sin u|u^{-2}du=\ln\frac{2}{\omega_*\Tc}+c_0+o(1)$, $c_0$ an absolute constant. Next, $k'=-\kappa/W^2+\frac{\Tc}{2W}\kappa'(W\Tc/2)$. The second part has total mass at most $\frac{\Tc}2\int_0^\infty|\kappa'(u)|u^{-1}du=O(\Tc)$, because $|\kappa'(u)|=O(\min(u,1/u))$. In the first part $0\le\kappa\le1$ and $\kappa\to1$ pointwise, so by dominated convergence $-\int Dk'dW\to\int_{\omega_*}^\infty D\,W^{-2}dW$. All terms except $\frac2\pi\ln(1/\Tc)$ converge.
+\end{proof}
+
+\section{Two pipes: the supremum is exact}
+
+Let $N=2$, $z=Z_2/Z_1$, $r=(z-1)/(z+1)$.
+
+\begin{theorem}\label{two}
+Let $z\ne1$. For all but countably many ratios $T_1/T_2$:
+\begin{enumerate}
+\item[(i)] for linear closure over any $\Tc>0$, the supremum of the valve head over $t\ge\Tc$ is exactly $J\,S(\Tc)$ and the infimum is $-J\,S(\Tc)$;
+\item[(ii)] after an instant closure the valve head is unbounded above and below as $t\to\infty$.
+\end{enumerate}
+For $z=1$ the head after an instant closure stays within $\pm J$, and for every rational ratio it is bounded by Corollary \ref{comm}.
+\end{theorem}
+
+The proof shows that the frequencies $\omega_j$ are independent. The condition $U=1$ reads $z\tan\omega T_1\tan\omega T_2=1$, that is,
+\begin{equation}\label{star}
+\cos\Sigma=r\cos\mu \Sigma,\qquad \Sigma=\omega(T_1+T_2),\quad \mu=\frac{T_1-T_2}{T_1+T_2}\in(-1,1).
+\end{equation}
+Two facts are needed.
+
+\begin{lemma}\label{coef}
+Let $0<\rho<1$ and $G(w)=\arcosh(\cos w/\rho)$ near $w=0$, $G(0)>0$. Then $G$ and $G^2$ are even, and all their Taylor coefficients of $w^2,w^4,\dots$ are strictly negative.
+\end{lemma}
+\begin{proof}
+$G'=-\sin w/\sqrt{\cos^2w-\rho^2}=-\sum_{m\ge0}\binom{2m}m(\rho^2/4)^m\tan w\sec^{2m}w$. All odd coefficients of $\tan$ are positive and those of $\sec$ are non-negative, which settles $G$.
+
+For $G^2$ put $w^2=x$, $\Theta=-G^2$, $c(\Theta)=\cos\sqrt\Theta$, so $c(\Theta)=e^\tau c(x)$ with $\tau=\ln(1/\rho)$. As a function of $\tau$, $\Theta$ solves
+\[
+\frac{d\Theta}{d\tau}=\frac{c(\Theta)}{c'(\Theta)}=V(\Theta):=-2\sqrt\Theta\cot\sqrt\Theta=-2+4\sum_{m\ge1}\Bigl(\frac{m^2\pi^2}{m^2\pi^2-\Theta}-1\Bigr),\qquad \Theta|_{\tau=0}=x .
+\]
+So $V$ is analytic on $(-\infty,\pi^2)$ and all its derivatives of order $\ge1$ are positive there. Write $\Theta=\theta(\tau)+\sum_{n\ge1}x_n(\tau)x^n$. Since $V<0$ on $(-\infty,0]$, $\theta$ falls from $0$ and stays in the region where this holds. Then $x_1'=V'(\theta)x_1$, $x_1(0)=1$, so $x_1>0$. For $n\ge2$, $x_n(0)=0$ and $x_n'=V'(\theta)x_n+b_n$, where $b_n$ is a sum of products of $V^{(k)}(\theta)/k!$, $2\le k\le n$, with $x_1,\dots,x_{n-1}$, and contains $V^{(n)}(\theta)x_1^n/n!>0$. By induction $x_n>0$ for $\tau>0$.
+\end{proof}
+
+\begin{lemma}\label{indep}
+Let $z>0$, $z\ne1$. For all but countably many $\mu\in(-1,1)$ the positive roots $\Sigma_1,\Sigma_2,\dots$ of \eqref{star} are linearly independent over the rationals.
+\end{lemma}
+\begin{proof}
+At a double root of $\cos\Sigma-r\cos\mu\Sigma$ we have $1=r^2(\cos^2\mu\Sigma+\mu^2\sin^2\mu\Sigma)$, impossible for real $|\mu|\le1$. A root also cannot leave its component of $\{|\cos\Sigma|\le|r|\}$. So the positive roots are distinct real-analytic functions $\Sigma_j(\mu)$ on $(-1,1)$. There are countably many integer relations $\sum_jn_j\Sigma_j=0$ with finitely many terms, and one that is not an identity in $\mu$ has countably many zeros. It remains to exclude a non-trivial identity $\sum_{j\in F}n_j\Sigma_j(\mu)\equiv0$. Assume one holds, with $F$ finite and all $n_j\neq0$.
+
+\emph{Step 1: continuation to $\mu=i\tau$, $\tau\to\infty$.} Start at $\mu=0$, where $\cos\Sigma=r$, and continue the roots $\Sigma_j$, $j\in F$, along the positive imaginary axis, where $\cos\Sigma=r\cosh\tau\Sigma$. Branch points are common zeros in $(\mu,\Sigma)$ of $\Phi=\cos\Sigma-r\cos\mu\Sigma$ and $\Phi_\Sigma$. They are isolated: along a curve of such points $\Phi_\mu\,d\mu=0$, and $\mu$ is not constant on it, because for fixed $\mu$ the function $\Phi$ of $\Sigma$ is not identically zero ($\Phi=1-r$ at $\Sigma=0$); so $\Phi_\mu=r\Sigma\sin\mu\Sigma=0$; then $\Sigma=0$ gives $1=r$, and $\sin\mu\Sigma=0$ gives with $\Phi_\Sigma=0$ that $\sin\Sigma=0$, so $\pm1=\pm r$. We pass any branch point on the axis by a small half circle, the same for all $j$. With the common limit value inserted there, each continued root becomes a continuous function $\Sigma(\tau)=x+iy$ solving the equation on the axis.
+
+(a) $x\neq0$ always, because $\cosh y=r\cos\tau y$ has no solution. So $x>0$.
+
+(b) $x$ can cross $m\pi$, $m\ge1$, only downwards. At $x=m\pi$ the left side $(-1)^m\cosh y$ is real and non-zero, so $\cos\tau y=\varepsilon=\pm1$ and $r\varepsilon=(-1)^m|r|$. With $P=\sinh m\pi\tau>0$ and $\sin\Sigma=(-1)^mi\sinh y$, implicit differentiation gives
+\[
+\frac{d\Sigma}{d\tau}=\frac{-r\Sigma\sinh\tau\Sigma}{\sin\Sigma+r\tau\sinh\tau\Sigma}=\frac{-|r|P(m\pi+iy)}{|r|\tau P+i\sinh y},
+\qquad
+\Re\frac{d\Sigma}{d\tau}=-|r|P\,\frac{m\pi|r|\tau P+y\sinh y}{(|r|\tau P)^2+\sinh^2y}<0 .
+\]
+In particular $x$ stays bounded, and $\sinh^2y\le|\cos\Sigma|^2\le\cosh^2\tau x$ keeps $y$ bounded for bounded $\tau$. So the continuation never fails, and only finitely many branch points are met for bounded $\tau$.
+
+(c) For large $\tau$, $x$ stays in one interval $(m\pi,(m+1)\pi)$, $m\ge0$. Let $\mathcal T=\mu\Sigma=-\tau y+i\tau x$, so $\cos\mathcal T=\cos\Sigma/r$. If $y\ne0$ then $\cos\Sigma$ is not real, hence $\Re\mathcal T\notin\pi\mathbb Z$; if $y=0$ then $\Re\mathcal T=0$. So $\Re\mathcal T=-\tau y$ never takes a value $k\pi$ with $k\ne0$ and is bounded. Thus $y\to0$, $\cos\Sigma$ and $\cos\mathcal T$ are bounded, $\Im\mathcal T=\tau x$ is bounded, and $\Sigma\to0$. Therefore $\cos\mathcal T\to1/r$. The limit points of $\mathcal T$ form a connected subset of a discrete set, and $\Im\mathcal T>0$, so
+\[
+\mathcal T\to a+iG_0,\qquad G_0=\arcosh(1/|r|),\quad a\in\pi\mathbb Z,\ \cos a=\sgn r .
+\]
+
+\emph{Step 2: near $\mu=\infty$.} Put $s=1/\mu$. Then $\cos\mathcal T=\cos(s\mathcal T)/r$, and by the implicit function theorem the solution near $a+iG_0$ for small $s$ is unique, analytic and given by $\mathcal T=a+iG(s\mathcal T)$, with $G$ as in Lemma \ref{coef} and $\rho=|r|$. Different roots stay different under continuation along one path, so different $j\in F$ give different $a$. Multiplying the identity by $\mu$ we get $\sum_an_a\mathcal T_a(s)\equiv0$ over finitely many distinct real $a$.
+
+\emph{Step 3: coefficients.} By Lagrange's formula for $w=s\mathcal T=s(a+iG(w))$,
+\[
+p_n(a):=[s^n]\,\mathcal T_a=\frac1{n+1}[w^n](a+iG(w))^{n+1}=\frac1{n+1}\sum_{k=0}^{n+1}\binom{n+1}ka^{n+1-k}i^k[w^n]G^k .
+\]
+So $\sum_an_ap_n(a)=0$ for all $n$, and the real and imaginary parts vanish separately. Let $n$ be even. $\Im p_n$ contains only odd $k$; it is an even polynomial with leading term $a^n[w^n]G$, non-zero by Lemma \ref{coef} (for $n=0$ it is $G_0$). For $n\ge2$, $\Re p_n$ contains only even $k\ge2$; it is an odd polynomial with leading term $-\frac n2a^{n-1}[w^n]G^2$, also non-zero. Hence the real and imaginary parts span all polynomials, $\sum_an_ap(a)=0$ for every polynomial $p$, and all $n_a=0$: a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{two}]
+The ratio $T_1/T_2$ and $\mu$ determine each other, and $\omega_j=\Sigma_j/(T_1+T_2)$. Take a ratio for which the $\omega_j$ are independent.
+
+(i) Given $\eta>0$ choose $n$ with $\sum_{j>n}(\rho_j/\omega_j)|\sigma_j|<\eta$. By Kronecker's theorem there are arbitrarily large $t$ with $\sin\omega_j(t-\Tc/2)$ within $\eta$ of $\sgn\sigma_j$ for all $j\le n$ (or of $-\sgn\sigma_j$). By \eqref{modes}, $h(t)/J\ge S-2\eta-\eta S$ (or $\leq -(S-2\eta-\eta S)$). With $|h|\le JS$ this proves (i).
+
+(ii) The linear-closure head is a time average of $\hs$, so $\hs$ comes arbitrarily near to or exceeds $J\,S(\Tc)$, with either sign, at arbitrarily late times. By Theorem \ref{series}, $S(\Tc)\to\infty$ as $\Tc\to0$.
+
+For $z=1$ the line is one pipe and $\hs=\pm J$.
+\end{proof}
+
+\paragraph{What is not claimed.} The proof does not name the exceptional ratios. For a given irrational ratio such as $\sqrt2$ only the upper limit $J\,S(\Tc)$ is proved. But $S$ depends continuously on the ratio (its terms are $O(j^{-2})$ uniformly on compact sets of ratios), so there are ratios as close to $\sqrt2$ as we like whose exact supremum is as close as we like to the value below.
+\begin{center}
+\begin{tabular}{lcccc}
+$S(\Tc)$ at $T_1/T_2=\sqrt2$; & & & & bound of\\ $\Tc$ in periods $2(T_1+T_2)$: & $0.1$ & $0.01$ & $0.001$ & Theorem \ref{energy} at $0.001$\\ \hline
+$z=1/4$ & 2.18 & 3.65 & 5.12 & 26\\
+$z=4$ & 3.11 & 4.58 & 6.04 & 47
+\end{tabular}
+\end{center}
+Theorem \ref{energy} is therefore loose for fast closure in series pipes; its use is for closures of about $2T_1$ and for networks.
+
+\section{What this changes in practice}
+
+\paragraph{Who would act differently.} An engineer who checks a closure by (a) the Joukowsky head of the valve pipe, or (b) a simulation stopped after one or two wave periods, can miss the largest head when the diameter or the pipe material changes along the line. Theorem \ref{two} says that in the lossless model no number of periods is enough in principle. Corollary \ref{comm} adds a caution about numerical models: a fixed-grid characteristics model makes all travel times commensurate, so it always shows a bounded head, whose limit depends on the rounding.
+
+\paragraph{Worked example.} A DN200 valve pipe, $L_1=707$\,m, is fed by a DN400 main, $L_2=500$\,m, from a reservoir with 200\,m static head. Take $a=1200$\,m/s in both and $V_1=1$\,m/s. Then $z=1/4$, $J=122$\,m and the period is $2(T_1+T_2)=2.0$\,s. Head rises at the valve above its initial value, from the method of characteristics, in metres:
+\begin{center}
+\begin{tabular}{lccccc}
+ & first period & first 5 & first 90 & $J\,S(\Tc)$ & Theorem \ref{energy}\\ \hline
+$\Tc=0.2$\,s, no friction & 122 & 217 & 228 & 268 & 322\\
+$\Tc=0.2$\,s, friction factor $0.02$ & 126 & 201 & 201 & -- & --\\
+$\Tc=2L_1/a=1.18$\,s, no friction & 122 & 122 & 122 & 131 & 133\\
+$\Tc=1.18$\,s, friction factor $0.02$ & 125 & 125 & 125 & -- & --
+\end{tabular}
+\end{center}
+With friction factor $0.02$ and $\Tc=0.2$\,s the peak of 201\,m, $1.6J$, comes at $6.6$\,s, in the fourth period. A check by Joukowsky's formula or over one period misses at least 75\,m of it. Closing over $2L_1/a$, which uses only the length of the pipe next to the valve, limits the lossless head to $J(1+zT_2/T_1)^{1/2}=133$\,m for all time.
+
+\paragraph{Ordinary and worst cases.} For instant closure without friction we took 161 ratios $T_1/T_2$ between $1/4$ and $4$. The largest $|h|/J$ within five periods has median $1.66$ and maximum $1.94$ for $z=1/4$ (DN200 from DN400), and median $1.67$ and maximum $1.85$ for $z=9/16$ (DN300 from DN400). For $z=4$ (valve on the larger pipe) the median is $2.89$ and the maximum $3.87$, which is below the Joukowsky head $4J$ of the smaller pipe. Over ten values of $z$ from $1/16$ to $16$ and 500 ratios from $0.1$ to $10$, the largest value within five periods was $2.10$ times the larger of the two single-pipe Joukowsky heads. These are computed values, not bounds. Long runs grow slowly: for $z=1/4$ and a ratio within $10^{-6}$ of $\sqrt2$ the instant-closure maximum is $1.92J$ after 5 periods, $2.19J$ after 50, $2.44J$ after 500 and $2.75J$ after 20\,000.
+
+\section{Related work}
+
+\emph{Walters and Leishear} \cite{WL} (read in full) show by simulation that a change of diameter can push the head above Joukowsky; their related network example, from Karney and McInnis \cite{KM}, exceeds it by 47\%. They advise numerical methods and state no bound and no long-time result.
+
+\emph{Bohorquez, Lambert and Simpson} \cite{BLS} (text read; some displayed formulas were not legible in our copy) study the same two-pipe line with $z>1$ and a closed end. They sum the echoes from the junction, obtain a ``potential maximum'' when the outer pipe is long, which for a closure at the end is $Z_2Q=zJ$, and confirm the accumulation in the laboratory. That value is the limit before the reservoir echo returns. It is not a maximum over all time: for $z=2$ and $T_1/T_2=97/1003$ the lossless head reaches $2.0J$ in the first period, $2.76J$ within five and $3.9J$ within 500. They note that the first reservoir echo can raise the peak somewhat or lower it; they give no bound for later times and do not discuss incommensurate travel times.
+
+\emph{Karney} \cite{K} derives the energy balance on which Theorem \ref{energy} rests. We could read only the abstract, which does not mention a bound on head. Theorem \ref{energy} is a short step from that balance and may be known. The books of Parmakian and of Wylie and Streeter were not available to us.
+
+\emph{Gazonas and Velo} \cite{GV} treat layered elastic strips, the same equations, by $z$-transforms, mainly for equal or integer-ratio travel times. They find bounded stress for step loads and unbounded stress for harmonic loads at resonance. Our formula for $T_1=T_2$ is of their type and we do not regard it as new. Incommensurate layers under step load are not treated in the part we read.
+
+\emph{Kurasov and Sarnak} \cite{KS} study frequency equations of the form \eqref{star}; their example is $3\sin\frac{(\ell_1+2\ell_2)\gamma}2+\sin\frac{(\ell_1-2\ell_2)\gamma}2=0$. They prove that for every irrational length ratio the roots span an infinite-dimensional space over the rationals. That holds for more ratios than Lemma \ref{indep} but is weaker than full independence, which Theorem \ref{two} uses. Later work in that line may contain Lemma \ref{indep}; we have not checked it.
+
+\emph{Demanet and Peyr\'e} \cite{DP} prove an $L^1$ estimate for the wave equation with impedance of small variation, with a constant that grows with time. They ask what happens without the smallness condition and give no lower bound.
+
+\emph{Gromova and Zverkin} \cite{GZ} (read in part) prove in 1968 that a trigonometric series with incommensurable frequencies can have a continuous sum that is unbounded on the line, and that for suitable $a$ such a series solves the neutral equation $y'(t)+ay(t)-y'(t-1)+ay(t-1)=0$, all of whose characteristic roots are simple and imaginary. They also remove countably many parameter values by analyticity of the roots and use simultaneous approximation. So the mechanism of Theorem \ref{two}(ii) is not new. Their equation has one delay and their solution is constructed; the two-pipe line, the step response and the supremum $J\,S(\Tc)$ do not occur in the part we read.
+
+Web searches in hydraulic, electrical (cascaded lines) and mechanical (stepped bars) terms found no statement of Theorem \ref{two}. This was a limited search.
+
+\section{Limitations}
+
+The model is linear, without friction, cavitation, gas, pipe-wall damping or leakage. Real systems lose the later echoes: in the example the peak did not increase after the fourth period once friction was included, and unsteady friction would lower it further. In the example the head falls 172\,m below its initial value, so with a low static head cavitation would occur and the results would not apply. The bounds are not proved with friction; in the example with $\Tc=1.18$\,s the computed head with friction stayed below the lossless bound. The closure law prescribes the outlet flow, not the valve position. Theorem \ref{two} gives no time by which a given head is reached. Numerical values were checked by programs, not by interval arithmetic.
+
+\section{Open questions}
+
+\begin{enumerate}
+\item Is the head after an instant closure unbounded for \emph{every} irrational ratio $T_1/T_2$ when $z\neq1$?
+\item For three or more pipes in series, is $J\,S(\Tc)$ the exact supremum for generic travel times? Theorem \ref{series} gives only the upper bound.
+\item Is there a logarithmic bound for networks with branches and loops, where Theorem \ref{energy} gives $\Tc^{-1/2}$?
+\item If each period multiplies the waves by $e^{-\delta}$, what is the largest head, and does it grow like $\frac2\pi\ln(1/\delta)$ or more slowly?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BLS} J. Bohorquez, M. F. Lambert, A. R. Simpson, Identifying head accumulation due to transient wave superposition in pipelines, \emph{J. Hydraul. Eng.} 146(1) (2020) 04019044.
+\bibitem{DP} L. Demanet, G. Peyr\'e, Compressive wave computation, arXiv:0809.0678 (2008).
+\bibitem{GV} G. A. Gazonas, A. P. Velo, Analytical solutions for the resonance response of Goupillaud-type elastic media using z-transform methods, \emph{Wave Motion} 49 (2012) 135--151.
+\bibitem{GZ} P. S. Gromova, A. M. Zverkin, Trigonometric series whose sum is a continuous unbounded function on the real axis and is a solution of an equation with deviating argument (in Russian), \emph{Differ. Uravn.} 4(10) (1968) 1774--1784.
+\bibitem{K} B. W. Karney, Energy relations in transient closed-conduit flow, \emph{J. Hydraul. Eng.} 116(10) (1990) 1180--1196.
+\bibitem{KM} B. W. Karney, D. McInnis, Transient analysis of water distribution systems, \emph{J. AWWA} 82(7) (1990) 62--70. Cited from \cite{WL}.
+\bibitem{KS} P. Kurasov, P. Sarnak, Stable polynomials and crystalline measures, \emph{J. Math. Phys.} 61 (2020); arXiv:2004.05678.
+\bibitem{WL} T. W. Walters, R. A. Leishear, When the Joukowsky equation does not predict maximum water hammer pressures, \emph{J. Pressure Vessel Technol.} 141 (2019) 060801.
+\end{thebibliography}
+\end{document}

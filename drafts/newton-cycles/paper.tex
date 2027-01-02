@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hyphens]{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Cycles of the undamped Newton step in $\ell_p$ approximation, $p>2$}
+\author{AI generated, unconfirmed, no outside review}
+\date{2 January 2027}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $p>2$, minimising $\sum_i|a_i^Tx-b_i|^p$ by Newton's method with full steps is the same as iteratively reweighted least squares with the fixed step $1/(p-1)$. A later paper reports that this step was proved in 1972 to converge for every problem. We give an explicit rational problem with $p=4$, six unknowns and 49 terms on which it does not: the exact iteration has a 7-cycle with positive definite Hessians at all seven points, and the cycle attracts all sufficiently close starts. The behaviour survives small changes of the data and of $p$, and there are problems on which the iteration started from the ordinary least squares fit ends on such a cycle. Seven is the shortest possible length for $p=4$, in any number of unknowns. For $p=3$ the shortest length is six. As long as the Hessians met are nonsingular the iterates stay bounded, and with one unknown they always converge, so the method can then fail only by bounded wandering such as a cycle, and only with two or more unknowns. The effect is rare: none of 1000 random starts on the example itself and none of 2000 random regressions with $p=4$ failed to converge. Halving the step until the objective decreases restores convergence from every start, under the same condition on the Hessians. The 1972 paper itself could not be read.
+\end{abstract}
+
+\section{Setting}
+Let $p>2$, $n=p-1$, let $A$ be an $m\times d$ real matrix of rank $d$ with rows $a_i^T$, $b\in\R^m$, and
+\[F(x)=\sum_{i=1}^m|q_i|^p,\qquad q_i=a_i^Tx-b_i .\]
+Weights $r_i>0$ can be absorbed into $a_i,b_i$. $F$ is strictly convex and has one minimiser. With $W=\operatorname{diag}|q_i|^{p-2}$, and after division by $p$, the gradient is $g(x)=A^TWq$ and the Hessian is $H(x)=nA^TWA$. Where $H$ is nonsingular the full Newton step is
+\begin{equation}\label{N}
+N(x)=x-H(x)^{-1}g(x)=\Bigl(1-\tfrac1n\Bigr)x+\tfrac1n\,y(x),\qquad y(x)=(A^TWA)^{-1}A^TWb .
+\end{equation}
+So $N$ moves the fraction $1/(p-1)$ of the way to the weighted least squares solution $y(x)$. This is the step attributed to Kahng \cite{kahng} and to Fletcher, Grant and Hebden \cite{fgh}. A \emph{$k$-cycle} is a list $x_0,\dots,x_{k-1}$, not all equal, with $x_{j+1}=N(x_j)$, indices modulo $k$.
+
+\section{An attracting 7-cycle for fourth powers}
+For $Q\in\R^k$ and $r>0$ consider the $k$ terms $r|\pi^Tx|^p$, where $\pi$ runs through the cyclic rotations of $Q$. Take such groups for $Q_1,\dots,Q_m$ with weights $r_1,\dots,r_m$ and minimise over the hyperplane $\sum_{i=0}^{k-1}x_i=1$, that is, over $k-1$ free unknowns. The problem is unchanged by cyclic shifts of the coordinates, so $N$ commutes with them. Hence \emph{if $N(e_0)=e_1$ for the unit vectors, then $e_0\to e_1\to\cdots\to e_{k-1}\to e_0$ is a $k$-cycle}.
+
+At $e_j$ a term with vector $\pi$ has residual $\pi_j$. The condition $N(e_0)=e_1$ says that the linearised gradient $\sum r\,|\pi_0|^{n-1}(\pi_0+n(\pi_1-\pi_0))\,\pi$ is a multiple of $\one$. Summed over rotations this reads
+\begin{equation}\label{mom}
+\sum_s r_sF_i(Q_s)\ \text{is the same for } i=0,\dots,k-1,\qquad
+F_i(q)=\sum_{j}q_{j+i}\,|q_j|^{n-1}\bigl(q_j+n(q_{j+1}-q_j)\bigr),
+\end{equation}
+with indices modulo $k$. For integer $Q_s$ and integer $n$ this is a rational linear system for $r$.
+
+\begin{theorem}\label{ex}
+Let $p=4$, $k=7$ and
+\begin{center}\small
+\begin{tabular}{rrrrrrr@{\qquad}l}
+25&12&2&$-38$&$-18$&$-1$&50& $r_1=0.033341$\\
+26&22&9&1&50&38&28& $r_2=0.129588$\\
+50&36&27&24&20&13&2& $r_3=0.408631$\\
+$-36$&$-18$&0&50&30&14&0& $r_4=0.284445$\\
+50&36&27&25&19&14&1& $r_5=0.249144$\\
+2&$-22$&$-1$&50&31&20&14& $r_6=0.028430$\\
+50&34&27&22&17&8&0& $r_7=1$
+\end{tabular}
+\end{center}
+where $r$ is the exact rational solution of \eqref{mom} with $r_7=1$ and the decimals are rounded. Then $F$, a strictly convex quartic in 6 unknowns with 49 terms, has the 7-cycle $e_0\to e_1\to\cdots\to e_6\to e_0$ under full Newton steps. The Hessian is positive definite at all seven points, and every start close enough to the cycle stays close and converges to the cycle.
+\end{theorem}
+\begin{proof}
+The rational system has a unique solution and it is positive. Positive definiteness at each $e_j$ and $N(e_j)=e_{j+1}$ for all seven $j$ are checked in exact rational arithmetic by \texttt{verify.py}. For attraction, let $\sigma$ be the shift $(\sigma x)_i=x_{i+1}$ and $S=\sigma N$. Since $N\sigma=\sigma N$ and $\sigma^7=1$, $S^7=N^7$, and $S(e_0)=e_0$. Near $e_0$ the map $S$ is a rational function with derivative $J=\sigma H^{-1}K$, where $K=\sum 6\,r\,q\,(a^Ts)\,aa^T$ and $s=H^{-1}g$; this follows by differentiating $HN=Hx-g$. The program exhibits a rational $X\succ0$ and proves $X-J^TXJ\succ0$ exactly, so $S$ contracts near $e_0$ in the norm of $X$. The spectral radius of $J$ is about $0.768$, and that of the derivative of $N^7$ is about $0.768^7=0.158$.
+\end{proof}
+
+By symmetry the minimiser is the centre $\frac17\one$, and $F$ has one common value on the cycle. That value is $4.843$ times the minimum, so the 4-norm of the residual is 48\% above its smallest value for ever.
+
+\begin{theorem}\label{per}
+(a) Every problem whose data are close enough to those of Theorem \ref{ex}, with exponent close enough to $4$, has an attracting 7-cycle. In particular the data can be chosen rational with every 6 of the 49 rows linearly independent (the Haar condition on the finite point set).
+(b) There are problems with $p=4$, all weights 1 and 6 unknowns for which the full Newton iteration, started from the ordinary least squares solution, converges to a 7-cycle.
+\end{theorem}
+\begin{proof}
+(a) For $p>3$ the function $|q|^{p-2}$ is $C^1$ in $q$, and it and its derivative are continuous in $(p,q)$. So near the cycle $N$ and $DN$ depend continuously on $x$, on the data and on $p$. In a suitable norm $\|DN^7(e_0)\|<\kappa<1$. Then for all nearby data and $p$ the map $N^7$ is a $\kappa$-contraction of one fixed closed ball $B$ about $e_0$ into itself. Its fixed point in $B$ gives a 7-cycle, with seven distinct points because they are near $e_0,\dots,e_6$, and all starts in $B$ converge to it. The data for which some $6\times6$ minor vanishes are a closed set without interior, so a small rational change avoids them.
+
+(b) Absorb the weights into the rows and use coordinates $z\in\R^6$ with $z=0$ at $e_0$; the residuals are $Az-b$. Put $h=A^Tb$. For each $i$ with $h_i\ne0$ add $M$ equal rows with residual $\varepsilon_i(z_i+\sgn h_i)$, $\varepsilon_i^2=|h_i|/M$. In the sum of squares they add the gradient $2M\varepsilon_i^2\sgn h_i=2h_i$ at $z=0$, which cancels the gradient $-2h_i$ of the original rows. So $z=0$ is exactly the least squares solution of the enlarged problem. In the sum of fourth powers they add $(h_i^2/M)(z_i+\sgn h_i)^4$, which tends to $0$ with all derivatives on bounded sets as $M\to\infty$. By the argument of (a), for $M$ large $z=0$ lies in a ball attracted to a 7-cycle.
+\end{proof}
+How large $M$ must be depends on the coordinates $z$. Numerically, with $z=(x_1,\dots,x_6)$ the value $M=3\cdot10^6$ suffices and $M=10^6$ does not; with $z=(x_0-1,x_1,\dots,x_5)$ already $M=10^6$ suffices. Combining (a) and (b), a small change also gives rational data in general position, still with the least squares start leading to a cycle.
+
+\section{Which lengths are possible}
+\begin{lemma}\label{two}
+For $x\ne y$ and $D=y-x$: $D^T(g(y)-g(x))<D^T(H(x)+H(y))D$. Consequently no 2-cycle exists, for any $p>2$.
+\end{lemma}
+\begin{proof}
+Let $\phi(q)=q|q|^{n-1}$ and $\delta_i=a_i^TD$. The left side is $\sum\delta_i^2m_i$, with $m_i$ the mean of $\phi'$ between $q_i(x)$ and $q_i(y)$. As $\phi'(q)=n|q|^{n-1}$ grows with $|q|$, $m_i$ is at most the larger endpoint value, and strictly less than the sum of both if $\delta_i\neq0$. Some $\delta_i\ne0$ because $A$ has rank $d$. If $N(x)=y$ and $N(y)=x$, then $g(x)=-H(x)D$ and $g(y)=H(y)D$, which gives equality.
+\end{proof}
+
+For $c\in\R^k$ with $\sum c_i=0$ put $P_c(q)=\sum_ic_iF_i(q)$, with $F_i$ from \eqref{mom}. $P_c$ vanishes on constant vectors.
+
+\begin{lemma}\label{cert}
+If $P_c(q)>0$ for every nonconstant $q\in\R^k$, no problem with this $p$ has a $k$-cycle, in any number of unknowns and with any number of terms. This remains true if, where $H$ is singular, any solution $x_{j+1}$ of $H(x_j)(x_{j+1}-x_j)=-g(x_j)$ is allowed.
+\end{lemma}
+\begin{proof}
+Let $v_j=\sum_ic_ix_{j+i}$. Then $0=\sum_jv_j^T[g(x_j)+H(x_j)(x_{j+1}-x_j)]$. Since $\sum c_i=0$, $a_s^Tv_j=\sum_ic_iq_s(x_{j+i})$, and the sum equals $\sum_sP_c\bigl(q_s(x_0),\dots,q_s(x_{k-1})\bigr)$. All terms are $\ge0$, so each residual is constant along the cycle, and rank $d$ makes all $x_j$ equal.
+\end{proof}
+
+\begin{theorem}\label{short}
+For $p=4$ there is no cycle of length 2, 3, 4, 5 or 6, so the length 7 in Theorem \ref{ex} is the smallest possible.
+For $p=3$ there is no cycle of length 2, 3, 4 or 5, and length 6 occurs, with 5 unknowns, 36 terms and positive definite Hessians.
+\end{theorem}
+\begin{proof}
+Length 2 is Lemma \ref{two}. The other exclusions use Lemma \ref{cert}.
+
+\emph{Case $p=4$.} Here $P_c(q)=\sum_jv_j\,q_j^2(3q_{j+1}-2q_j)$ with $v_j=\sum_ic_iq_{j+i}$. The multipliers are
+\[\begin{array}{ll}
+k=3:&(-112,100,12)\\ k=4:&(-789,1000,4,-215)\\ k=5:&(-3186,5000,-164,-1045,-605)\\ k=6:&(-6099,10407,-1282,-648,-1525,-853).
+\end{array}\]
+Write $q_0=\mu$, $q_j=\mu+t_j$. For $k\le5$, $2P_c=w^TGw$, where $w$ lists the monomials $\mu t_i$ and $t_it_j$ and $G$ is a positive definite integer matrix. For $k=6$, $2\,(\sum_jq_j^2)P_c=w^TGw$, where $w$ lists the 55 cubic monomials other than $\mu^3$. The matrices are in \texttt{cert.json}; the identity and positive definiteness are checked exactly. In both cases $P_c(q)\le0$ forces all monomials $t_i^2$, respectively $t_i^3$, to vanish, so $q$ is constant.
+
+\emph{Case $p=3$.} Here $P_c(q)=\sum_jv_j|q_j|(2q_{j+1}-q_j)$, and $P_c(-q)=P_c(q)$. The multipliers are $(-809,1000,-191)$, $(-523,1000,-284,-193)$, $(-466,1000,-203,-216,-115)$. If all $q_j\ge0$, rotate so that $q_0=\mu$ is the smallest entry and put $q=\mu\one+t$. Then $t_0=0$, $t\ge0$ and $P_c(q)=\mu\cdot2\sum_jv_j(t)t_{j+1}+P_c(t)$. The quadratic form is positive definite on $t_0=0$ (exact pivots), and $P_c(t)>0$ is checked on the simplex spanned by $e_1,\dots,e_{k-1}$. For each mixed sign pattern, up to rotation and global sign, $P_c$ is a cubic form on the simplex with vertices $\pm e_j$. A cubic form is positive on a simplex if all its Bernstein coefficients are positive. Otherwise the longest edge is bisected and the test repeated. In integer arithmetic this ends with all coefficients positive after 12, 248 and 8726 simplices for $k=3,4,5$.
+
+\emph{The 6-cycle.} Use the construction of Section 2 with $k=6$, $n=2$ and
+$(20,\allowbreak 3,\allowbreak 1,\allowbreak -17,\allowbreak 0,\allowbreak 0)$, $(0,\allowbreak -20,\allowbreak -11,\allowbreak -4,\allowbreak 0,\allowbreak 4)$, $(0,\allowbreak 20,\allowbreak 9,\allowbreak 0,\allowbreak -20,\allowbreak -9)$, $(6,\allowbreak 0,\allowbreak -20,\allowbreak -10,\allowbreak -5,\allowbreak 0)$, $(-20,\allowbreak -11,\allowbreak -7,\allowbreak -7,\allowbreak -4,\allowbreak 0)$, $(-3,\allowbreak 0,\allowbreak -20,\allowbreak -10,\allowbreak -6,\allowbreak -4)$. System \eqref{mom} has a positive rational solution, about $(0.005607,\allowbreak 0.110299,\allowbreak 0.067385,\allowbreak 0.410724,\allowbreak 0.602004,\allowbreak 1)$. The cycle and the Hessians are checked exactly.
+\end{proof}
+We do not claim that the 6-cycle attracts. In an earlier test none of 100 starts at distance about $10^{-6}$ stayed on it.
+
+Lemma \ref{cert} has a converse up to a boundary case.
+\begin{theorem}\label{alt}
+Let $p>2$ and $k\ge2$. If no nonzero $c$ with $\sum c_i=0$ satisfies $P_c\ge0$ on all of $\R^k$, then some problem with $k-1$ unknowns has a cycle of exactly $k$ distinct points with positive definite Hessians.
+\end{theorem}
+\begin{proof}
+Let $V=\R^k/\R\one$ and let $G(q)\in V$ be the class of $(F_0(q),\dots,F_{k-1}(q))$. Linear functionals on $V$ are the $c$ with $\sum c_i=0$. Let $C$ be the convex cone generated by all $G(q)$. If $C\ne V$, a hyperplane supports $C$ at $0$, so some $c\neq0$ has $P_c\ge0$ everywhere, against the assumption. So $C=V$. Put $u_i=\one+e_i$. Then $-\sum_iG(u_i)\in C$, which gives vectors $Q_s$ and $r_s>0$ with $\sum_iG(u_i)+\sum_sr_sG(Q_s)=0$. This is \eqref{mom}. In the construction of Section 2, $e_0\to e_1$ therefore solves the Newton equations. The rotations of the $u_i$ have nonzero residual at $e_0$ and span $\R^k$, so the Hessian is positive definite there and, by symmetry, at every $e_j$.
+\end{proof}
+Undecided are only those $(p,k)$ for which some nonzero $P_c\ge0$ exists but each such $P_c$ vanishes at a nonconstant vector.
+
+\section{What cannot go wrong, and a repair}
+\begin{theorem}\label{bdd}
+Let $\mathcal P$ be the convex hull of the finitely many points $x_B$ that solve $d$ linearly independent equations $a_i^Tx=b_i$, $i\in B$. If $H(x)$ is nonsingular, then $y(x)\in\mathcal P$ and $\operatorname{dist}(N(x),\mathcal P)\le\frac{p-2}{p-1}\operatorname{dist}(x,\mathcal P)$. So as long as the Hessians are nonsingular the iterates stay bounded.
+\end{theorem}
+\begin{proof}
+By Cramer's rule and the Cauchy--Binet formula, $y(x)=\sum_B\lambda_Bx_B$ with $\lambda_B$ proportional to $\det(A_B)^2\prod_{i\in B}|q_i|^{p-2}$, a classical identity \cite{bt}. Hence $y(x)\in\mathcal P$. Now use \eqref{N} and the convexity of $\mathcal P$.
+\end{proof}
+
+\begin{theorem}\label{one}
+If $d=1$, the full Newton iteration converges to the minimiser from every start. (Set $N(x)=x$ at a point where $F''=0$; such a point is the minimiser.)
+\end{theorem}
+\begin{proof}
+Drop zero rows. $F'$ is increasing with one root $x^*$. $F''(x)=0$ forces all residuals to vanish, hence $x=x^*$. In that case all residuals are multiples of $x-x^*$ and $N(x)-x^*=\frac{p-2}{p-1}(x-x^*)$, so assume $F''>0$ and $N$ continuous. Also $N(x)>x$ for $x<x^*$ and $N(x)<x$ for $x>x^*$.
+
+(i) There are no $u<w$ with $N(u)\ge w$ and $N(w)\le u$. Otherwise $-F'(u)\ge(w-u)F''(u)$ and $F'(w)\ge(w-u)F''(w)$, and the sum contradicts Lemma \ref{two}.
+
+(ii) If the iterates are eventually on one side of $x^*$, they are monotone and bounded, and converge to a fixed point, which is $x^*$. Otherwise let $l_1,r_1,l_2,r_2,\dots$ be the successive points from which the iteration crosses $x^*$, with $l_j<x^*<r_j$. After $l_j$ the iterates decrease from $N(l_j)$ to $r_j$, so $r_j\le N(l_j)$, and by (i) $N(r_j)>l_j$. From $N(r_j)$ they increase to $l_{j+1}$, so $l_{j+1}\geq N(r_j)>l_j$. In the same way $r_{j+1}\le N(l_{j+1})<r_j$. Let $l_j\uparrow l$ and $r_j\downarrow r$. In the limit $N(l)\ge r$ and $N(r)\le l$, so $l=r=x^*$ by (i). All other iterates lie between $N(l_j)$ and $r_j$ or between $N(r_j)$ and $l_{j+1}$, and these intervals shrink to $x^*$.
+\end{proof}
+The last argument is the known theorem that a continuous one-variable iteration without 2-cycles converges, which Kahan \cite{kahan} applies to Newton's iteration. Only the use of Lemma \ref{two} is specific to sums of powers.
+
+\begin{theorem}\label{safe}
+Use the Newton direction $s=H^{-1}g$ with step $\alpha\in\{1,\frac12,\frac14,\dots\}$, the first value with $F(x-\alpha s)\le F(x)-10^{-4}\alpha\,\nabla F(x)^Ts$. If all Hessians met are nonsingular, the iterates converge to the minimiser from every start.
+\end{theorem}
+\begin{proof}
+The level set $\{F\le F(x_0)\}$ is compact because $A$ has rank $d$. On it $s=(x-y(x))/n$ is bounded by Theorem \ref{bdd}, say $|s|\le R$, and $H\preceq\Lambda I$. So $g^Ts=g^TH^{-1}g\ge|g|^2/\Lambda$. If $|g|\ge\eta$, Taylor's formula on the bounded set of points $x-\alpha s$, $\alpha\le1$, accepts every $\alpha$ below a constant that depends on $\eta,\Lambda,R$ and a bound for $F''$. So $F$ falls by at least a fixed amount. As $F\ge0$ this happens finitely often for each $\eta$. Hence $g\to0$, and the iterates converge to the only stationary point.
+\end{proof}
+For $p=4$ the objective along $s$ is a quartic in $\alpha$, so an exact line search needs only the real root of a cubic.
+
+\section{Who would act differently, and how large the effect is}
+The result concerns people who fit in an $\ell_p$ norm with $p>2$: designers of digital filters, who use large $p$ as an approach to a minimax design, and users of $\ell_p$ regression. Anyone who runs the fixed step $1/(p-1)$ because it ``converges for any problem'' should add the decrease test of Theorem \ref{safe}. It costs one evaluation of the objective per trial step. Anyone who sees a plateau should not read a bounded, regular sequence of iterates as convergence.
+
+\emph{Worst case.} On Theorem \ref{ex} the iteration never ends and the error stays 48\% above the optimum. The basin is small. Of 100 starts $e_0+\varepsilon\,\xi$, $\xi$ standard normal in $\R^6$, 94, 37, 3 and 0 ended on the cycle for $\varepsilon=0.001,0.003,0.01,0.03$. Of 1000 starts at the centre plus a standard normal vector, none did.
+
+\emph{Ordinary case, $p=4$.} In 2000 random regressions (2 to 8 unknowns, normal or heavy-tailed data, half started at least squares) the full step always converged, in 9 steps (median) and at most 30. In 403 runs the 4-norm error rose at some step, once by a factor of 55 in a single step.
+
+\emph{Worked example.} A 61-tap linear-phase low-pass filter, pass band 0 to 0.20 and stop band 0.25 to 0.5 cycles per sample (9.6 and 12 kHz at a 48 kHz rate), 225 frequencies, started from the least squares design:
+\begin{center}
+\begin{tabular}{rrrrr}
+$p$ & full step: steps & largest $p$-norm error / start & halving: steps & peak error after\\\hline
+4&5&1.00&5&0.00201\\ 6&7&1.00&7&0.00185\\ 10&26&4.03&14&0.00170\\ 20&148&632&30&0.00159
+\end{tabular}
+\end{center}
+The peak error before is 0.00350 ($-49.1$ dB), and 0.00159 is $-56.0$ dB. At $p=4$ nothing is gained by the test. At $p=20$ the full step first raises the error 632-fold and then returns slowly. Theorem \ref{bdd} explains the pace: far from $\mathcal P$ the guaranteed reduction is $18/19$ per step, and $\ln632/\ln(19/18)\approx119$ steps. Both variants reach the same design. So the ordinary cost of the undamped step is lost time at large $p$, not a wrong answer.
+
+\section{Related work}
+\emph{Vargas and Burrus} \cite{vb} (read in the relevant sections) describe the fixed step $1/(p-1)$, attribute it to Kahng and independently to Fletcher, Grant and Hebden, and write that ``Kahng proved that his method converges for all cases of $\lambda$ and for any problem (at least in theory)'', where $\lambda=1/(p-1)$ is the step. The same paper also says that Newton-type methods need not converge unless the iterate is close to the solution. Theorem \ref{ex} contradicts the quoted sentence as it stands. Theorem \ref{per} shows that neither general position nor a least squares start would repair it.
+
+\emph{Kahng} \cite{kahng}: only the abstract was available to us (the publisher's server refused our request). It announces a new algorithm for $2<p<\infty$ and accelerations. We do not know which hypotheses the theorem has, whether it assumes decrease of the norm, or whether the report above is accurate. Of \emph{Fletcher, Grant and Hebden} \cite{fgh} only the abstract was available. It says that a first simple scheme ``proves to be divergent'', that an error analysis leads to ``an equally efficient scheme with second order convergence'', and that a further slight modification is shown to ensure convergence. If the second scheme is the step $1/(p-1)$, which the abstract does not say, its authors already saw a need for a safeguard in 1971. These are the two places where an earlier remark on failure would most likely be found.
+
+\emph{Li} \cite{li} (relevant sections read) states that a full Newton step ``may lead to divergence'', citing Merle and Sp\"ath \cite{ms} (abstract only), whose experiments concern mainly $1\le p\le2$; Li gives no example. For $p>2$ Theorem \ref{bdd} excludes unbounded iterates, while for $p<2$ the factor $1-1/(p-1)$ in \eqref{N} is negative and the theorem does not apply. \emph{Ekblom} \cite{ek} (abstract only) uses damped Newton steps ``in order to guarantee convergence''. So that the undamped step is not safe was suspected early; what we did not find is an example or a statement of the possible lengths.
+
+\emph{Adil, Peng and Sachdeva} \cite{aps} report that reweighted least squares with step 1 often diverges for moderate $p$, and prove convergence of a safeguarded variant. They do not treat the fixed step $1/(p-1)$.
+
+\emph{Cycles of Newton's method for convex problems.} Armijo, Bello-Cruz and Haeser \cite{abh} study $x^++Tx=b$ with $T$ symmetric positive definite, the optimality condition of a strictly convex piecewise quadratic function. They prove that the semismooth Newton iteration has no 2-cycle and give a 3-cycle in $\R^3$. This is the closest result in kind. Their function is not twice differentiable, and Theorem \ref{short} shows that 3-cycles do not occur for $p=3,4$. Mikheev \cite{mik} (abstract and search extracts only) gives a map $\R^2\to\R^2$ with convex components and nonsingular Jacobian on which Newton's method has a stable 2-cycle. By Lemma \ref{two} that map cannot be the gradient of a sum of powers $|a^Tx-b|^p$. Jarre and Toint \cite{jt} give smooth strictly convex functions on which Newton's method \emph{with} line search converges to a non-stationary point. Smooth strictly convex functions of one variable with an undamped 2-cycle are easy to write down; $\sqrt{1+x^2}$, where $N(x)=-x^3$, is one. The point here is that the class of problems is one in which such simple failures are impossible.
+
+Web searches in the terms of approximation theory, optimisation and filter design, made on 2 January 2027, found no earlier cycle for this step. They do not replace a library search of the literature of the 1970s.
+
+\section{Limitations and open questions}
+The example is constructed by linear programming and integer rounding, not taken from an application, and its basin is small. All proofs are in exact arithmetic or on paper, except the basin counts, the value $M=3\cdot10^6$, the remark on the 6-cycle and the tables of Section 5, which are floating-point experiments. Theorems \ref{bdd} and \ref{safe} assume nonsingular Hessians; this fails only where the rows with nonzero residual do not span $\R^d$. The paper was written by an AI system and has had no outside review.
+
+\begin{enumerate}
+\item What is the smallest number of unknowns in which the full step can fail? It is at least 2 and at most 5 for $p=3$, and at least 2 and at most 6 for $p=4$. (Theorem \ref{alt} always uses $k-1$ unknowns; fewer may be enough.)
+\item How does the smallest length depend on $p$? A floating-point search (not a proof and not part of \texttt{verify.py}) found numerical cycles of length 4 for $p=2.2$, 5 for $p=2.5$ and $2.852$, 6 for $p=3$ and $3.5$, and 7 for $p=4,5,6,8,12$, and nothing shorter in each case. Is it 7 for all $p\ge4$?
+\item Does an attracting cycle exist for $p=3$?
+\item Is there, for each $d$, a $p>2$ below which the full step always converges? If $d$ is not fixed the search just mentioned suggests that there is no such $p$.
+\item Can a filter design or another problem from practice be trapped from its least squares start?
+\end{enumerate}
+
+\begin{thebibliography}{99}\small
+\bibitem{kahng} S.~W. Kahng, Best $L_p$ approximation, Math. Comp. 26 (1972) 505--508.
+\bibitem{fgh} R. Fletcher, J.~A. Grant, M.~D. Hebden, The calculation of linear best $L_p$ approximations, Computer J. 14 (1971) 276--279.
+\bibitem{vb} R.~A. Vargas, C.~S. Burrus, Iterative design of $l_p$ digital filters, arXiv:1207.4526 (2012).
+\bibitem{li} Y. Li, A globally convergent method for $l_p$ problems, SIAM J. Optim. 3 (1993) 609--629.
+\bibitem{ms} G. Merle, H. Sp\"ath, Computational experiences with discrete $L_p$-approximation, Computing 12 (1974) 315--321.
+\bibitem{ek} H. Ekblom, Calculation of linear best $L_p$-approximations, BIT 13 (1973) 292--300.
+\bibitem{aps} D. Adil, R. Peng, S. Sachdeva, Fast, provably convergent IRLS algorithm for $p$-norm linear regression, arXiv:1907.07167 (2019).
+\bibitem{abh} N.~F. Armijo, Y. Bello-Cruz, G. Haeser, On the convergence of iterative schemes for solving a piecewise linear system of equations, arXiv:2206.06945 (2022).
+\bibitem{mik} S.~E. Mikheev, Cycling in Newton's method, Universal J. Comput. Math. 1(3) (2013) 73--77.
+\bibitem{jt} F. Jarre, Ph.~L. Toint, Simple examples for the failure of Newton's method with line search for strictly convex minimization, Math. Program. 158 (2016) 23--34; report NTR-11-2014.
+\bibitem{kahan} W. Kahan, No period two implies convergence, or why use tangents when secants will do, Memo UCB/ERL M79/61, Berkeley (1979). Cited from our working notes.
+\bibitem{bt} A. Ben-Tal, M. Teboulle, A geometric property of the least squares solution of linear equations, Math. Oper. Res. 15 (1990). Cited from memory.
+\end{thebibliography}
+\end{document}

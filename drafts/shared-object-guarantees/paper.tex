@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\eps}{\varepsilon}
+\title{Tight upper guarantees for several objects and cash:\\ splitting holds for two objects and fails for three}
+\author{AI-generated manuscript. Unconfirmed, no outside review.}
+\date{2 January 2027}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Several agents share $m$ indivisible objects and cash, or the cost of $m$ facilities. Agent $i$ has value $x_i^a$ for object $a$, and the total to be shared is $\W(x)=\sum_a\max_i x_i^a$. An upper guarantee is a function $g$ of one agent's type with $\sum_i g(x_i)\ge \W(x)$ at every profile; it is tight if it cannot be lowered at any type. Bogomolnaia and Moulin ask whether every tight upper guarantee is a sum of tight guarantees for the single objects, and report a proof for two agents and two objects. We show that, for every number $n\ge2$ of agents and every product set of types, this holds if and only if at most two objects have more than one possible value. The positive part holds for arbitrary sets of types and, in the form of linear prices, for non-additive valuations. In general every tight upper guarantee is the indirect utility at a system of bundle prices whose sum over any division of the objects is at most zero. On a box of types we characterise the price systems that occur; they form a set of dimension $2^{m-1}$, while the splitting ones have dimension $m$. For three objects the only new parameter is a surcharge (with two agents, possibly a discount) applied once to a buyer of two or more objects. We compute how far such guarantees are from splitting ones, and show that when values are independent across objects the guarantees with the lowest average can be taken to split, so that nothing is gained on average by the larger family.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The question.} In the model of Bogomolnaia and Moulin \cite{BM} a symmetric function $\W(x_1,\dots,x_n)$ of the agents' types is a surplus or a cost to be shared. A \emph{lower} (\emph{upper}) \emph{guarantee} bounds an agent's share from below (above) knowing only the agent's own type. For one object and cash, $\W(x)=\max_i x_i$, and on $[0,H]$ the tight upper guarantees are
+\begin{equation}\label{one}
+ g_p(x)=\tfrac pn+(x-p)^+,\qquad 0\le p\le H
+\end{equation}
+\cite[Lemma 2.1]{BM}. They have two readings. For a shared good, $p$ is a benchmark price: everybody gets a share $p/n$ of it, and the most one can hope for on top is $x-p$. For a facility whose cost is that of the largest need, $g_p$ is the largest bill an agent with need $x$ can face.
+
+With several objects and additive utilities $\W$ is a sum over objects, and adding one guarantee \eqref{one} per object gives a tight guarantee. Section 8, Q3 of \cite{BM} (version 4, May 2026) asks for which functions the converse holds, and continues: ``The answer eludes us even for the simple problem of assigning more than one indivisible object and cash transfers when utilities over objects are additive''. It reports a proof for two agents and two objects. Version 1 (Proposition~5) contains such a proof and calls it ``a very plausible conjecture'' that the statement holds for any number of objects.
+
+\paragraph{The answer.} Theorem~\ref{main}: it holds for two objects and any number of agents, and fails from three objects on, again for any number of agents. With three objects and values in $[0,1]$,
+\begin{equation}\label{ex}
+ g(x)=\tfrac1n+\max\{x^1,\;x^2,\;x^3,\;x^1+x^2+x^3-1\}
+\end{equation}
+is a tight upper guarantee which is not a sum of functions of one coordinate.
+
+\paragraph{Who would act differently.} Somebody who fixes maximal shares or maximal bills for several objects by choosing one benchmark per object, as \eqref{one} suggests, leaves out part of the possible choices as soon as there are three objects. Section~\ref{effect} gives an example in which the omitted choices are better on average, and a condition under which they are not.
+
+\section{Form of the tight guarantees}
+
+Let $n\ge2$, $M=\{1,\dots,m\}$. A \emph{valuation} is a function $v:2^M\to\R$ with $v(\emptyset)=0$. A vector $x\in\R^m$ is identified with the additive valuation $x(B)=\sum_{a\in B}x^a$. A \emph{division} is an ordered partition $(B_1,\dots,B_n)$ of $M$; parts may be empty. For valuations $v_1,\dots,v_n$ let
+\[
+ \W(v_1,\dots,v_n)=\max_{(B_1,\dots,B_n)}\ \sum_i v_i(B_i),
+\]
+which is $\sum_a\max_i x_i^a$ for additive valuations. Let $X$ be a nonempty set of valuations. Upper guarantees and tightness on $X$ are defined as in the abstract.
+
+\begin{theorem}\label{form}
+Let $g$ be a tight upper guarantee on $X$. Then $g(v)=g_t(v):=\max_{B}[v(B)-t(B)]$, where $t(B)=\sup_{v\in X}[v(B)-g(v)]$ is finite and
+\begin{equation}\label{budget}
+ \sum_i t(B_i)\le0\quad\text{for every division }(B_1,\dots,B_n).
+\end{equation}
+Conversely, for every $t:2^M\to\R$ with \eqref{budget}, $g_t$ is an upper guarantee.
+\end{theorem}
+\begin{proof}
+If \eqref{budget} holds then $\sum_i g_t(v_i)\ge\sum_i v_i(B_i)-\sum_i t(B_i)\ge\sum_i v_i(B_i)$ for each division, so $g_t$ is an upper guarantee.
+
+Let $g$ be any upper guarantee and $t$ as stated. Fix $w\in X$. At the profile $(v,w,\dots,w)$ one can give $B$ to the first agent and the rest to the second, so $g(v)+(n-1)g(w)\ge v(B)+w(M\setminus B)$; hence $t(B)<\infty$. For a division $(B_i)$ the suprema run over independent variables, so
+\[
+ \sum_i t(B_i)=\sup_{v_1,\dots,v_n\in X}\Big[\sum_i v_i(B_i)-\sum_i g(v_i)\Big]\le\sup\Big[\W(v_1,\dots,v_n)-\sum_i g(v_i)\Big]\le0 .
+\]
+So $g_t$ is an upper guarantee, and $g_t\le g$ by definition of $t$. If $g$ is tight, $g=g_t$.
+\end{proof}
+
+One may read $t(B)$ as the price of bundle $B$ and $g_t(v)$ as the best net utility at these prices; \eqref{budget} says that the prices of the parts of a division never add up to more than zero. The argument is the usual conjugacy step of optimal transport (Section~\ref{related}).
+
+\begin{theorem}\label{two}
+Let $m\le2$ and let $X$ be any nonempty set of valuations. Every tight upper guarantee on $X$ has the form
+\[
+ g(v)=\tfrac1n\,p(M)+\max_B\,[v(B)-p(B)]\qquad\text{for some }p\in\R^m .
+\]
+For additive valuations this is $\sum_a\big[\frac{p_a}n+(x^a-p_a)^+\big]$.
+\end{theorem}
+\begin{proof}
+Take $t$ from Theorem~\ref{form} and put $\tau=t(\emptyset)$. Let $m=2$. Condition \eqref{budget} for the divisions $(M,\emptyset,\dots)$ and $(\{1\},\{2\},\emptyset,\dots)$ gives $t(M)\le-(n-1)\tau$ and $t(\{2\})\le-(n-2)\tau-t(\{1\})$. Let $p_1=t(\{1\})-\tau$, $p_2=-n\tau-p_1$ and $t^*(B)=\tau+p(B)$. Then $t^*$ equals $t$ on $\emptyset$ and $\{1\}$, while $t^*(\{2\})=-(n-2)\tau-t(\{1\})\ge t(\{2\})$ and $t^*(M)=-(n-1)\tau\ge t(M)$. So $t^*\ge t$ and $g_{t^*}\le g_t=g$. Every division has $t^*$-sum $n\tau+p(M)=0$, so $g_{t^*}$ is an upper guarantee and $g=g_{t^*}$ by tightness. Here $-\tau=p(M)/n$. For $m=1$ take $p_1=-n\tau$; then $t^*(M)=-(n-1)\tau\ge t(M)$ and the same argument applies.
+\end{proof}
+
+\section{The number of objects}
+
+\begin{theorem}\label{main}
+Let $X=X_1\times\dots\times X_m$ with nonempty $X_a\subset\R$, and let valuations be additive. Every tight upper guarantee on $X$ is a sum of tight upper guarantees for the single objects if and only if at most two of the sets $X_a$ have more than one element. If three or more do, some tight upper guarantee is not a sum of functions of single coordinates.
+\end{theorem}
+
+No boundedness, closedness or sign condition is used, so intervals of any kind, finite sets, and objects that are bads for some or all agents are covered.
+
+\begin{proof}
+\emph{At most two varying objects.} An object with a single possible value $c$ adds the constant $c$ to $\W$; subtracting $c/n$ from $g$ removes it, and the constant $c/n$ is its only tight guarantee. So let $m\le2$. By Theorem~\ref{two}, $g=\sum_a g_a$ with $g_a(z)=\frac{p_a}n+(z-p_a)^+$. Each $g_a$ is an upper guarantee for object $a$, since $\sum_i g_a(z_i)\ge p_a+\max_i(z_i-p_a)$. If some $g_a$ could be lowered on $X_a$, then $g$ could be lowered on the product set $X$. So each $g_a$ is tight. (If no object varies the claim is trivial.)
+
+\emph{Three varying objects.} Say $X_1,X_2,X_3$ have elements $\alpha_a<\beta_a$. Let $h=\min_{a\le3}(\beta_a-\alpha_a)>0$. For $B\subset\{1,2,3\}$ let $u(B)=\alpha(B)+h\cdot1[|B|\ge2]$, and for $y=(x^1,x^2,x^3)$ let
+\[
+ f(y)=K+\max_{B\subset\{1,2,3\}}[y(B)-u(B)],\qquad K=\tfrac1n(\alpha_1+\alpha_2+\alpha_3+h).
+\]
+For each $a>3$ fix $p_a\in X_a$ and put $g(x)=f(x^1,x^2,x^3)+\sum_{a>3}[\frac{p_a}n+(x^a-p_a)^+]$.
+
+\emph{$f$ is an upper guarantee.} Two disjoint subsets of $\{1,2,3\}$ cannot both have two elements, so for a division of $\{1,2,3\}$ the sum of $u(B_i)$ is at most $nK$. With $t=u-K$ this is \eqref{budget}.
+
+\emph{$f$ is tight.} Let $y\in X_1\times X_2\times X_3$, let $B$ attain the maximum and let $C$ be its complement in $\{1,2,3\}$. Removing an element of $B$, or adding one of $C$, does not improve the maximum, and changes the surcharge by $0$ or $h$. Hence $y^a\ge\alpha_a$ for $a\in B$ and $y^a\le\alpha_a+h\le\beta_a$ for $a\in C$. Consider the profile in which one agent has type $y$, one has type $z$ with $z^a=\beta_a$ on $C$ and $z^a=\alpha_a$ on $B$, and the other $n-2$ have type $\alpha$. Its surplus is $y(B)+\beta(C)$. Since $\beta_a-\alpha_a\ge h$, the bundle $C$ is a best choice for $z$, so $f(z)=K+(\beta-\alpha)(C)-h1[|C|\ge2]$. Also $f(\alpha)=K$. Exactly one of $B,C$ has at least two elements, so the sum of $f$ over the profile is
+\[
+ nK+(y-\alpha)(B)+(\beta-\alpha)(C)-h=y(B)+\beta(C).
+\]
+Equality at a profile containing $y$ means that $f(y)$ cannot be lowered.
+
+\emph{$g$ is tight.} For an object $a>3$ give all agents other than the first the value $p_a$. If the first has value $z$, the sum for this object is $p_a+(z-p_a)^+=\max(z,p_a)$, the surplus. These choices can be combined with the profile above because $X$ is a product. So each type lies in a profile with equality, and $g$ is tight.
+
+\emph{$g$ does not split.} For a sum of functions of single coordinates the mixed difference
+$f(\beta_1,\beta_2,\alpha_3)-f(\beta_1,\alpha_2,\alpha_3)-f(\alpha_1,\beta_2,\alpha_3)+f(\alpha_1,\alpha_2,\alpha_3)$ vanishes. Writing $s_a=\beta_a-\alpha_a\ge h$, here it is $(s_1+s_2-h)-s_1-s_2+0=-h$.
+\end{proof}
+
+With $\alpha=0$, $\beta=(1,1,1)$ this gives \eqref{ex}: for $x\ge0$ the other bundles are never better.
+
+\begin{remark}[The other side]\label{other}
+The largest lower guarantee is $x(M)/n$: it is one because a maximum is at least a mean, and every lower guarantee $\ell$ satisfies $n\ell(x)\le\W(x,\dots,x)=x(M)$. So it is the only tight one and it splits \cite{BM}. For costs $\sum_a\min_i z_i^a=-\W(-z)$ the two sides are exchanged, and Theorem~\ref{main} applies to the tight lower guarantees.
+\end{remark}
+
+\section{All tight guarantees on a box}
+
+Let $H_a>0$ and $H(B)=\sum_{a\in B}H_a$. In this section $X$ is a set of valuations with $0\le v(B\cup a)-v(B)\le H_a$ for $a\notin B$, which contains the $2^m$ additive \emph{corner} valuations $c_C(B)=H(B\cap C)$. The box $\prod_a[0,H_a]$ is the main case; a box $\prod_a[L_a,L_a+H_a]$ reduces to it by subtracting $L(M)/n$ from $g$.
+
+\begin{theorem}\label{box}
+The tight upper guarantees on $X$ are exactly the functions $g_t$ with
+\begin{enumerate}
+\item[(i)] $0\le t(B\cup a)-t(B)\le H_a$ for $a\notin B$;
+\item[(ii)] $\sum_it(B_i)\le0$ for every division;
+\item[(iii)] every $B\subset M$ is a part of some division with $\sum_it(B_i)=0$.
+\end{enumerate}
+Different $t$ give different guarantees, since $t(B)=H(B)-g_t(c_B)$.
+\end{theorem}
+\begin{proof}
+\emph{Corners.} If (i) holds then for all $C$ we have $t(B)-t(C)\le t(B)-t(B\cap C)\le H(B)-H(B\cap C)$, so $c_B(C)-t(C)\le H(B)-t(B)$, and $g_t(c_B)=H(B)-t(B)$.
+
+\emph{(i)--(iii) imply tightness.} By Theorem~\ref{form} $g_t$ is an upper guarantee. Let $v\in X$, let $B$ attain $g_t(v)$ and let $(B,C_2,\dots,C_n)$ have $t$-sum $0$. At the profile $(v,c_{C_2},\dots,c_{C_n})$ the sum of $g_t$ is $v(B)-t(B)+\sum_{i\ge2}[H(C_i)-t(C_i)]=v(B)+\sum_{i\ge2}c_{C_i}(C_i)\le\W$. So equality holds and $g_t(v)$ cannot be lowered.
+
+\emph{Tightness implies (i)--(iii).} Let $g$ be tight and $t$ as in Theorem~\ref{form}. Then $g=g_t$ and (ii) holds. The bounds (i) hold for each function $v(\cdot)-g(v)$, hence for their supremum $t$. For (iii) fix $B$ and $\eps>0$. There are $y_2,\dots,y_n\in X$ with
+\[ g(c_B)+\sum_{i\ge2}g(y_i)\le\W(c_B,y_2,\dots,y_n)+\eps ;\]
+otherwise $g$ could be lowered by $\eps/n$ at $c_B$ alone, since a profile contains $c_B$ at most $n$ times. In an optimal division, pass every object of $B$ to the first agent (who gains $H_a$, while the giver loses at most $H_a$), and every other object held by the first agent to the second (the first loses nothing, the second does not lose). So $\W(c_B,y_2,\dots,y_n)=H(B)+\sum_{i\ge2}y_i(C_i)$ for some division $(B,C_2,\dots,C_n)$. By definition of $t$,
+\[
+ t(B)+\sum_{i\ge2}t(C_i)\ \ge\ c_B(B)-g(c_B)+\sum_{i\ge2}[y_i(C_i)-g(y_i)]\ \ge\ -\eps .
+\]
+There are finitely many divisions, so one of them works for arbitrarily small $\eps$; its $t$-sum is $0$ by (ii).
+\end{proof}
+
+Comparing with Theorem~\ref{two}: on the box, $g_t$ splits if and only if $t-t(\emptyset)$ is additive. Indeed if $g_t=\sum_ag_a$ then $t(B)=H(B)-\sum_{a\in B}g_a(H_a)-\sum_{a\notin B}g_a(0)$, and the converse is immediate from the form of $g_t$.
+
+\begin{proposition}[Three objects]\label{three}
+Let $X=\prod_{a\le3}[0,H_a]$. The tight upper guarantees are
+\[
+ g_{p,D}(x)=\tfrac1n(p_1+p_2+p_3+D)+\max_B\big[x(B)-p(B)-D\,1[|B|\ge2]\,\big]
+\]
+with $0\le p_a\le H_a$, $0\le p_a+D\le H_a$ for each $a$, and $D\ge0$ if $n\ge3$. They split exactly when $D=0$; the possible values of $|D|$ are those in $[0,\min_aH_a]$. In the supremum norm on $X$ the distance from $g_{p,D}$ to the nearest sum of functions of single coordinates is exactly $|D|/4$, and to the nearest splitting tight guarantee it is $|D|/4$ for $n=2$ and $|D|/3$ for $n\ge3$.
+\end{proposition}
+\begin{proof}
+\emph{Form.} Put $u=t-t(\emptyset)$, $p_a=u(\{a\})$, $U=u(M)$, $D=U-p(M)$. Up to order $M$ occurs only in the division $(M,\emptyset,\dots)$, and a pair $M\setminus a$ only together with $\{a\}$ and empty sets. So (iii) says $U=-n\,t(\emptyset)$ and $u(M\setminus a)=U-p_a=p(M\setminus a)+D$. This is the stated form. The remaining division has three singletons (only if $n\ge3$) and gives $p(M)\le U$, that is $D\ge0$. Condition (i) gives the bounds on $p_a$ and $p_a+D$; the steps from a pair to $M$ give $0\le p_a\le H_a$ again.
+
+\emph{Lower bounds.} At a corner, $g_{p,D}(c_B)=H(B)-p(B)+\text{const}-D1[|B|\ge2]$. The functional $\sum_B(-1)^{|B|}g(c_B)$ vanishes on sums of functions of single coordinates and equals $-D(3-1)$ on $g_{p,D}$. It has eight terms, so the distance is at least $2|D|/8$. Now let $n\ge3$, and let $s$ be the splitting guarantee with prices $q$. Write $q(M)=p(M)+3\lambda D$. The averages of $s-g_{p,D}$ over the corners with $|B|=1$ and $|B|=2$ are $D(y-\lambda)$ and $D(y+1-2\lambda)$ with $y=(3\lambda-1)/n$. With $\lambda=\frac13+\mu$ these brackets are $-\frac13-\mu(1-\frac3n)$ and $\frac13-\mu(2-\frac3n)$. The first is at most $-\frac13$ if $\mu\ge0$, the second at least $\frac13$ if $\mu\le0$.
+
+\emph{Attained.} Two functions of the form $\max_B[x(B)-t(B)]$ differ by at most the largest difference of their $t$. With $q_a=p_a+D/2$ the differences between $g_{p,D}$ and $\max_B[x(B)-q(B)]+\text{const}$ are, for $|B|=0,1,2,3$ and a suitable constant, $\pm D/4$; for $n=2$ that constant is $q(M)/2$. With $q_a=p_a+D/3$ and $n\ge3$ the constants $q(M)/n$ and $(p(M)+D)/n$ agree and the differences are $0,-D/3,D/3,0$. In both cases $q_a$ lies between $p_a$ and $p_a+D$, hence in $[0,H_a]$.
+\end{proof}
+
+\begin{proposition}[Dimension]\label{dim}
+The set of $t$ satisfying (i)--(iii) is a finite union of polytopes, of largest dimension $2^{m-1}$. Those giving splitting guarantees form a set of dimension $m$.
+\end{proposition}
+\begin{proof}
+Assign to each $B$ a division $\pi(B)$ with $t$-sum $0$ that contains $B$; there are finitely many assignments, and each gives a polytope. Consider the equations of $\pi(B)$ for all $|B|>m/2$ and, if $m$ is even, for one set $B$ from each complementary pair of sets of size $m/2$. A division has at most one part larger than $m/2$, and then none of size $m/2$; if it has the part $B$ with $|B|=m/2$, the only other possible part of that size is $M\setminus B$. So each of these $2^{m-1}$ equations contains, with coefficient $1$, a variable $t(B)$ which is in none of the others. They are independent, and the dimension is at most $2^m-2^{m-1}$.
+
+For $m\le2$ the value $m=2^{m-1}$ follows from Theorem~\ref{two}: on the box the splitting guarantees are parametrised by $p\in\prod_a[0,H_a]$. Let $m\ge3$, $0<d<\frac12$, $\psi(0)=0$, $\psi(m)=m$, $\psi(m/2)=m/2$, and $\psi(k)=k-d$ for $0<k<m/2$, $\psi(k)=k+d$ for $m/2<k<m$. Then $\psi$ is strictly increasing and $\psi(k)+\psi(m-k)=m$. If $j,k\ge1$ and $j+k<m$ then $\psi(j)+\psi(k)<\psi(j+k)$: if $j,k<m/2$ the left side is $j+k-2d$ and the right side at least $j+k-d$; if, say, $j\ge m/2$, the left side is at most $j+k$ and the right side is $j+k+d$. Put $u(B)=\eta\psi(|B|)$ with small $\eta>0$ and $t=u-u(M)/n$. Divisions with at most two nonempty parts have $t$-sum $0$. Those with more have negative sum, as one sees by merging parts. All steps in (i) are strict. So every small change of $u$ that keeps $u(\emptyset)=0$ and $u(B)+u(M\setminus B)=u(M)$, with $t=u-u(M)/n$, satisfies (i)--(iii). Free parameters are $u(M)$ and one value for each of the other $2^{m-1}-1$ complementary pairs.
+\end{proof}
+
+\begin{proposition}[Many objects]\label{many}
+Let $X=[0,1]^m$. Every tight upper guarantee is within $m/4$ of a sum of functions of single coordinates, and some tight upper guarantee has distance at least $\lfloor m/3\rfloor/4$ from all such sums.
+\end{proposition}
+\begin{proof}
+For $g=g_t$ we have $0\le g(x)-g(0)\le x(M)$ and $0\le g(1,\dots,1)-g(x)\le m-x(M)$. Let $G=g(1,\dots,1)-g(0)$, $\theta=G/m$ and $s(x)=g(0)+\theta x(M)$. With $z=x(M)$, $g-s$ lies between $\max(0,G-m+z)-\theta z$ and $\min(z,G)-\theta z$, and the extreme values of these bounds are $\mp m\theta(1-\theta)$. For the second part add one copy of \eqref{ex} for each of $\lfloor m/3\rfloor$ disjoint triples and any tight guarantee for each remaining object; the sum is tight because $X$ is a product. Draw corners of the triples independently, once all of even and once all of odd parity, each uniformly, and keep the remaining coordinates at $0$. Each single coordinate has the same law in both cases, so the two means of a sum of functions of single coordinates agree. The two means of $g$ differ by $\lfloor m/3\rfloor\cdot\frac24$ by the computation in Proposition~\ref{three}. Hence the distance is at least half of that.
+\end{proof}
+
+\section{Size of the effect}\label{effect}
+
+\paragraph{For one type.} Let three objects have values between $0$ and $90$ thousand euros. By Proposition~\ref{three} the largest entitlement or bill stated by a tight guarantee can differ from every splitting tight guarantee by up to $22.5$ thousand for two agents and $30$ thousand for three or more, at some type.
+
+\paragraph{On average.} Suppose types have a known law $\mu$ with finite mean, the same for each agent, and one wants an upper guarantee with the smallest mean $\E g$.
+
+\begin{proposition}\label{avg}
+Let valuations be additive, $X\subset\R^m$, and let the coordinates of $x$ be independent under $\mu$, where $\mu$ is carried by $X$. Then every upper guarantee on $X$ that is $\mu$-integrable satisfies
+\[
+ \E g\ \ge\ \sum_a\min_{p\in\R}\big[\tfrac pn+\E(x^a-p)^+\big],
+\]
+and a splitting upper guarantee of the form in Theorem~\ref{two} attains this bound.
+\end{proposition}
+\begin{proof}
+For object $a$ let $p_a$ satisfy $\mu(x^a>p_a)\le\frac1n\le\mu(x^a\ge p_a)$. It minimises the bracket. Split the law of $x^a$ as $\frac1n\nu_a^++(1-\frac1n)\nu_a^-$ with $\nu_a^+$ on $[p_a,\infty)$ and $\nu_a^-$ on $(-\infty,p_a]$. Pick one agent uniformly, draw this agent's value from $\nu_a^+$ and the others' independently from $\nu_a^-$. Each agent's value has the law of $x^a$, and the mean of the maximum is $\int z\,d\nu_a^+=p_a+n\E(x^a-p_a)^+$. Do this independently for each object. Then each agent's type has law $\mu$, and taking means in $\sum_ig(x_i)\ge\W(x)$ gives $n\E g\ge\sum_a[p_a+n\E(x^a-p_a)^+]$. Equality holds for the sum of the functions \eqref{one} with the prices $p_a$.
+\end{proof}
+
+So in the plainest case, values independent across objects, the larger family brings nothing on average. The proof only needs that the draws for the different objects can be made jointly with the right law of each agent's whole type. This is also possible, for instance, if all three values are equal. It can fail when needs exclude each other.
+
+\paragraph{Worked example.} Two laboratories share three machines, each costing 90 thousand euros. A laboratory's project needs either no machine or exactly two of the three; the four cases are equally likely. A machine is bought if at least one laboratory needs it, so the cost is $\W$ with values $0$ or $90$, and $g$ is the largest bill a laboratory can face, announced before the other one's needs are known.
+\begin{center}
+{\small\begin{tabular}{lcccc}
+ & no need & needs two & mean bill cap & sum of mean caps\\ \hline
+one benchmark $p=0$ per machine & 0 & 180 & 135 & 270\\
+one benchmark $p=45$ per machine & 67.5 & 157.5 & 135 & 270\\
+one benchmark $p=90$ per machine & 135 & 135 & 135 & 270\\
+$g_{p,D}$ with $p=0$, $D=90$ & 45 & 135 & 112.5 & 225\\
+\end{tabular}}
+\end{center}
+If the two draws are independent the mean cost is $202.5$. So the mean sum of caps exceeds the mean cost by $67.5$ with the best splitting caps, and by $22.5$ with the last line. Both are best possible in their class, where a splitting cap is a sum of upper guarantees for the single machines. (The four types do not form a product set, and on them the last line happens to be a sum of functions of single coordinates, $15$ or $60$ per machine; but $15+60<90$, so these are not guarantees for one machine.) For each machine $\frac p2+\frac12(90-p)^+\ge45$ for every $p$. For the last line, let the pair of types consist, with probability $\frac12$, of ``no need'' and a random pair (in random order), and with probability $\frac12$ of two different pairs. Each laboratory's type then has the right law and the mean cost is $\frac12\cdot180+\frac12\cdot270=225$, a lower bound for the sum of mean caps. For three laboratories, with probability $\frac12$ for ``no need'' and $\frac16$ for each pair, the numbers $270$ and $225$ are the same (caps $30$ and $120$).
+
+These caps can be enforced: together with the lower guarantee $x(M)/n$ they always leave room for a division of the cost \cite[Lemma 3.6]{BM}. Theorem~\ref{form} also makes the search for the best caps a linear programme with $2^m$ price variables besides one variable per type.
+
+\section{Related work}\label{related}
+
+\textbf{Bogomolnaia and Moulin} \cite{BM} introduce tight guarantees in this generality, prove the one-object formula \eqref{one} and the uniqueness of the lower guarantee, note that sums of tight guarantees are tight, and pose the question answered here. Their proof for $n=m=2$ (version 1) works with derivatives along coordinate lines. They do not treat $m=2$, $n\ge3$, or three objects. We read the relevant sections of versions 1 to 4. Their paper on money and prices \cite{BM2} concerns guaranteed utilities of particular rules in which bundles are sold at prices; we searched it by keyword only and saw no description of tight upper guarantees there.
+
+\textbf{Optimal transport.} $\W$ is of the form $\max_z\sum_ib(x_i,z_i)$ over a set of assignments. For such surpluses the representation of dual potentials as indirect utilities at transfers that balance, as in Theorem~\ref{form}, is the structure found by Carlier and Ekeland \cite{CE} in ``matching for teams''; see also the survey \cite{Pass}. We regard Theorem~\ref{form} as an application of that idea. These works study potentials that are optimal for given laws of types and do not discuss splitting over coordinates or the conditions (i)--(iii). The link between guarantees and the dual transport problem is mentioned in \cite{BM}.
+
+\textbf{Two agents and tight spans.} For $n=2$, $\max(z,w)=\frac12(z+w+|z-w|)$, so $g$ is a tight upper guarantee exactly when $2g(x)-x(M)$ is a minimal function with $f(x)+f(y)\ge\sum_a|x^a-y^a|$, that is, a point of the injective hull (tight span) \cite{Isbell,Dress} of $X$ with the $\ell_1$ metric. The splitting guarantees are the distance functions to points of the box. In this language the case $n=2$ of Theorem~\ref{main} says that an $\ell_1$ box is its own hull in dimension two and not in dimension three, in line with the classical facts that the $\ell_1$ plane is injective and that a finite-dimensional normed space is injective only if its ball is a parallelotope \cite{Nachbin}. The corners of the box form an antipodal space, and for these a lemma of Goodman and Moulton \cite[Lemma 7.7]{GM}, which we know only as quoted in \cite{LMO}, says that the hull consists of the $1$-Lipschitz functions with $f(x)+f(\bar x)$ equal to the diameter. This is Theorem~\ref{box} for $n=2$ on the corners. The dimension is also known: Lang \cite[Examples 5.5 and 6.1]{Lang} shows that the hulls of $\{0,1\}^m$ and of $\mathbb Z^m$ with the $\ell_1$ metric have dimension $2^{m-1}$, and that the hull of $\ell_1^m$ is isometric to $\ell_\infty^{2^{m-1}}$. Since $2^{m-1}>m$ for $m\ge3$, the failure of splitting for two agents on these sets of types follows at once from his result and the translation above. So for two agents a reader of both fields could have answered the question quickly. We found no place where the connection is made. For three or more agents the condition is not about pairs, and we know of no such shortcut.
+
+\textbf{Search.} On 2 January 2027 we looked for an earlier answer with general web searches, the arXiv listing, and the public collections of machine-made solutions physics-commons (problem index), open-math-research (full text except one very large file), open-math-agents (file names and the site's search) and five smaller repositories. We found none. Citation services refused our requests, so the works citing \cite{BM} were not listed. The papers \cite{GM,Nachbin,Isbell,Dress} were not opened.
+
+\section{Limitations and open questions}
+
+The effect concerns the choice among upper guarantees only. Nobody is forced to use a non-splitting one, and Proposition~\ref{avg} shows a common case without an average gain. The model has additive utilities (except in Theorems~\ref{form}, \ref{two} and~\ref{box}), unlimited cash and truthful types. The worked example is made up, not taken from data. The authors' unpublished proof mentioned in \cite{BM} was not seen.
+
+The accompanying \texttt{verify.py} tests the statements on finite type sets with exact arithmetic where possible; it is not a substitute for the proofs.
+
+Open: (a) which other sums $\W_1+\W_2$ have only splitting tight guarantees when $n\ge3$; (b) for which sets of types that are not products, such as values with a fixed sum, splitting holds with three objects (Theorem~\ref{two} settles two objects); (c) the largest distance in Proposition~\ref{many}, which we only place between $\lfloor m/3\rfloor/4$ and $m/4$; (d) which laws of types make the best average guarantee a splitting one.
+
+\begin{thebibliography}{99}\small
+\bibitem{BM} A.~Bogomolnaia, H.~Moulin. Tight guarantees in the commons. arXiv:2406.14198v4, 2026. Version 1 (2024): Guaranteed shares of benefits and costs.
+\bibitem{BM2} A.~Bogomolnaia, H.~Moulin. Fair division with money and prices: bid \& sell versus divide \& choose. \emph{Theory and Decision}, 2025, doi:10.1007/s11238-025-10065-9.
+\bibitem{CE} G.~Carlier, I.~Ekeland. Matching for teams. \emph{Economic Theory} 42 (2010), 397--418.
+\bibitem{Dress} A.~Dress. Trees, tight extensions of metric spaces, and the cohomological dimension of certain groups. \emph{Advances in Mathematics} 53 (1984), 321--402.
+\bibitem{GM} O.~Goodman, V.~Moulton. On the tight span of an antipodal graph. \emph{Discrete Mathematics} 218 (2000), 73--96.
+\bibitem{Isbell} J.~Isbell. Six theorems about injective metric spaces. \emph{Commentarii Mathematici Helvetici} 39 (1964), 65--76.
+\bibitem{Lang} U.~Lang. Injective hulls of certain discrete metric spaces and groups. \emph{Journal of Topology and Analysis} 5 (2013), 297--331. arXiv:1107.5971.
+\bibitem{LMO} S.~Lim, F.~M\'emoli, Z.~Wan, Q.~Wang, L.~Zhou. Some results about the tight span of spheres. arXiv:2112.12646.
+\bibitem{Nachbin} L.~Nachbin. A theorem of the Hahn--Banach type for linear transformations. \emph{Transactions of the American Mathematical Society} 68 (1950), 28--46.
+\bibitem{Pass} B.~Pass. Multi-marginal optimal transport: theory and applications. arXiv:1406.0026.
+\end{thebibliography}
+\end{document}

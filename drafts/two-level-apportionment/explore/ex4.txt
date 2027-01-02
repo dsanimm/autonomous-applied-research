@@ -1,0 +1,10 @@
+D<=20 all feasible, 155 trees 0s
+D<=40 all feasible, 3396 trees 0s
+D<=60 all feasible, 18890 trees 3s
+D<=80 all feasible, 62470 trees 13s
+D<=100 all feasible, 156636 trees 37s
+D<=120 all feasible, 330555 trees 92s
+D<=140 all feasible, 620060 trees 201s
+D<=160 all feasible, 1067651 trees 404s
+D<=180 all feasible, 1722495 trees 722s
+D<=189 all feasible, 2099417 trees 921s

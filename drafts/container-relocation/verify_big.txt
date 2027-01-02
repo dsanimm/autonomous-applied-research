@@ -1,0 +1,16 @@
+S 2 N<= 16 optimal=leveling on 81 bays; Schur/Lip 64 D 128 ok
+S 3 N<= 16 optimal=leveling on 204 bays; Schur/Lip 436 D 1323 ok
+S 4 N<= 14 optimal=leveling on 241 bays; Schur/Lip 886 D 3720 ok
+S 3 N<= 12 proof-step inequalities 6435 ok
+S 4 N<= 9 proof-step inequalities 11088 ok
+S 5 N<= 45 bays 28560 Schur+Lip hold 231879
+   D also holds 80050 for N<= 24
+S 6 N<= 40 bays 32459 Schur+Lip hold 369482
+   D also holds 201150 for N<= 24
+S 7 N<= 36 bays 29865 Schur+Lip hold 441836
+   D also holds 411453 for N<= 24
+S 8 N<= 34 bays 29647 Schur+Lip hold 547527
+   D also holds 730688 for N<= 24
+S 10 N<= 32 bays 29800 Schur+Lip hold 785811
+S 12 N<= 30 bays 24064 Schur+Lip hold 822794
+labelled-model oracle with height limits: 128 bays ok

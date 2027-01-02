@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,textcomp}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb{P}}\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Real}{\operatorname{Re}}\newcommand{\Imag}{\operatorname{Im}}
+\title{Zero-error limits for systematic monetary-unit sampling\\ from a randomly ordered list}
+\author{AI generated, unconfirmed, no outside review}
+\date{2 January 2027}
+\emergencystretch=3em
+\begin{document}\maketitle
+
+\begin{abstract}
+Auditors often put a ledger in random order, select every $I$-th monetary unit from one random start, where $I$ is total book value divided by the sample size $n$, and, if no error is found, report with 95\% confidence that misstatement is at most $3.0$ intervals, the Poisson value. We show that random order does not justify this for every population. Let $f^*(n)$ be the smallest number of intervals that can be reported after zero errors with at least 95\% coverage for every population whose items are at most one interval. Then $0.64\sqrt n\le f^*(n)\le 28.3\sqrt n$, so the order is $\sqrt n$ and no constant works. The upper bound comes from an exact formula for the variance of the number of misstated items selected, and from the bound $42n$ for that variance; it says something only when $n>800$. In a constructed ledger of 60 equal grants and 312 small wrong claims, 3.12 intervals of misstatement are missed entirely with probability 0.47 instead of 0.04. In simulated skewed ledgers we saw no excess. Selecting one independent random unit in each interval, a known method, keeps the 3.0 limit valid. That two items can be jointly missed more often than independence suggests follows by substitution from a formula of Rao (1961) and is not claimed here.
+\end{abstract}
+
+\section{The question}
+Monetary-unit sampling selects ledger items with probability proportional to book value. The common way to do it is systematic: cumulate the book values, choose a random start in the first interval, and take the items that contain every $I$-th unit. If the list has a pattern, the method can fail badly, so guidance asks for a random order. The European Commission's guidance for audit authorities, for example, sets $I$ to total expenditure divided by $n$ and says ``Typically, the sample is selected from a randomised list of all items'' \cite[\S 6.3.5.3]{EC}; the evaluation then uses Poisson reliability factors.
+
+Does random order make the Poisson evaluation valid? Gill \cite{Gill} wrote in 1983 that it is ``often claimed'' that it does, that this is certainly true if each item has size 1, and that ``in general this claim has not yet been mathematically proven''. We consider the simplest evaluation, the one after a sample without errors.
+
+\paragraph{Setting.} There are $N$ items. Item $i$ has size $x_i$, its book value divided by $I$, with $0<x_i\le1$ and $\sum x_i=n$, an integer. (Larger items are audited in full in practice and removed first.) The items are laid end to end in uniformly random order on a circle of circumference $n$, and the items containing the points $u,u+1,\dots,u+n-1$ are selected, with $u$ uniform on $[0,1)$. Each item is selected at most once, with probability $x_i$. Let $A$ be a set of fully misstated items, $\lambda=\sum_{i\in A}x_i$ their total in intervals, and $K$ the number of them selected, so $\EE K=\lambda$. Every misstated item that is selected is recognised. For $0<\alpha<1$ let
+\[ f^*_\alpha(n)=\sup\{\lambda:\ \PP(K=0)>\alpha \text{ for some population of total } n \text{ and some set } A\text{ of total }\lambda\}.\]
+The report ``misstatement is at most $f$ intervals'' after a sample with no error has coverage at least $1-\alpha$ for all these populations if and only if $f\ge f_\alpha^*(n)$. We write $f^*=f^*_{0.05}$. The Poisson value is $-\ln 0.05=2.996$.
+
+\section{Results}
+\begin{theorem}\label{low} For all $n\ge2$ and $0<\alpha<1$,
+\[ f^*_\alpha(n)\ \ge\ \frac{1-\alpha}{1.478}\sqrt n ,\qquad\text{so } f^*(n)\ge0.64\sqrt n. \]
+If all items are at most $1/q$ of the interval, $q\ge1$ an integer, the same holds with $\sqrt{n/q}$ in place of $\sqrt n$.
+\end{theorem}
+\begin{theorem}\label{up} For every population and every $A$, $\Var K\le 42\,n$. Hence $\PP(K=0)\le 42n/(42n+\lambda^2)$ and
+\[ f^*_\alpha(n)\le\sqrt{42(1-\alpha)/\alpha}\;\sqrt n,\qquad\text{so } f^*(n)\le28.3\sqrt n. \]
+\end{theorem}
+The order $\sqrt n$ is therefore exact, but the constants are far apart. As $f^*(n)\le n$ trivially, the upper bound has content only for $n>800$. Section~\ref{num} gives numerical evidence that the truth is near the lower bound.
+
+\section{Small populations and one exact family}
+\paragraph{Two items.} Take sizes $0.9,0.9,0.1,0.1$ and $n=2$. In one third of the circular orders the small items are separated; they then occupy the same arc modulo 1, and both are missed with probability $0.9$. Otherwise they are adjacent and both are missed with probability $0.8$. So $\PP(\text{both missed})=5/6$, more than the product $0.81$ and the Poisson value $e^{-0.2}=0.819$.
+
+This is not new in substance. For $n=2$, $N=4$ Rao's thesis \cite[pp.~34--35, eqs.~3.22--3.24]{Rao} gives the joint selection probability $\pi_{ij}$ exactly; for the two large items it yields $\frac23\cdot0.8+\frac13\cdot0.9=0.8333$, and $\pi_{ij}-\pi_i\pi_j$ equals the excess of the joint miss probability over the product. Rao does not remark on the sign in that section; later he shows, for $n=2$ and large $N$, that $\pi_{ij}<\pi_i\pi_j$ to the order of his expansion. An example printed for another purpose in \cite[Prop.~B.1]{Correa}, with sizes $0.1,0.1,0.2,0.2,0.5,0.9$, also has such a pair: we compute $\pi_{ij}=0.46$ against $0.45$. With at most three items the product is never exceeded: for $n=1$, $1-\sum_Ax_i\le\prod_A(1-x_i)$; for $n=N$ nothing is missed; for $n=N-1$ exactly one item is missed.
+
+\begin{proposition}\label{exact} Let $L\ge1$ be an integer, and take $n$ correct items of size $L/(L+1)$ and $n$ misstated items of size $1/(L+1)$. Then
+\[\PP(K=0)=\frac{1}{(L+1)\binom{2n-1}{n}}\sum_{1\le j<(L+2)/2}\Bigl(4\cos^2\frac{\pi j}{L+2}\Bigr)^n .\]
+\end{proposition}
+\begin{proof}
+Put $e=1/(L+1)$ and start the circle at a correct item. The numbers $c_1,\dots,c_n$ of misstated items following the successive correct items are uniform over the $\binom{2n-1}{n}$ nonnegative vectors with sum $n$. The $j$-th correct item starts at $j-1+eS_j$ with $S_j=\sum_{i<j}(c_i-1)$. No misstated item is selected if and only if each of the $n$ correct items is selected. If the point in the first one is $v\in[0,1-e)$, item $j$ then contains $v+j-1$, so the condition is $0\le v-eS_j<1-e$ for all $j$. With $a=\lfloor v/e\rfloor$ this reads $a_j:=a-S_j\in\{0,\dots,L-1\}$. Here $a_{j+1}=a_j+1-c_j\le a_j+1$ and $a_{n+1}=a_1$, and every closed sequence of this kind arises from exactly one vector $c$. So the number of pairs $(a,c)$ is $\operatorname{tr}T^n$, where $T_{ab}=1$ if $b\le a+1$ and $0$ otherwise, $0\le a,b<L$, and each pair has weight $e/\binom{2n-1}{n}$.
+
+For eigenvalues $z\ne0$ of $T$, $zw_a=\sum_{b\le a+1}w_b$. Setting $w_{-2}=0$, $w_{-1}=w_0/z$ and $w_L=0$ and subtracting neighbouring rows, this becomes $w_{a+1}=z(w_a-w_{a-1})$ for $-1\le a<L$. With $z=4\cos^2t$ the solution is proportional to $z^{(a+2)/2}\sin((a+2)t)$, and $w_L=0$ gives $t=\pi j/(L+2)$. Normalising $w_0=1$, expansion of $\det(zI-T)$ gives $w_L=z^{(L-1)/2}U_{L+1}(\sqrt z/2)$, whose nonzero roots are these values for $1\le j<(L+2)/2$, each simple.
+\end{proof}
+With $L=9$, $n=31$ (items of 900 and 100, interval 1,000) we get $\lambda=3.1$ and $\PP(K=0)=0.1527$, while $e^{-3.1}=0.045$.
+
+\section{Proof of Theorem \ref{low}}
+Let $0<\lambda<n$, let $M=qn$ correct items have size $s=(n-\lambda)/M=\frac1q-\frac{\lambda}{M}$, and $m\ge q\lambda$ misstated items have size $\lambda/m$. All sizes are at most $1/q$. Generate the order by giving the items independent uniform times in $[0,1]$; $F$ and $G$ are the empirical distribution functions of the misstated and the correct times.
+
+A point of a misstated item that is preceded by $b$ misstated and $a$ correct items has position, for some $0\le y<1$,
+\[ (b+y)\frac{\lambda}{m}+as=\frac aq+\lambda\Bigl(\frac{b+y}{m}-\frac aM\Bigr). \]
+At the time of that item $F$ jumps from $b/m$ to $(b+1)/m$ while $G=a/M$, so the bracket lies between $\inf(F-G)$ and $\sup(F-G)$. Modulo 1, $a/q$ takes at most $q$ values. So modulo 1 all misstated items lie in $q$ intervals of length $\lambda R$, $R=\sup(F-G)-\inf(F-G)$. Given the order, $\PP(K=0)$ is the uncovered length, hence
+\begin{equation}\label{R} \PP(K=0)\ge\EE(1-q\lambda R)^+ . \end{equation}
+Moreover $R\le V_M+V'_m$, where $V_k=\sup_t(G(t)-t)+\sup_t(t-G(t))$ is Kuiper's statistic of $k$ uniform points and $V'_m$ that of the misstated times. Massart's inequality \cite{Massart}, $\PP(\sqrt k\,D>z)\le e^{-2z^2}$ for $z\ge z_0=\sqrt{\ln2/2}$, holds for each one-sided supremum $D$, so
+\[\sqrt k\,\EE D\le z_0+\int_{z_0}^\infty e^{-2z^2}dz=z_0+\sqrt{\pi/8}\,\operatorname{erfc}(\sqrt{\ln 2})<0.739 ,\qquad \EE V_k\le 1.478/\sqrt k .\]
+Therefore $\PP(K=0)\ge1-1.478\,q\lambda\,(1/\sqrt{qn}+1/\sqrt m)$. If $\lambda<(1-\alpha)\sqrt{n/q}/1.478$, this exceeds $\alpha$ for large $m$ (and $\lambda<n$). \qed
+
+\begin{remark}\label{sharp} For $q=1$, letting $m\to\infty$ in \eqref{R} gives $f^*_\alpha(n)\ge c_n$, where $c_n$ solves $\EE(1-c_nV_n)^+=\alpha$. Since $\sqrt n\,V_n$ converges to Kuiper's law, $\liminf f_\alpha^*(n)/\sqrt n\ge c$ with $\EE(1-cV)^+=\alpha$; numerically $c=0.875$ for $\alpha=0.05$ and $c=0.775$ for $\alpha=0.10$. Simulated values of $c_n$ for $\alpha=0.05$ are $3.03,\,5.07,\,7.06,\,9.04$ for $n=10,30,60,100$. So already at $n=10$ the factor 3.0 fails, by a narrow margin.
+\end{remark}
+
+\section{An exact variance formula}
+For an integer $h\ge1$ put $z_l=e^{2\pi ihx_l}-1$ and, for a set $B$ of items, $\Phi_B(w)=\prod_{l\in B}(1+wz_l)$. Let $G$ now denote the complement of $A$.
+\begin{proposition}\label{var}
+$\displaystyle \Var K=\sum_{h\ge1}\frac{I_h}{2\pi^2h^2},\qquad I_h=\int_0^1\Phi_A'(w)\,\Phi_G'(w)\,dw .$
+\end{proposition}
+\begin{proof}
+Fix the order and let item $i$ occupy $[s_i,s_i+x_i)$. As a function of $u$, $K$ has Fourier coefficients $\int_A e^{-2\pi iht}dt$ over the arcs of $A$, of squared modulus $|\sum_Az_ie^{2\pi ihs_i}|^2/(4\pi^2h^2)$. Given the order the mean of $K$ over $u$ is $\lambda$, so by Parseval $\Var K=\sum_{h\ge1}\EE|\sum_Az_ie^{2\pi ihs_i}|^2/(2\pi^2h^2)$. It remains to show that the expectation is $I_h$.
+
+Give the items independent uniform times on a circle of length 1. For $i\ne j$ let $w$ be the time from $i$ to $j$ in the positive direction. It is uniform, and given $w$ each other item lies between them independently with probability $w$. Since $s_j-s_i$ is $x_i$ plus the sizes between, and $\bar z_i(1+z_i)=-z_i$ because $|1+z_i|=1$,
+\[\EE\,\bar z_iz_je^{2\pi ih(s_j-s_i)}=-z_iz_j\int_0^1\prod_{l\ne i,j}(1+wz_l)\,dw .\]
+Summing over ordered pairs in $A$ gives $-\int_0^1\Phi_A''\Phi_G=-[\Phi_A'\Phi_G]_0^1+I_h$. Now $\Phi_A(1)\Phi_G(1)=e^{2\pi ihn}=1$ and $z/(1+z)=-\bar z$, so $[\Phi_A'\Phi_G]_0^1=-\sum_A\bar z_i-\sum_Az_i=\sum_A|z_i|^2$. This cancels the diagonal terms $\sum_A|z_i|^2$.
+\end{proof}
+
+\section{Proof of Theorem \ref{up}}
+Put $s_l=|\sin\pi hx_l|$, so $|z_l|=2s_l$, $S=\sum_ls_l^2$, and $N_h=\#\{l:x_l>1/(4h)\}$.
+\begin{lemma}\label{key} $|I_h|\le 89\,S+58\,N_h$.\end{lemma}
+\begin{proof}
+\emph{Preliminaries.} For $0\le w\le1$, $|1+wz_l|^2=1-4w(1-w)s_l^2\le1$. If at most two factors are removed from $\prod_l(1+wz_l)$, the integral over $w$ of the modulus is at most 1 and, if $S\ge4$, at most $2\int_0^{1/2}e^{-w(S-2)}dw\le2/(S-2)\le4/S$. So it is at most $\mu:=\min(1,4/S)$.
+
+Let $D$ be the set of items with $x_l\le1/(4h)$ and $B$ the other $N_h$ items. Write $X_A=\sum_{A\cap D}s_l$, $X_G=\sum_{G\cap D}s_l$, $X=X_A+X_G$, $S_A,S_G$ for the same sums of $s_l^2$, $S_D=S_A+S_G\le S$, and $Z=\sum_B|z_l|$. By Cauchy--Schwarz $Z^2\le4N_hS$, so $Z^2\mu\le16N_h$ and $Z\le N_h+S$.
+
+\emph{Case $X<Z$ or $X=0$.} Here $|I_h|\le(\sum_A|z_l|)(\sum_G|z_l|)\mu\le\frac14(2X+Z)^2\mu\le\frac94Z^2\mu\le36N_h$.
+
+\emph{Case $X\ge Z$, $X>0$.} For $l\in D$ we have $s_l\le1/\sqrt2$, so $|1+wz_l|^2\ge\frac12$ and $\Imag z_l=\sin2\pi hx_l\ge\sqrt2\,s_l>0$. Let
+\[ \ell_A=\sum_{A\cap D}\frac{z_l}{1+wz_l},\qquad \ell_G=\sum_{G\cap D}\frac{z_l}{1+wz_l},\qquad \ell=\ell_A+\ell_G,\qquad p=\Phi_D .\]
+Then $p'=\ell p$. Since $\Imag\frac{z}{1+wz}=\frac{\Imag z}{|1+wz|^2}\ge\Imag z$, we have $|\ell|\ge\sqrt2X$, while $|\ell_A|\le2\sqrt2X_A$ and $|\ell_A'|\le8S_A$, similarly for $G$. So
+\[ \Bigl|\frac{\ell_A}\ell\Bigr|\le\frac{2X_A}{X},\quad \Bigl|\frac{\ell_G}\ell\Bigr|\le\frac{2X_G}{X},\quad \Bigl|\bigl(\tfrac{\ell_A}{\ell}\bigr)'\Bigr|+\Bigl|\bigl(\tfrac{\ell_G}{\ell}\bigr)'\Bigr|\le\frac{8S_D+16S_D}{\sqrt2X}\le\frac{17S}{X}. \]
+Let $H=\ell_A\ell_G/\ell$. Then $|H/\ell|\le1$, $|(H/\ell)'|\le34S/X$, and $|H'|\le16S_A+16S_G+8S_D=24S_D$. Split $\Phi_A'\Phi_G'$ into four terms by differentiating the $D$ or the $B$ factors of each.
+
+(i) \emph{Both derivatives on $D$:} $\int p\,\ell_A\ell_G\Phi_B=\int p'H\Phi_B=[pH\Phi_B]_0^1-\int pH'\Phi_B-\int pH\Phi_B'$. At both ends $p\Phi_B=1$, and $H(1)=-\overline{H(0)}$ because $z/(1+z)=-\bar z$; so the bracket is $-2\Real H(0)$. If $\zeta_A=\ell_A(0)$, $\zeta_G=\ell_G(0)$ are nonzero (otherwise $H=0$), then $1/H(0)=1/\zeta_A+1/\zeta_G$ and $\Real\zeta_A=-2S_A$, so $|\Real H(0)|\le(2S_A|\zeta_G|^2+2S_G|\zeta_A|^2)/|\zeta_A+\zeta_G|^2\le4S_D$, using $|\zeta_G|\le2X$ and $|\zeta_A+\zeta_G|\ge\sqrt2X$. The second integral is at most $24S_D$. The third is $\int p'(H/\ell)\Phi_B'$; integrating by parts, and using $|\Phi_B'|\le Z$ and $\int|p\Phi_B''|\le Z^2\mu$, it is at most $2Z+34SZ/X+Z^2\mu\le2Z+34S+Z^2\mu$. Total: $66S+2Z+Z^2\mu$.
+
+(ii), (iii) \emph{One derivative on $D$ and one on $B$:} for instance $\int p'(\ell_A/\ell)\,\Phi_{A\cap B}\Phi_{G\cap B}'$. Integrate by parts in the same way. The derivative of $\Phi_{A\cap B}\Phi'_{G\cap B}$ consists of products with two factors removed and total weight at most $Z^2$. The two terms together are at most $4Z+17S+2Z^2\mu$.
+
+(iv) \emph{Both derivatives on $B$:} at most $\frac14Z^2\mu$.
+
+The sum is at most $83S+6Z+\frac{13}4Z^2\mu\le89S+58N_h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{up}]
+Since $\sum_{h\ge1}\sin^2(\pi hx)/h^2=\frac{\pi^2}{2}x(1-x)$, we get $\sum_hS/(2\pi^2h^2)=\frac14\sum_lx_l(1-x_l)\le n/4$. Next, $y\sum_{h>y}h^{-2}\le\pi^2/6$ for $y>0$: for $y<1$ this is clear, and for $k\le y<k+1$, $k\ge1$, the left side is at most $(k+1)/(k+\frac12)\le\frac43$. With $y=1/(4x_l)$, $\sum_hN_h/(2\pi^2h^2)\le\sum_l\frac{1}{2\pi^2}\cdot\frac{\pi^2}6\cdot4x_l=n/3$. By Proposition \ref{var} and Lemma \ref{key}, $\Var K\le(\frac{89}4+\frac{58}3)n<42n$. Cantelli's inequality gives $\PP(K=0)=\PP(K-\lambda\le-\lambda)\le\Var K/(\Var K+\lambda^2)$. This is at most $\alpha$ once $\lambda^2\ge42n(1-\alpha)/\alpha$, and $19\cdot42=798<28.3^2$.
+\end{proof}
+
+\section{What to do instead, and the size of the effect}\label{num}
+\paragraph{Remedy (known).} Draw one independent uniform point in each interval (cell sampling; Leslie, Teitlebaum and Anderson, as described in \cite{Gill,Horgan}). If $c_k$ is the misstated length in interval $k$, the chance of no error is $\prod(1-c_k)\le(1-\lambda/n)^n\le e^{-\lambda}$ for every order, so 3.0 intervals is valid. Gill \cite{Gill} treats samples with errors. The cost is that one item can be hit twice, so slightly fewer items may be audited. Writers of sampling software and guidance that combine a randomised list, one random start and Poisson factors would change one line: the random offset is redrawn in each interval.
+
+\paragraph{Worked example.} A programme pays 60 grants of \texteuro 9,480 and 312 flat claims of \texteuro 100, in total \texteuro 600,000. The sample size is 60 and the interval \texteuro 10,000. All claims are wrong: \texteuro 31,200, or 5.2\% of the total. After a clean sample the auditor reports at most \texteuro 30,000 (5\%) with 95\% confidence. Table \ref{t} shows how often the sample is clean. (An auditor who noticed the two kinds of payment would sample them separately and avoid the problem.)
+
+\begin{table}[ht]\centering
+\begin{tabular}{lcc}\hline
+Correct items, with 312 wrong claims (3.12 intervals) & one start & one point per interval\\\hline
+60 equal grants & 0.474 & 0.038\\
+120 equal grants & 0.262 & 0.038\\
+120 grants, standard deviation 5\% of the mean & 0.142 & 0.039\\
+120 grants, standard deviation 10\% & 0.071 & 0.038\\
+120 grants, standard deviation 20\% & 0.041 & 0.038\\
+3,000 lognormal items, smallest \texteuro 31,200 wrong & 0.041 & 0.040\\
+3,000 lognormal items, random \texteuro 31,200 wrong & 0.039 & 0.038\\\hline
+\end{tabular}
+\caption{Simulated probability of a sample without errors; the Poisson value is $e^{-3.12}=0.044$. One ledger per row; 40,000 draws (20,000 in the last two rows), standard error at most 0.0025, and 0.0015 or less for values below 0.05. In the last two rows the whole ledger is lognormal, standard deviation of the logarithm 1, and all sizes are below the interval. These rows were chosen after the theory was known.}\label{t}
+\end{table}
+
+So the ordinary skewed ledger shows no excess, and the harm needs many nearly equal correct amounts, close to a whole number per interval, together with many small wrong ones. The worst case grows with $n$: for misstatement of 3.0 intervals the lower-bound family gives about $0.53$ at $n=60$ and $0.63$ at $n=100$.
+
+\paragraph{The constant.} Proposition \ref{var} can be evaluated numerically. In the families we tried (equal correct and equal misstated items, and random populations) $\Var K/n$ was at most $0.37$ for the sizes tried, but this is not a general bound. With $n=400$ equal correct items, $\lambda=13.2$ and $160{,}000$ equal misstated items the formula gives $0.384$, and a heuristic calculation with the local time of a Brownian bridge gives the limit $0.396$ for this family at $\lambda\approx0.66\sqrt n$. If $0.40$ were a general bound, Cantelli's inequality would give $f^*(n)\le2.8\sqrt n$. We have no proof.
+
+\section{Related work}
+\textbf{Gill (1983)} \cite{Gill} states the question as unproven and proves validity of one point per interval. We read his section on selection methods.
+\textbf{Rao (1961)} \cite{Rao} has exact $\pi_{ij}$ for this design for $n=2$ and $N=3,4,5$, and approximations for large $N$; it contains the two-item effect implicitly, but nothing on sets of more than two items or on audit limits. Hartley and Rao (1962) \cite{HR} published this theory; we could not open that article.
+\textbf{Connor (1966)} \cite{Connor}, which we know through \textbf{Gray (1972)} \cite{Gray}, gives an algorithm for general $n$ and $N$. Gray's two tables contain no pair above the product and he does not discuss the sign.
+\textbf{Knottnerus (2011)} \cite{Kn} shows that standard approximations of $\pi_{ij}$ can fail when $n$ is of the order of $N$, the regime of our examples; he studies variances of totals, not the chance of missing a set.
+\textbf{Gerber, Chopin and Whiteley (2019)} \cite{GCW} note that systematic resampling in a fixed order is not negatively associated. \textbf{Correa et al.} \cite{Correa} show that systematic rounding in random order violates a monotonicity property. Neither treats the probability of missing a set.
+\textbf{Hoogduin et al. (2015)} \cite{Ho} report by simulation that systematic selection in monetary-unit sampling gives material error in risk assessments at a nontrivial rate, and advise against it. We read only the abstract and do not know whether the order was random. \textbf{Jenne (1982)}, according to Horgan \cite{Horgan}, shows extreme samples when errors recur at multiples of the interval, which is a matter of fixed patterns.
+
+\textbf{Van Berkel and Vondenhoff (2026)} \cite{vB} give new exact and approximate formulas for $\pi_{ij}$ in exactly this design, for all $n$ and $N$. The exact formula is a sum over the subsets of the other $N-2$ items, so the two-item effect follows from it by substitution, as it does from Rao's; they do not remark on the sign of $\pi_{ij}-\pi_i\pi_j$, and the one exact matrix they print (sizes $1,\dots,8$, $n=2$) has no pair above the product. Inserted in $\Var K=\sum_{i\in A}\pi_i(1-\pi_i)+\sum_{i\ne j\in A}(\pi_{ij}-\pi_i\pi_j)$ it also gives $\Var K$ exactly, but the form in Proposition \ref{var}, a bound of order $n$, the chance of missing a set and audit limits do not occur there.
+
+\textbf{Not read.} We did not read Hartley and Rao (1962), Connor (1966), Hidiroglou and Gray (1980), Brewer and Hanif (1983), or Till\'e (2006). Keyword searches of the files of four public collections of machine-made solutions (physics-commons, open-math-research, open-math-swarm, argus-mathematics) found no match; a fifth (open-math-agents) was checked only through its front page.
+
+\section{Limitations and open questions}
+\begin{itemize}\itemsep2pt
+\item Only samples without errors and fully wrong items are treated. By the same inequality $K+28.3\sqrt n$ is a valid 95\% limit for the total size of fully misstated items, for any $K$, but it is far too wide to use.
+\item The interval must equal total book value divided by $n$. With another interval the number of points is random and the theorems do not apply as stated; sizes $0.9,0.1,0.1$ already exceed the product.
+\item The examples are constructed and the ledgers simulated. How often real ledgers come near the bad case is unknown.
+\item Open: the limit of $f^*(n)/\sqrt n$; whether it equals the value $0.875$ of Remark \ref{sharp}; the best constant in $\Var K\le Cn$.
+\item Open: a simple condition on the book values under which the Poisson limit holds for one random start.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{Connor} W. S. Connor, An exact formula for the probability that two specified sampling units will occur in a sample drawn with unequal probabilities and without replacement, \emph{J. Amer. Statist. Assoc.} 61 (1966) 384--390. (Not read.)
+\bibitem{Correa} J. Correa, P. G\"olz, U. Schmidt-Kraepelin, J. Tucker-Foltz, V. Verdugo, Monotone randomized apportionment, arXiv:2405.03687.
+\bibitem{EC} European Commission, \emph{Guidance on sampling methods for audit authorities}, EGESIF 16-0014-01, 20 January 2017.
+\bibitem{GCW} M. Gerber, N. Chopin, N. Whiteley, Negative association, ordering and convergence of resampling methods, \emph{Ann. Statist.} 47 (2019) 2236--2260.
+\bibitem{Gill} R. D. Gill, The sieve method as an alternative to dollar-unit sampling: the mathematical background, report SN 12/83, CWI Amsterdam, 1983. \texttt{https://ir.cwi.nl/pub/6578}
+\bibitem{Gray} G. B. Gray, Joint probabilities of selection of units in systematic samples, \emph{Proc. Amer. Statist. Assoc.} (1972) 271--276.
+\bibitem{HR} H. O. Hartley, J. N. K. Rao, Sampling with unequal probabilities and without replacement, \emph{Ann. Math. Statist.} 33 (1962) 350--374. (Not read.)
+\bibitem{Ho} L. A. Hoogduin, T. W. Hall, J. J. Tsay, B. J. Pierce, Does systematic selection lead to unreliable risk assessments in monetary-unit sampling applications?, \emph{Auditing} 34(4) (2015) 85--107. (Abstract only.)
+\bibitem{Horgan} J. M. Horgan, A comparison of Lahiri and sieve sampling with traditional MUS methods, \emph{Irish Accounting Review} 5(1) (1998) 57--82.
+\bibitem{Kn} P. Knottnerus, On second-order inclusion probabilities and variances among large randomized PPS samples, Discussion paper 201127, Statistics Netherlands, 2011.
+\bibitem{Massart} P. Massart, The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality, \emph{Ann. Probab.} 18 (1990) 1269--1283. (Quoted from memory.)
+\bibitem{Rao} J. N. K. Rao, \emph{Sampling procedures involving unequal probability selection}, PhD thesis, Iowa State University, 1961. doi:10.31274/rtd-180814-2513
+\bibitem{vB} K. van Berkel, E. Vondenhoff, Exact and approximation formulas for second-order inclusion probabilities in randomized systematic sampling with unequal probabilities and without replacement, \emph{Survey Methodology} 52(1) (2026) 235--258.
+\end{thebibliography}
+\end{document}
