@@ -1,4 +1,5 @@
-"""Independent check of the corrected claim b (claim.md): enumerates every KKT point of small instances in storage/release space.
+"""Independent check of the corrected claim b (README.md): searches the active sets of small instances for KKT points in storage/release space.
+Floating point with tolerances; where a whole segment is stationary it may find one point of it or none.
 No code of verify.py is used. Model N: no spill. Model S: free spill."""
 import os
 for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'

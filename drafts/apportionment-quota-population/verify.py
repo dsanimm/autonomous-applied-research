@@ -174,7 +174,8 @@ def chain1(h):
     gap=lambda X:5*(h-6)+10*(h-8)*(1+X)-6*(h-5)*(1+2*X)
     return all(side) and gap(0)>0 and gap(1)>0
 def lp4(h,zero,cap):
-    """independent of the chain: LP over ALL inequalities of Lemmas 2 and 3 in the limit. True = infeasible.
+    """independent of the chain, numerical check only: LP over all inequalities of Lemma 3 in the limit. True = infeasible.
+    Also uses (L) with c_j=0 or c_k=0: that state then gets population 1 and is only asked for zero seats, so its term vanishes.
     zero: states whose lowest threshold has limit 0; cap: number of states with lowest threshold <= 1"""
     A=[];B=[];I=lambda j,a:j*h+a
     for i in range(3):

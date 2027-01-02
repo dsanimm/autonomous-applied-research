@@ -145,7 +145,7 @@ So E(S) = T(1,N-1) takes O(N^2) arithmetic operations.
 
 ## Theorem 3 (fixed lists)
 
-In the generalized pairwise testing algorithm (GPTA) as defined by Malinovsky (2020) the units stand in a list; the first two are tested, the better one leads, and a surviving unit goes back to the front of the list. Assume strict conditions and distinct q_i. If N <= 6, some list makes the GPTA an optimal nested procedure. If N >= 7, none does. (That the GPTA with the best list can fail, at one instance with seven units and two different probabilities, was already known; see notes.md.)
+In the generalized pairwise testing algorithm (GPTA) as defined by Malinovsky (2020) the units stand in a list; the first two are tested, the better one leads, and a surviving unit goes back to the front of the list. Assume strict conditions and distinct q_i. If N <= 6, some list makes the GPTA an optimal nested procedure. If N >= 7, none does. (That the GPTA with the best list can fail, at one instance with seven units and two different probabilities, was already known: Zenodo 24582031, November 2026.)
 
 *Proof.* All test results have positive probability, so a list is optimal iff each pair it reaches is an optimal first pair for the units then left, as described in Theorem 2(b).
 

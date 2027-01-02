@@ -1,8 +1,9 @@
 """Explicit rule: hold the worst unit; lead with the best, partner = second worst. O(N^2)."""
 def rule_cost(q):
     """q any order. State = sorted units i..j (inclusive) plus the worst unit z."""
-    q=sorted(q,reverse=True); n=len(q); one=q[0]/q[0]
-    if n==0: return 0*one
+    q=sorted(q,reverse=True); n=len(q)
+    if n==0: return 0
+    one=q[0]/q[0]
     z=q[-1]; m=n-1
     # T[i][j]: units i..j-1 plus z
     T=[[None]*(m+1) for _ in range(m+2)]

@@ -15,13 +15,13 @@
 \begin{document}\maketitle
 
 \begin{abstract}
-\noindent We consider networks of equilibrium stages, mixers, splitters, heaters and coolers, with arbitrary connections and recycles, that separate one feed into its pure components. Relative volatilities are constant and the same everywhere, and the enthalpies of boiling liquid and of saturated vapour are linear in composition. We prove that the total heat input is at least the highest peak of the feed's $V_{\min}$ diagram minus the heat content of the feed, and that finite networks with nearly pure products come arbitrarily close to this value. The feed may be subcooled, boiling, two-phase, saturated or superheated. The value is the one Halvorsen and Skogestad derived for the generalised Petlyuk arrangement. They conjectured in 2003 that no other arrangement needs less. A 2021 paper still describes the case of four or more components as open, in a version for standard column configurations that also allows some internal heat exchange. The lower bound also covers several feeds and impure products. All heat put in is counted. Heat passed between streams inside the network can reduce the external demand below the bound, except when no component of the condensing stream is lighter than any component of the boiling stream. The proof uses one convex function of a stream. We have not been able to open several earlier papers, which are listed.
+\noindent We consider networks of equilibrium stages, mixers, splitters, heaters and coolers, with arbitrary connections and recycles, that separate one feed into its pure components. Relative volatilities are constant, distinct and the same everywhere, and the enthalpies of boiling liquid and of saturated vapour are linear in composition, with a positive latent heat for every component. We prove that for pure products the total heat input is at least the highest peak of the feed's $V_{\min}$ diagram minus the heat content of the feed, and that finite networks with nearly pure products come arbitrarily close to this value. The feed may be subcooled, boiling, two-phase, saturated or superheated. The value is the one Halvorsen and Skogestad derived for the generalised Petlyuk arrangement. They conjectured in 2003 that no other arrangement needs less. A 2021 paper still describes the case of four or more components as open, in a version for standard column configurations that also allows some internal heat exchange. The lower bound also covers several feeds, and impure products after a correction for the misplaced flows. All heat put in is counted. Heat passed between streams inside the network can reduce the external demand below the bound, except when no component of the condensing stream is lighter than any component of the boiling stream and both streams stay between boiling liquid and saturated vapour. The proof uses one convex function of a stream. We have not been able to open several earlier papers, which are listed.
 \end{abstract}
 
 \section{The question}
 Distillation columns can be joined in very many ways. For five components there are thousands of standard configurations \cite{nallasivam}. A designer who wants low heat use needs to know how far a given scheme is from the best possible one. Halvorsen and Skogestad \cite{hs3} found the minimum boil-up of the fully coupled (generalised Petlyuk) arrangement: it is set by the single hardest split between neighbouring components, the highest peak of the $V_{\min}$ diagram. They then wrote that this arrangement needs the least vaporisation of all arrangements without internal heat exchange. Halvorsen's thesis \cite{thesis} says of this: ``We have not presented a complete proof, so the above conclusion is a conjecture.''
 
-We prove the statement for every network, not only for a list of column configurations, and show that the value is the exact infimum over finite networks.
+We prove the statement for every network, not only for a list of column configurations, and show that the value is the exact infimum over finite networks as the product impurities tend to zero.
 
 \section{Model}
 There are $n\ge2$ components with constants $\alpha_1>\dots>\alpha_n>0$. A \emph{stream} is a pair $(w,h)$: $w\in\mathbb R^n_{\ge0}$ holds the component flows, $|w|=\sum_i w_i$, and $h$ is the heat content measured from boiling liquid, in units of the latent heat. Boiling liquid has $h=0$, saturated vapour $h=|w|$, a two-phase stream $0<h<|w|$, a subcooled liquid $h<0$ and a superheated vapour $h>|w|$. A network is a finite set of the following units at steady state, connected in any way.
@@ -33,7 +33,7 @@ There are $n\ge2$ components with constants $\alpha_1>\dots>\alpha_n>0$. A \emph
 Let $B$ be the sum of $Q$ over all heaters and $C$ that over all coolers. If all streams are saturated, a stage conserves liquid and vapour totals separately, which is the usual constant molar flow model, and $B$ is the total vaporisation. Reboilers, condensers, flashes, side draws and liquid-only or two-way couplings are all included. So is a stage with one vapour efficiency $E$ for all components: a fraction $1-E$ of the vapour bypasses an equilibrium stage.
 
 \begin{remark}[Unequal latent heats]
-Suppose boiling liquid has enthalpy $\sum_i a_iw_i$ and saturated vapour $\sum_i(a_i+\lambda_i)w_i$. Measure component $i$ in units of its latent heat, $\hat w_i=\lambda_iw_i$, and put $h=\text{enthalpy}-\sum_i a_iw_i$. Then saturated vapour has $h=|\hat w|$, and equilibrium reads $\hat y_i\propto\alpha_i\hat x_i$ with the same $\alpha_i$. Everything below then holds with $\hat w$ in place of $w$. The constant molar flow assumption is therefore not needed; this scaling is classical.
+Suppose boiling liquid has enthalpy $\sum_i a_iw_i$ and saturated vapour $\sum_i(a_i+\lambda_i)w_i$, with all $\lambda_i>0$. Measure component $i$ in units of its latent heat, $\hat w_i=\lambda_iw_i$, and put $h=\text{enthalpy}-\sum_i a_iw_i$. Then saturated vapour has $h=|\hat w|$, and equilibrium reads $\hat y_i\propto\alpha_i\hat x_i$ with the same $\alpha_i$. Everything below then holds with $\hat w$ in place of $w$. The constant molar flow assumption is therefore not needed; this scaling is classical.
 \end{remark}
 
 \section{One function of a stream}
@@ -66,7 +66,7 @@ Let the feed be $(f,\hF)$ with all $f_i>0$ and any $\hF$. On $(\alpha_{j+1},\alp
 $V_1,\dots,V_{n-1}$ are the peaks of the $V_{\min}$ diagram \cite{hs3}, as top vapour flows.
 
 \begin{theorem}[Lower bound]\label{thm:lower}
-Let every product have $h\ge0$.\\
+Let every product have $h\ge0$ (no product leaves as a subcooled liquid).\\
 (i) If every product is a pure component, then $B\ge M-\hF$.\\
 (ii) More generally, fix $j$ and assign each product to the light or the heavy side of split $j$. Let $\delta_i$ be the flow of component $i$ that leaves on the wrong side. Then, with $k_i=\alpha_i/(\alpha_i-\theta_j)$,
 \begin{equation}\label{eq:impure} B\ \ge\ V_j-\hF-\sum_{i\le j}k_i\delta_i-\sum_{i>j}|k_i|\delta_i . \end{equation}
@@ -77,7 +77,7 @@ Use Theorem~\ref{thm:general} at $\theta=\theta_j$. By definition $k\cdot f=\hF$
 
 With all $\delta_i=0$, part (ii) also covers products that are groups of neighbouring components: the bound is then the largest $V_j-\hF$ over the splits $j$ that no product straddles. A finite network cannot make exactly pure products from a feed that contains every component. Part (ii) is the form for real products, and it tends to (i) as the $\delta_i$ tend to 0.
 
-If the feed arrives as separate liquid and vapour streams in equilibrium with each other, each has $\Phi=0$ at $\theta_j$ (the two values share a sign and add to 0), so nothing changes. If the two are not in equilibrium, the feed is already partly separated, and Theorem~\ref{thm:general} gives a smaller bound.
+Suppose the feed arrives as separate streams $(w_s,h_s)$ that add up to $(f,\hF)$. The same proof then gives $B\ge V_j-\hF-\sum_s\Phi(w_s,h_s)$ at $\theta_j$, which is weaker or equal. The numbers $k\cdot w_s-h_s$ add to $k\cdot f-\hF=0$, so the loss is strictly positive exactly when some of them is positive, and it vanishes exactly when all of them are 0. For a liquid and a vapour in equilibrium with each other the two numbers share a sign, so both are 0 and nothing changes. Equilibrium is sufficient for this but not necessary. Take $\alpha=(4,2,1)$, a boiling liquid of flow $0.1$ and composition $(1/9,0,8/9)$, and a saturated vapour of flow 1 and composition $(1/2,1/2,0)$. They are not in equilibrium. Still, $\theta_1=3$, $k=(4,-2,-1/2)$, both numbers are 0, and the bound keeps its full value $V_1-\hF=47/45$, which is the larger of the two peaks (the other gives $0.827$).
 
 \begin{corollary}[What costs extra]\label{cor:loss}
 Let all products be pure boiling liquids and let $V_{j^*}=M$. Each cooler that condenses $Q$ of pure saturated vapour $i>j^*$, and each heater that boils $Q$ of pure liquid $i\le j^*$, raises the lower bound by its full duty $Q$.
@@ -95,7 +95,7 @@ It is enough that $\Phi(s)+\Phi(t)$ does not increase when $Q$ passes from $s$ t
 
 \section{The bound is the infimum over finite networks}
 \begin{theorem}[Sharpness]\label{thm:sharp}
-For every feed $(f,\hF)$ with all $f_i>0$ and every $\delta>0$ there is a finite network whose $n$ products are liquids of purity at least $1-\delta$, with $B\le M-\hF+\delta$. Hence $M-\hF$ is exactly the least heat input in the limit of pure products.
+For every feed $(f,\hF)$ with all $f_i>0$ and every $\delta>0$ there is a finite network whose $n$ products are boiling liquids of purity at least $1-\delta$, with $B\le M-\hF+\delta$. Hence, among networks whose products leave with $h\ge0$, the infimum of the heat input tends to exactly $M-\hF$ as all product impurities tend to zero.
 \end{theorem}
 The second sentence follows from the first and \eqref{eq:impure}. The proof of the first has four steps.
 
@@ -144,7 +144,7 @@ Keep $N$ and let $V\to\infty$. Passing streams differ in composition by $O(1/V)$
 \end{proof}
 
 \section{What it changes: examples}
-\paragraph{Agreement with published optima.} Table~\ref{tab} compares $M-\hF$ with fully coupled optima obtained by others. Small differences come from volatilities printed to three digits: for the aromatics, reading 1.17 as 1.165 or 1.175 moves the bound from 256 to 246~kmol/h.
+\paragraph{Agreement with published optima.} Table~\ref{tab} compares $M-\hF$ with fully coupled optima obtained by others. The small differences are consistent with volatilities printed to three digits, though we have not shown that rounding is their only cause: for the aromatics, reading 1.17 as 1.165 or 1.175 moves the bound from 256 to 246~kmol/h.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{llrr}\hline
@@ -157,7 +157,7 @@ Crude oil, $\hF=43.9$ \cite{gooty} & 45.3, 14.4, 4.7, 2, 1 & 69.96 & 69.96\\\hli
 \caption{Least vaporisation in kmol/h. The published values are for the fully coupled configuration.}\label{tab}
 \end{table}
 
-\paragraph{A design decision.} For the aromatics feed, the best sequence of simple columns (one condenser and one reboiler each) needs 346 kmol/h. With the components' own latent heats (30.7, 33.2, 35.7 and 36.2 MJ/kmol) this is 3.29~MW, against a bound of 2.42~MW. A direct sequence with two thermal couplings needs 284 kmol/h \cite{mathew}. The bound now says that no further rearrangement of stages, however complex, can save more than about 13\,\% of that (the source gives 284 and 248 for the same volatilities; the printed three digits give 287 and 251). An engineer who needs more must leave the class: exchange heat between unordered streams, use several pressures, or add a heat pump. The same source shows the first: letting condensing \emph{p}-xylene boil the toluene--xylene mixture brings the demand down to 208 kmol/h. That exchange is not ordered in the sense of Corollary~\ref{cor:exchange}, because the boiling stream contains \emph{o}-xylene, which is heavier. The bound also justifies the common use of the fully coupled value as a lower bound when configurations are ranked by computer \cite{nallasivam}, beyond the configurations listed there.
+\paragraph{A design decision.} For the aromatics feed, we compared all sequences of simple columns (one condenser and one reboiler each) in which every column makes a sharp split between two neighbouring components and passes boiling liquid to the next. At the printed volatilities the best of them needs 346 kmol/h, against 251 for the bound. A separate calculation that weights the flows by the components' own latent heats (30.7, 33.2, 35.7 and 36.2 MJ/kmol) gives 3.29~MW, against a bound of 2.42~MW. A direct sequence with two thermal couplings needs 284 kmol/h \cite{mathew}. The bound now says that no further rearrangement of stages, however complex, can save more than about 13\,\% of that vapour duty. Here both numbers are the source's, $1-248/284=12.7\,\%$. They should not be mixed with our 346 and 251, which use the volatilities as printed. An engineer who needs more must leave the class: exchange heat between unordered streams, use several pressures, or add a heat pump. The same source shows the first: letting condensing \emph{p}-xylene boil the toluene--xylene mixture brings the demand down to 208 kmol/h. That exchange is not ordered in the sense of Corollary~\ref{cor:exchange}, because the boiling stream contains \emph{o}-xylene, which is heavier. The bound also justifies the common use of the fully coupled value as a lower bound when configurations are ranked by computer \cite{nallasivam}, beyond the configurations listed there.
 
 \paragraph{Ordinary and extreme cases.} For 17 feeds with four to six components from \cite{mathew,gooty}, all taken as boiling liquids, the best simple sequence needs 1.38 to 2.65 times the minimum, with a median of 1.86. That gap belongs to known technology; the new information is that nothing lies below it. Purity matters for close-boiling pairs. In the aromatics example $k=10.6$ and $-16.7$ for the xylenes at the critical split. If 1\,\% of each xylene leaves in the other's product, \eqref{eq:impure} falls by 4.1 kmol/h, or 1.6\,\%.
 
@@ -182,7 +182,7 @@ Searches of Crossref, the lists of papers citing \cite{hs3}, \cite{fk} and \cite
 \item \textbf{The attaining network is a proof device.} It needs very many stages and is not a recommended design. Capital cost and pressure drop are ignored.
 \item \textbf{Impure products and several feeds.} We do not know whether the best value over $\theta$ in Theorem~\ref{thm:general} is the exact minimum there.
 \item \textbf{Internal heat exchange.} Is there a sharp bound for overlapping streams, in particular for the rest of the restricted set in \cite{mathew}?
-\item \textbf{Checks.} The accompanying \texttt{verify.py} tests the unit inequalities, Theorem~\ref{thm:general} on 248 random networks, all balances of Steps 1--3 for 120 feeds with two to six components, and the numbers above. Step 4 and Lemma~\ref{lem:crude} are checked by reading only. Neither the proof nor the text has had an outside review.
+\item \textbf{Checks.} The accompanying \texttt{verify.py} tests the unit inequalities, Theorem~\ref{thm:general} on 248 random networks, all balances of Steps 1--3 for 120 feeds with two to six components, and the numbers above. Step 4 and Lemma~\ref{lem:crude} are checked by reading only. A second AI model family (GPT) has read the proof and asked for corrections, which have been made. No person has reviewed it.
 \end{itemize}
 
 \begin{thebibliography}{99}\small\itemsep1pt

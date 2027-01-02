@@ -56,7 +56,7 @@ In each case both halves are single round robins. A computer search through all 
 
 # Smaller n
 
-For n=2 any allocation works. For n=4 a round is determined by any one of its games, so each of the three possible rounds occurs twice; take one copy of each, apply Wallis's theorem, and reverse grounds in the other. For n=6 Wallis's exhaustive list (his Table 1) has three types, each with a working pairing; `verify.py` re-checks every labelled six-team timetable. So 8 is the smallest even n.
+For n=2 pair the two teams and give each one home match. For n=4 a round is determined by any one of its games, so each of the three possible rounds occurs twice; take one copy of each, apply Wallis's theorem, and reverse grounds in the other. For n=6 Wallis's exhaustive list (his Table 1) has three types, each with a working pairing; `verify.py` re-checks every labelled six-team timetable. So 8 is the smallest even n.
 
 # How many pairs can share
 

@@ -8,7 +8,7 @@ import os, sys
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[v] = '1'
 import numpy as np
 from fractions import Fraction as F
-from itertools import permutations, combinations, product
+from itertools import accumulate, permutations, combinations, product
 from math import comb, cos, exp, pi, sqrt, erfc, log
 plant = sys.argv[sys.argv.index('--plant') + 1] if '--plant' in sys.argv else ''
 LOW = 1.2 if plant == 'lower' else .95 / 1.478
@@ -91,8 +91,18 @@ for n in (16, 64, 196):
     v = kuiper(n, 40000); lim = np.maximum(1 - lam * v, 0).mean()
     chk(f'limit {LOW:.3f} sqrt(n) fails at n={n}: P(miss) > .05', s > .05 + 3 * sqrt(.05 / 4000), f'P={s:.3f}, Kuiper value {lim:.3f}')
     chk(f'  and agrees with E(1-lam V)+', lim - 4 * sqrt(.25 / 4000) - .01 < s < lim + .06)
-v = kuiper(10, 400000); p = np.maximum(1 - 3 * v, 0)
-chk('n=10: 3.0 intervals already missed with probability > .05', p.mean() - 4 * p.std() / sqrt(len(p)) > .05, round(p.mean(), 4))
+# exact count in integers (remark after Theorem 1): 10 correct items of 699/1000 and 3010 wrong items of 1/1000, 3.01 intervals
+def trace(n, b, r):                          # trace of T^n, T = 1[j <= i + r], 0 <= i, j < b
+    tot = 0
+    for a in range(b):
+        v = [0] * b; v[a] = 1
+        for _ in range(n):
+            tail = list(accumulate(reversed(v)))[::-1]; v = [tail[max(0, j - r)] for j in range(b)]
+        tot += v[a]
+    return tot
+chk('same count as the closed form for 31+31', trace(31, 9, 1) * 10**6 // (10 * comb(61, 31)) == int(closed(31, 9) * 10**6))
+tr, den = trace(10, 699, 301), 1000 * comb(3019, 9)
+chk('n=10: 3.01 intervals missed with probability > .05, exactly', 20 * tr > den, tr / den)
 
 # 5. variance identity and the bounds behind Theorem 2
 gx, gw = np.polynomial.legendre.leggauss(120); W = (gx + 1) / 2; GW = gw / 2

@@ -1,24 +1,24 @@
 # Research drafts and review status
 
-**Provisional and unscored.** Every draft here is AI generated and has had no human peer review. The January 2027 drafts also await a check by a second AI model family. Priority is unresolved throughout. The scripts check particular calculations and examples. Passing them does not establish a proof, novelty or performance in practice. Counterexamples and earlier sources are particularly useful.
+**Provisional and unscored.** Every draft here is AI generated and has had no human peer review. A second AI model family has checked every January 2027 draft, found that the main results hold, and asked for corrections that have been made (one draft needed none). Several proof steps written during those corrections have had only one reader. Priority is unresolved throughout. The scripts check particular calculations and examples. Passing them does not establish a proof, novelty or performance in practice. Counterexamples and earlier sources are particularly useful.
 
 ## Manuscripts, January 2027
 
-Each was written and then checked by separate sessions of one AI model family. Papers that could not be opened are named in each overview.
+Each overview says what was already known and names the papers that could not be opened.
 
 | Draft | Proposed result |
 |---|---|
 | [Distillation heat](distillation-heat/README.md) · [PDF](distillation-heat/paper.pdf) | With constant relative volatilities, no network of columns needs less total heat than the fully coupled one |
 | [Expected route loads](expected-route-loads/README.md) · [PDF](expected-route-loads/paper.pdf) | Making each route's expected demand fit the vehicle costs less than three times the optimum, and three cannot be lowered |
-| [Wind coherence](wind-coherence/README.md) · [PDF](wind-coherence/paper.pdf) | The Frøya (NPD) two-point coherence formula cannot belong to any wind field with zero phase |
+| [Wind coherence](wind-coherence/README.md) · [PDF](wind-coherence/paper.pdf) | At every positive frequency, the Frøya (NPD) two-point coherence formula cannot hold for any wind field, whatever the phase |
 | [Online lot sizing](online-lot-sizing/README.md) · [PDF](online-lot-sizing/paper.pdf) | No deterministic online rule with holding and delay costs can guarantee less than 1 + 2cos(2π/7) times the optimum |
 | [Monetary-unit sampling](monetary-unit-sampling/README.md) · [PDF](monetary-unit-sampling/paper.pdf) | After an error-free systematic sample of size n, the safe limit grows like √n intervals, so the usual factor 3.0 is not valid in general |
 | [NDCG with reciprocal ranks](ndcg-reciprocal-rank/README.md) · [PDF](ndcg-reciprocal-rank/paper.pdf) | With discount 1/r, NDCG does not consistently tell all different rankers apart |
 | [Several objects and cash](shared-object-guarantees/README.md) · [PDF](shared-object-guarantees/paper.pdf) | Tight upper guarantees split object by object exactly when at most two objects vary |
 | [Knockout draws](knockout-draws/README.md) · [PDF](knockout-draws/paper.pdf) | No balanced knockout without a draw always respects team strength for eight or more teams |
-| [Slope correlation length](slope-correlation-length/README.md) · [PDF](slope-correlation-length/paper.pdf) | When a finite correlation length makes slope failure likelier than uniform strength does |
-| [Quota and population monotonicity](apportionment-quota-population/README.md) · [PDF](apportionment-quota-population/paper.pdf) | For which numbers of states and seats both can hold |
-| [Two-level apportionment](two-level-apportionment/README.md) · [PDF](two-level-apportionment/paper.pdf) | When seats can be added one by one without breaking quota for groups or members. Tijdeman (1980) was not opened and may cover this setting |
+| [Slope correlation length](slope-correlation-length/README.md) · [PDF](slope-correlation-length/paper.pdf) | When a finite correlation length makes slope failure likelier than uniform strength does. This sharpens an effect already documented |
+| [Quota and population monotonicity](apportionment-quota-population/README.md) · [PDF](apportionment-quota-population/paper.pdf) | For which numbers of states and seats both can hold. The failure for four states was already public at 8 and 24 seats. The exact cut-offs appear new |
+| [Two-level apportionment](two-level-apportionment/README.md) · [PDF](two-level-apportionment/paper.pdf) | When seats can be added one by one without breaking quota for groups or members. Fang (December 2026) already reported failure for four or more pairs, and the upper bound goes back to Tijdeman (1980) |
 | [Water hammer in series pipes](water-hammer-series/README.md) · [PDF](water-hammer-series/paper.pdf) | In lossless theory no fixed multiple of the Joukowsky head bounds the head for all time after an instant closure |
 | [Newton cycles](newton-cycles/README.md) · [PDF](newton-cycles/paper.pdf) | Undamped Newton steps can cycle for ever on a sum of fourth powers |
 
@@ -42,7 +42,7 @@ Each was written and then checked by separate sessions of one AI model family. P
 | [The nucleolus gap in vehicle routing depends on tour capacity](nucleolus-gap-routing/README.md) | Proof and finite checks |
 | [Levelling is optimal for container bays of up to four stacks](container-relocation/README.md) | Proof and finite checks |
 | [How sharp can a circuit of identical separators be?](separation-circuits/README.md) | Proof and finite checks |
-| [When do tight guarantees of a sum split into components?](component-guarantees/README.md) | Proof and finite checks |
+| [When do tight guarantees of a sum split into components?](component-guarantees/README.md) | Proof and finite checks. For finitely many types it follows from Hirai (2006) |
 | [When does blind retrial block less than joining the least loaded?](retrial-blocking/README.md) | Proof and finite checks |
 | [A transmittance limit for two-material coatings at fixed thermal noise](coating-noise/README.md) | Proof and finite checks |
 | [Which pairwise well-formed substitutions are automorphisms of F3?](pairwise-substitutions/README.md) | Proof and finite checks |

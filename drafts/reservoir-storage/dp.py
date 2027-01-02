@@ -1,4 +1,4 @@
-"""Exact dynamic programme for
+"""Piecewise quadratic dynamic programme (floating point, with tolerances) for
    max sum_{t=1..T} c_t s_t^2 + d_t s_t ,  lo_t<=s_t<=hi_t , s_{t-1}-s_t in [Lw_t,Uw_t], s_0 given.
 Value functions are kept as lists of quadratic pieces [x0,x1,A,B,C,label] (A x^2+B x+C)."""
 import math, random

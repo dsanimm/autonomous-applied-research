@@ -37,31 +37,38 @@ def measures(c,where="true",cut6=6):
     fl=rows(c,f"select coalesce(sum((ad<{cut6})::int),0) from sx join link using(h,r) where cls='served' and {where}")[0][0]
     o['ceiling_turn']=dict(linked_front_stops=kf,flipped=fl,gain=100*(P0-(N-fl)/(S+kt+kf)))
     return o
-def hazard(c,strata,where="true",B=200,seed=1,lo="d<6",hi="d>=60"):
-    """Mantel-Haenszel risk ratio for 'this is the last served stop' and day-cluster bootstrap"""
-    X=table(c,f"""with e as (select h,r,eva,t,case when sa then ad else dd end d,(i=l and xtra=0)::int y from st where (sa or sd) and i<n and {where}),
-      k as (select *,dense_rank() over (order by {strata}) s,date_diff('day',date '2025-01-01',t::date) dy from e where ({lo}) or ({hi})),
-      g as (select s from k group by s having sum(y)>0 and count(distinct ({hi}))=2)
-      select s,dy,({hi})::int,count(*),sum(y) from k where s in (select s from g) group by 1,2,3""")
-    s=np.unique(X[:,0],return_inverse=True)[1]; days,di=np.unique(X[:,1],return_inverse=True)
-    hi_=X[:,2]; n=X[:,3]; y=X[:,4]; K=s.max()+1
+def hazard(c,strata,where="true",B=2000,seed=1,lo="d<6",hi="d>=60"):
+    """Mantel-Haenszel risk ratio and difference for 'this is the last served stop'.
+    The point estimates use every stratum that holds both exposures, with or without a cut.
+    The interval redraws whole days from all days with a stop at risk. B=0 gives no interval."""
+    c.execute(f"""create or replace temp table k as with e as (select h,r,eva,t,n-i rem,case when sa then ad else dd end d,(i=l and xtra=0)::int y from st where (sa or sd) and i<n and {where})
+      select dense_rank() over (order by {strata}) s,date_diff('day',date '2025-01-01',t::date) dy,({hi}) x,y from e where ({lo}) or ({hi})""")
+    c.execute("create or replace temp table g as select s,count(*) filter(x) n1,count(*) filter(not x) n0,sum(y) filter(x) a,sum(y) filter(not x) b from k group by s having n1>0 and n0>0")
+    u,v,den,ns,eh,el=rows(c,"select sum(a*n0/(n1+n0)),sum(b*n1/(n1+n0)),sum(n1*n0/(n1+n0)),count(*),sum(a),sum(b) from g")[0]
+    o=dict(rr=u/v,riskdiff_pct=100*(u-v)/den,strata=int(ns),strata_with_cut=rows(c,"select count(*) from g where a+b>0")[0][0],events_hi=int(eh),events_lo=int(el))
+    if not B: return o
+    # a stratum without any cut adds nothing to the ratio in any redraw, so only the others are loaded
+    X=c.execute("select s,dy,x::int x,count(*) n,sum(y)::int y from k where s in (select s from g where a+b>0) group by all").fetchnumpy()
+    days=np.array([z[0] for z in rows(c,"select distinct dy from k order by 1")]); di=np.searchsorted(days,X['dy'])
+    s=np.unique(X['s'],return_inverse=True)[1]; K=s.max()+1; h=X['x']==1; l=~h; n=X['n'].astype(float); y=X['y'].astype(float)
     def mh(w):
-        n1=np.bincount(s,w*n*hi_,K);n0=np.bincount(s,w*n*(1-hi_),K);a=np.bincount(s,w*y*hi_,K);b=np.bincount(s,w*y*(1-hi_),K);N=np.maximum(n1+n0,1e-9)
-        return (a*n0/N).sum()/max((b*n1/N).sum(),1e-9), (a*n0/N-b*n1/N).sum()/max((n1*n0/N).sum(),1e-9)
-    rr,rd=mh(np.ones(len(s))); rng=np.random.default_rng(seed); bs=[]
-    for _ in range(B):
-        w=np.bincount(rng.integers(0,len(days),len(days)),minlength=len(days)).astype(float)[di]; bs.append(mh(w)[0])
-    return dict(rr=rr,lo=float(np.quantile(bs,.025)),hi=float(np.quantile(bs,.975)),riskdiff_pct=100*rd,strata=int(K),events_hi=int((y*hi_).sum()),events_lo=int((y*(1-hi_)).sum()))
+        wn=w*n; wy=w*y; n1=np.bincount(s[h],wn[h],K);n0=np.bincount(s[l],wn[l],K);a=np.bincount(s[h],wy[h],K);b=np.bincount(s[l],wy[l],K);N=np.maximum(n1+n0,1e-9)
+        return (a*n0/N).sum()/(b*n1/N).sum()
+    assert abs(mh(np.ones(len(s)))-o['rr'])<1e-9*o['rr']
+    rng=np.random.default_rng(seed)
+    bs=[mh(np.bincount(rng.integers(0,len(days),len(days)),minlength=len(days)).astype(float)[di]) for _ in range(B)]
+    o.update(lo=float(np.quantile(bs,.025)),hi=float(np.quantile(bs,.975)),days=len(days),draws=B); return o
 def raw(c,where="true"):
     return [list(x) for x in rows(c,f"""select case when d<6 then 0 when d<15 then 6 when d<30 then 15 when d<60 then 30 when d<90 then 60 when d<120 then 90 else 120 end b,count(*),sum(y),100*avg(y) from
       (select case when sa then ad else dd end d,(i=l and xtra=0)::int y from st where (sa or sd) and i<n and {where}) group by 1 order by 1""")]
 SH="eva,hour(t),date_trunc('month',t)"; SD="eva,t::date"
+SF="eva,t::date,hour(t)//6,rem"  # not registered: station, date, quarter of the day, number of planned stops left
 if __name__=='__main__':
     out=sys.argv[1]; months=sys.argv[2:]
     c=con(); build(c,months); prep(c)
     c.execute(f"delete from st where m not in ({','.join(repr(m) for m in months)})")
     R=dict(months=months,pooled=measures(c),by_month={m:measures(c,f"m='{m}'") for m in months},raw=raw(c),
-      mh_hour=hazard(c,SH),mh_date=hazard(c,SD),mh_month={m:hazard(c,"eva,hour(t)",f"m='{m}'",B=0 or 1) for m in months},
+      mh_hour=hazard(c,SH),mh_date=hazard(c,SD),mh_fine=hazard(c,SF),mh_month={m:hazard(c,"eva,hour(t)",f"m='{m}'",B=0) for m in months},
       pooled_le6=None,runs=rows(c,"select count(*),sum((l is null)::int),sum((l<n and xtra=0)::int) from run")[0])
     # daily table for bootstrap of the pooled gains
     D=table(c,"""select strftime(t::date,'%Y%m%d')::int,sum((cls='served')::int),sum((cls='served' and ad<6)::int),count(*) from sx group by 1""")

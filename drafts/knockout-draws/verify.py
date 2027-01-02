@@ -2,7 +2,9 @@
       python -B verify.py --plant   alters Theorem 2 from "opponents of teams 7 and 8 fixed" to "opponent of team 8 fixed" and must fail.
 All checks of impossibility use exact rational or integer arithmetic.  They show that a positive combination of order
 inequalities W_i - W_j >= 0 is negative for EVERY format of the stated kind (maximum over all pairing decisions, so
-random and history-dependent decisions are covered, the combination being linear in the format)."""
+random and history-dependent decisions are covered, the combination being linear in the format).
+For Theorems 1 and 2 the first-round meetings forced by Step 1 of the proof are taken as given; Step 1 itself is checked for 8 teams.
+Theorem 3 is only tested, in floating-point arithmetic."""
 import os, sys, json, time
 for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[k] = "1"
 from fractions import Fraction as F
@@ -113,7 +115,7 @@ def theorem1(n, e=F(1, 10**8), c=F(1, 10**16)):
             (matrix(n, mC(n, c)), {n - 1: k4 / c, n: -k4 / c})]
 for n in (8, 16, 32, 64):
     r = n.bit_length() - 1; v = reduced(n, theorem1(n)); lim = F(9 - 3 * r) - F(12, n)
-    chk(v < 0 and abs(v - lim) < F(1, 1000), "Theorem 1, n=%d, opponents of the three lowest fixed: largest value %.6f; the proof predicts %.4f as e -> 0" % (n, float(v), float(lim)))
+    chk(v < 0 and abs(v - lim) < F(1, 1000), "Theorem 1, n=%d, opponents of the three lowest fixed: largest value %.6f; the proof gives the upper bound %.4f as e -> 0" % (n, float(v), float(lim)))
 t1 = [(co[i], p, j) for p, co in theorem1(8) for i in co for j in ((4, 5) if i == 'b' else (i,))]
 fam1 = [CHALK] if not PLANT else fam                      # same combination, full 8-team evaluator, every team separate
 def best_lin(terms, m):                                    # terms: (coefficient, matrix, team)

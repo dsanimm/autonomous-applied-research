@@ -1,6 +1,6 @@
 """Exact, independent check of what c/verify.py does not test. Standard library only; shares no code with it.
-1 claim.md: distance at least 1/4 from every separable function, and the unique tight lower guarantee.
-2 claim2.md: which sums split, on finite grids in compact intervals, upper side (submodular) and lower side (supermodular)."""
+1 part A of proof.md: distance at least 1/4 from every separable function, and the unique tight lower guarantee.
+2 README.md: which sums split, on finite grids in compact intervals, upper side (submodular) and lower side (supermodular)."""
 import random
 from fractions import Fraction as F
 from itertools import product

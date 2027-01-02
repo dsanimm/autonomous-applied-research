@@ -9,6 +9,8 @@ All statements are about the mean-field fixed points, written with tails x_k = f
 
 **Retrial with at most D attempts** (D >= 1, real D allowed): the law is pi_k proportional to a^k/(mu_1...mu_k) with a = lambda(1 + p + ... + p^{D-1}) = lambda(1-p^D)/(1-p), p = pi_C; blocking B_D = p^D.
 
+For d or D that is not an integer there is no sampling rule behind these equations. They are then used only as equations, with (1-p^D)/(1-p) as the retrial factor.
+
 Let alpha_k = (1 + d + ... + d^{k-1})/k and **A = d alpha_C = (d + d^2 + ... + d^C)/C**. alpha_k is nondecreasing in k and alpha_1 = 1.
 
 ## Theorem
@@ -72,4 +74,21 @@ Let N servers be fixed, d < D <= N, sampled servers distinct. Then as lambda -> 
 *Retrial.* A block needs D full servers, so at least CD jobs in the system. The number of jobs goes up at rate at most N lambda and, when positive, down at rate at least mu_1, so P(at least n jobs) <= (N lambda/mu_1)^n and B_D = O(lambda^{CD}).
 *LL.* Fix a set S of d servers. From the empty system (stationary probability -> 1), with probability at least const*lambda^{Cd} the next Cd+1 arrivals all sample exactly S with no departure between them; each of the first Cd joins S and the last is blocked. So B_LL >= const*lambda^{Cd}.
 As D > d, the ratio tends to 0. QED
-Thus the limits N -> infinity and lambda -> 0 do not commute, and part 3's light-load statement concerns N -> infinity at a fixed small load.
+For D >= A this agrees with part 1. For d < D < A it is the opposite of part 3, which concerns N -> infinity at a fixed small load. Step 6 makes that precise.
+
+## Step 6. Many servers at a fixed load
+Let d >= 2 and D >= 1 be integers and fix lambda > 0. Let B_D^N and B_LL^N be the stationary blocking probabilities with N servers and distinct samples.
+
+**Claim.** As N -> infinity, B_D^N -> B_D and B_LL^N -> B_LL. Hence, for d < D < A, the ratio B_D^N/B_LL^N tends to infinity if first N -> infinity and then lambda -> 0, but by Step 5 it tends to 0 if lambda -> 0 at any fixed N >= D. So the two limits do not commute in this range.
+
+For mu_k = k the claim is known: arXiv 2611.06267 proves it for retrial (Theorem 1 and Proposition 3) and reports it for least loaded from Xie, Dong, Lu and Srikant (2015). The proof here covers all the rates mu_k above.
+
+*The limiting flow.* Let S be the set of tails 1 >= x_1 >= ... >= x_C >= 0, and consider on S
+ x_k' = F_k(x) = (arrival term) - mu_k(x_k - x_{k+1}), k = 1..C,
+with arrival term lambda(x_{k-1}^d - x_k^d) for least loaded and lambda(x_{k-1} - x_k)(1 + x_C + ... + x_C^{D-1}) for retrial. F is Lipschitz on S. The flow stays in S, because the mass x_k - x_{k+1} at each level has outflow proportional to itself or smaller, and so cannot become negative. The fixed points of the flow are the solutions of the equations in the Setting, so there is exactly one, x*, by (0b) and (0c).
+
+*Every start leads to x\*, uniformly.* For j different from k, F_k does not decrease when x_j increases, and S is convex. So the flow preserves the order "x_k <= y_k for all k" (Kamke's comparison theorem). Let e(t) and f(t) be the flows started from the all-empty point (the smallest in S) and the all-full point (the largest). As e(h) >= e(0), order preservation gives e(t+h) >= e(t): e increases, and likewise f decreases. Both converge, and by continuity their limits are fixed points, so both limits are x*. Every other flow lies between e(t) and f(t). Hence delta(t) = sup |x(t) - x*|, over all starting points in S, tends to 0.
+
+*N servers stay close to the flow.* Let X(t) be the vector of tails for N servers. If samples were drawn with replacement, its drift would be exactly F(X). Distinct samples can be coupled with these so that they agree unless an index repeats, which has probability O(1/N). So the drift of X is F(X) + O(1/N), uniformly on S. Events occur at total rate at most N(lambda + mu_C), and each changes one coordinate by 1/N. So the martingale part of X has, by Doob's inequality, maximal size O((t/N)^{1/2}) in mean square over [0,t]. Gronwall's inequality then gives, for each fixed t, that the largest distance up to time t between X and the flow from the same start tends to 0 in probability, uniformly in the start.
+
+*Conclusion.* Start the N-server system in its stationary law, so X(t) has that law too. For each fixed t, |X(t) - x*| is at most delta(t) plus a term that tends to 0 in probability as N -> infinity. As delta(t) can be made as small as we like, the stationary law concentrates at x*. An arrival sees the stationary law and is blocked with probability C(N X_C, n)/C(N, n) given X, where n is the number of distinct servers sampled (D or d) and C(.,.) is the binomial coefficient. This differs from X_C^n by O(1/N), so the blocking probability tends to (x*_C)^n, which is B_D or B_LL. Since B_LL > 0, the ratio converges to B_D/B_LL, and part 3 gives the limit lambda -> 0. QED

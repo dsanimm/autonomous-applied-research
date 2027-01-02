@@ -25,6 +25,14 @@ for r in(1.2,2,3,5,10,50):
         U=(L+1)/2;T=np.array([L,L-U+1+e,L-U+1-e]);t=np.array([L-U+e,L-U-e,0.]);B,m=both(T,t,np.array([1,r,1.]),np.array([1,r,1.]));err=max(err,1-B/m/F3(r,L))
         T=np.array([L+e,L-e,1]);t=np.array([L-1,e,-e]);B,m=both(T,t,np.array([r,1,1.]),np.array([1,1,r]));err=max(err,1-B/m/F4(r,L))
 ck(f"families reach F3, F4; worst shortfall {err:.1e}",err<1e-6)
+# 2b the same families with equal finite spans w=e^2, ratio exactly r and range exactly L times the smallest vertical difference
+err=dl=0;e=1e-6;wd=e*e
+for r in(1.2,2,3,5,10,50):
+    for L in(1.1,2,5,20,38,300):
+        U=(L*(1+2*e)+1-e-wd)/2;V=L*(1+e)-2*e-wd
+        for T,t,a,b,F in((np.array([U-1,e,-e]),np.array([-1+e,-1-e,-e-U]),[1,r,1.],[1,r,1.],F3),(np.array([V+e,V-e,1]),np.array([V-1,e,-e]),[r,1,1.],[1,1,r],F4)):
+            B,m=both(T,t,np.array(a,float),np.array(b,float));dl=max(dl,abs((T[0]-t[-1]+wd)/(T-t).min()/L-1));err=max(err,1-B/m/F(r,L))
+ck(f"fixed-range families: range error {dl:.1e}, worst shortfall {err:.1e}",dl<1e-9 and err<1e-3)
 # 3 exact rational checks of the algebra
 ok=True
 for i in range(1,60):

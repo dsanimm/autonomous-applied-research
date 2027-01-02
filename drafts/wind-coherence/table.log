@@ -1,20 +1,25 @@
 25 240 30 10 k0 15 f 0.0042 later failing None lmin -0.0100 at 4 maxclip 0.0002
+   clipping: largest variance change of the three up to k0 0.0075 %, to .1 Hz 0.0065 %; largest entry change 0.0002416 at bin 3
    mean low std [0.433 0.433 0.428 0.319] var%  [ 0.000e+00 -1.000e-02 -2.230e+00 -4.573e+01] | to .1Hz std [0.464 0.464 0.458 0.36 ] var% [ 0.000e+00 -1.000e-02 -2.570e+00 -3.982e+01]
    tilt low std [0.073 0.073 0.075 0.088] var%  [ 0.000e+00 -1.000e-02  5.840e+00  4.669e+01] | to .1Hz std [0.092 0.092 0.094 0.105] var% [ 0.   -0.    2.38 29.02]
    yaw low std [0.064 0.064 0.065 0.085] var%  [ 0.   -0.    1.6  75.26] | to .1Hz std [0.086 0.086 0.086 0.102] var% [ 0.   -0.   -0.49 41.98]
 25 240 30 20 k0 31 f 0.0086 later failing None lmin -0.0105 at 8 maxclip 0.0002
+   clipping: largest variance change of the three up to k0 0.0070 %, to .1 Hz 0.0062 %; largest entry change 0.0002404 at bin 6
    mean low std [1.236 1.236 1.223 0.902] var%  [ 0.000e+00 -1.000e-02 -2.120e+00 -4.678e+01] | to .1Hz std [1.311 1.311 1.295 1.001] var% [ 0.000e+00 -1.000e-02 -2.410e+00 -4.161e+01]
    tilt low std [0.187 0.187 0.195 0.242] var%  [ 0.000e+00 -1.000e-02  8.820e+00  6.703e+01] | to .1Hz std [0.236 0.236 0.242 0.282] var% [ 0.   -0.    4.42 42.11]
    yaw low std [0.168 0.168 0.169 0.238] var%  [ 0.000e+00 -1.000e-02  1.500e+00  9.949e+01] | to .1Hz std [0.223 0.223 0.222 0.279] var% [ 0.   -0.   -0.42 56.65]
 29 140 20 15 k0 44 f 0.0122 later failing None lmin -0.0173 at 10 maxclip 0.0003
+   clipping: largest variance change of the three up to k0 0.0089 %, to .1 Hz 0.0082 %; largest entry change 0.0003126 at bin 12
    mean low std [0.897 0.897 0.887 0.602] var%  [ 0.000e+00 -1.000e-02 -2.150e+00 -5.495e+01] | to .1Hz std [0.934 0.934 0.923 0.656] var% [ 0.000e+00 -1.000e-02 -2.390e+00 -5.064e+01]
    tilt low std [0.139 0.139 0.145 0.174] var%  [ 0.00e+00 -1.00e-02  8.60e+00  5.75e+01] | to .1Hz std [0.166 0.166 0.17  0.197] var% [ 0.000e+00 -1.000e-02  5.070e+00  4.035e+01]
    yaw low std [0.133 0.133 0.133 0.181] var%  [ 0.000e+00 -1.000e-02  8.300e-01  8.526e+01] | to .1Hz std [0.163 0.163 0.163 0.204] var% [ 0.   -0.   -0.66 56.37]
 32 250 6.38 17.94 k0 43 f 0.0113 later failing None lmin -0.4425 at 2 maxclip 0.0136
+   clipping: largest variance change of the three up to k0 0.0147 %, to .1 Hz 0.0138 %; largest entry change 0.0135950 at bin 2
    mean low std [1.062 1.062 1.047 0.657] var%  [ 0.000e+00 -1.000e-02 -2.750e+00 -6.177e+01] | to .1Hz std [1.097 1.097 1.081 0.712] var% [ 0.000e+00 -1.000e-02 -2.910e+00 -5.785e+01]
    tilt low std [0.184 0.184 0.191 0.208] var%  [ 0.   -0.    6.82 27.75] | to .1Hz std [0.21  0.21  0.215 0.232] var% [ 0.   -0.    4.29 21.29]
    yaw low std [0.165 0.165 0.165 0.211] var%  [ 0.000e+00 -1.000e-02  4.800e-01  6.272e+01] | to .1Hz std [0.196 0.196 0.195 0.235] var% [ 0.000e+00 -1.000e-02 -7.900e-01  4.469e+01]
 41 138 21 16.86 k0 90 f 0.0250 later failing None lmin -0.0415 at 14 maxclip 0.0004
+   clipping: largest variance change of the three up to k0 0.0125 %, to .1 Hz 0.0121 %; largest entry change 0.0004239 at bin 15
    mean low std [1.096 1.095 1.083 0.582] var%  [ 0.000e+00 -1.000e-02 -2.220e+00 -7.175e+01] | to .1Hz std [1.113 1.113 1.1   0.614] var% [ 0.000e+00 -1.000e-02 -2.340e+00 -6.954e+01]
    tilt low std [0.179 0.179 0.185 0.199] var%  [ 0.000e+00 -1.000e-02  7.160e+00  2.345e+01] | to .1Hz std [0.194 0.194 0.199 0.213] var% [ 0.000e+00 -1.000e-02  5.490e+00  1.999e+01]
    yaw low std [0.175 0.175 0.175 0.212] var%  [ 0.000e+00 -1.000e-02  2.000e-01  4.652e+01] | to .1Hz std [0.192 0.192 0.191 0.226] var% [ 0.000e+00 -1.000e-02 -6.200e-01  3.863e+01]

@@ -76,9 +76,17 @@ which for k>100 is at most 1.9508 < 1.401^2 = 1.9628. For k<=100 the minimum of 
 
 # Theorem 2 (random length)
 
-Let T be independent of the chain with P(T=n)=(1-z)z^n, n>=0, and let R be the number of i in 1..T with w(X_i)<=w(X_0). For 0<=u<=1, E u^R <= sqrt((1-z)/(1-zu)), and the constant is best possible.
+Let T be independent of the whole path, with P(T=n)=(1-z)z^n for n>=0 and a fixed 0<=z<1, and let R be the number of i in 1..T with w(X_i)<=w(X_0). For fixed 0<=u<=1 (with 0^0=1), E u^R <= sqrt((1-z)/(1-zu)), and for each z and u finite reversible chains come arbitrarily close to equality.
 
-*Proof.* Replace R by the smaller tie-free count R_n at length n. Let f(x) = sum_n z^n E_x u^{R_n}. Split a stationary path of n+1 nodes at node j. The two sides are independent given X_j and the numbers of lower nodes add to rank-1. So E f(X)^2 = sum_n z^n E sum_{j=0}^n u^{rank_j-1} = sum_n z^n (1+u+...+u^n) = 1/((1-z)(1-zu)). Jensen gives E f <= ((1-z)(1-zu))^(-1/2); multiply by 1-z. For a random walk on the line with symmetric continuous steps f does not depend on x, so equality holds in Jensen. Random walks on circles of growing length are finite-volume stationary versions: for each fixed n the law of (labels relative to X_0) converges, so the bound is approached. QED
+*Proof.* Replace R by the smaller tie-free count R_n at length n. Let f(x) = sum_n z^n E_x u^{R_n}. Split a stationary path of n+1 nodes at node j. The two sides are independent given X_j and the numbers of lower nodes add to rank-1. So E f(X)^2 = sum_n z^n E sum_{j=0}^n u^{rank_j-1} = sum_n z^n (1+u+...+u^n) = 1/((1-z)(1-zu)). Jensen gives E f <= ((1-z)(1-zu))^(-1/2); multiply by 1-z.
+
+*Equality is approached.* Jensen is an equality when f does not depend on x, as for a random walk on the line with symmetric continuous steps. That walk has no stationary law, so we use finite chains that imitate it. Take independent steps uniform on [-1,1] and round each towards 0 to a multiple of 1/d; the rounded step is still symmetric. Let the chain walk with these steps on the grid of mesh 1/d on a circle of integer circumference L, from a uniform start, and label each grid point by its position in [0,L). It is finite, stationary and reversible. Fix n.
+- For L>2n, the walk can cross the point 0 of the circle within n steps only if it starts within distance n of it, which has probability at most about 2n/L (at most (2n+1/d)/L on the grid). Otherwise "X_i lies below X_0" means that the i-th partial sum of the steps is negative.
+- As d grows, the rounded partial sums converge to the unrounded ones. Those are almost surely nonzero, so for i<=n all signs converge almost surely, and ties disappear in the limit.
+
+So for each n, as d and then L grow, E_x u^{R_n} tends to a number g_n that is the same for all starts x outside a set of probability tending to 0. The terms of f beyond length n add up to at most z^(n+1)/(1-z), so f(X) converges in probability to the constant g = sum_n z^n g_n, and f is bounded by 1/(1-z). The exact identity above holds for each of these chains, so g^2 = lim E f(X)^2 = 1/((1-z)(1-zu)). Hence (1-z) E f(X) tends to sqrt((1-z)/(1-zu)). Since ties disappear, so does the difference between R and its tie-free version. QED
+
+*Independence of T is needed.* Let the chain alternate deterministically between a low and a high label, with a fair random start. Put T=0 when it starts high, and P(T=n)=2^(-n) for n>=1 when it starts low. Then T has the law above with z=1/2, but is not independent of the path. For u=0, E u^R = P(R=0) = 1/2+(1/2)(1/2) = 3/4, above the bound 1/sqrt(2).
 
 So u^R sqrt((1-zu)/(1-z)) has mean at most 1 under the null, for u fixed in advance.
 
@@ -88,6 +96,6 @@ So u^R sqrt((1-zu)/(1-z)) has mean at most 1 under the null, for u fixed in adva
 
 **Nor for the random-length tail.** In the same chain with z=1/2, P(R<=1) exceeds the walk's value by 0.0104 (verify.py, part 6). From L the number below is uniform on {0..e}, from H it is n-e plus such a uniform variable, where e=floor(n/2).
 
-**No constant below 1 works for all eps<=1**, since p=1 at eps=1.
+**No constant below 1 works for all eps<=1**, since p=1 at eps=1. Leaving out eps=1 does not help: take independent uniform draws from (k+1)^4 distinct labels and eps=k/(k+1). Two of the k+1 draws agree with probability O(k^(-2)), and without ties X_0 is an outlier unless it is the largest, so p = k/(k+1)+O(k^(-2)) and p/sqrt(eps) tends to 1.
 
 **For small eps no constant below 2/pi works.** For a random walk with symmetric continuous steps, P(at most m-1 of X_1..X_k lie below X_0) = sum_{r<m} u_r u_{k-r}, u_r = C(2r,r)/4^r. With m=floor(eps(k+1)) and k to infinity this tends to (2/pi) arcsin(sqrt(eps)) >= (2/pi) sqrt(eps) (arcsine law). Walks with bounded steps on circles of growing length, labelled by position, are stationary reversible chains in which, for fixed k, this probability is approached; the same holds for fine finite grids on those circles. This is a continuous-step version of the example in section S6 of the 2017 paper.

@@ -15,7 +15,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-In online single-item lot sizing, requests with due dates arrive over time, each order has a fixed cost, and a request may be served early at a holding cost or late at a delay cost. The best deterministic guarantee we know of is $1+\varphi\approx2.618$, and the paper proving it gives $2$ as the best known lower bound, inherited from the problem with delay costs only. We prove that no deterministic algorithm has a competitive ratio below $1+2\cos(2\pi/7)\approx2.2469$, even with an additive constant. The bound holds when both costs are linear with rates common to all requests, for every pair of positive rates in continuous time, and in integer time with integer quantities if the order cost may be large. The adversary announces one batch ahead of time and mixes it with a sequence of urgent batches. We show that within the two-parameter family containing this adversary the constant cannot be improved. The instances use extreme time scales and batch sizes, and say nothing about ordinary demand, for which we report a small simulation. The true ratio between $2.2469$ and $2.618$ stays open.
+In online single-item lot sizing, requests with due dates arrive over time, each order has a fixed cost, and a request may be served early at a holding cost or late at a delay cost. The best deterministic guarantee we know of is $1+\varphi\approx2.618$, and the paper proving it gives $2$ as the best known lower bound, inherited from the problem with delay costs only. We prove that no deterministic algorithm has a competitive ratio below $1+2\cos(2\pi/7)\approx2.2469$, even with an additive constant. The bound holds when both costs are linear with rates common to all requests, for every pair of positive rates in continuous time, and in integer time with integer quantities if the order cost may be large. The adversary announces one batch ahead of time and mixes it with a sequence of urgent batches. We show that within the two-parameter family containing this adversary the constant cannot be improved. The instances use extreme time scales and batch sizes, and say nothing about ordinary demand, for which we report a small simulation. In the discrete-time model of that guarantee, with no limit on the order cost, the true ratio lies between $2.2469$ and $2.618$ and stays open.
 \end{abstract}
 
 \section{Model and results}
@@ -36,7 +36,7 @@ Let times and quantities be integers and fix $\alpha,\beta>0$. For all $\rho<c$ 
 The model of Shmoys, Suriyanarayana and Umboh \cite{SSU} has discrete time steps and arbitrary monotone cost functions, one per request, so it contains the instances of Corollary~\ref{integer}.
 
 \begin{remark}[Both costs are needed]\label{onesided}
-If early service is free ($\alpha=0$) the ratio is at most $2$. Order when the delay cost accumulated by unserved requests reaches $K$, and then serve every request that has arrived. The requests that trigger an order at $T'$ all arrived after the previous order at $T$. Either the optimum orders in $(T,T']$, or it serves all of them after $T'$ and pays at least $K$ for their delay. So $\OPT\ge K$ per order of the algorithm, which pays $2K$. If late service is forbidden, the algorithm of Moseley, Niaparast and Ravi is $2$-competitive for the present linear costs \cite[Remark~9]{MNR}. By Theorem~\ref{main}, neither guarantee survives when both kinds of service have a finite positive cost.
+If early service is free ($\alpha=0$) the ratio is at most $2$. Order when the delay cost accumulated by unserved requests reaches $K$, and then serve every request that has arrived. The requests that trigger an order at $T'$ all arrived after the previous order at $T$. Either the optimum orders in $(T,T']$, or it serves all of them after $T'$ and pays at least $K$ for their delay. So $\OPT\ge K$ per order of the algorithm, which pays $2K$. This argument uses continuous time. In integer time the lateness cost can jump past $K$ between two time steps. Then simulate the continuous rule and place each of its orders at the integer time at or just before it. This needs no knowledge of the future: once the arrivals at time $u$ are known, nothing more arrives before $u+1$, so all simulated orders in $[u,u+1)$ can be computed at $u$. Every request served by such an order has already arrived at $u$, moving the order forward in time does not increase lateness, and early service is free. So the cost is at most that of the continuous rule, and the optimum over integer times is at least the optimum over real times. If late service is forbidden, the algorithm of Moseley, Niaparast and Ravi is $2$-competitive for the present linear costs \cite[Remark~9]{MNR}. By Theorem~\ref{main}, neither guarantee survives when both kinds of service have a finite positive cost.
 \end{remark}
 
 \section{Three identities}
@@ -116,7 +116,7 @@ With $\ALG\le\rho\,\OPT+b$ this gives $(c-\rho)\OPT\le c+2+b$ and $\OPT\ge(N-b)/
 \paragraph{Proof of Corollary \ref{integer}.} Let $\rho<c$ and $b$ be given and fix $N$ with $c-c(c+2+b)/(N-b)>\rho$. Take $\tau=1$, the integer $q=\lceil\max(2,2\beta/\alpha)\rceil$, and $\Lambda_e=Mq^{N-e}$ with an integer $M$ so large that \eqref{tau} holds. Then all $s_e$, $t_e$ and $a_i$ are integers if the algorithm orders at integer times. Now choose $K\ge\max(\alpha\Lambda_1/\eps,\beta\Lambda_1/W)$. With costs measured in units of $K$, the sizes must satisfy $hK\le\alpha Q_e\Lambda_e\le(h+\eps)K$ and $WK\le\beta D_i\ell_{e,i}\le2WK$. Both intervals, for $Q_e$ and for $D_i$, have length at least $1$ and contain an integer. The proof above applies unchanged. \qed
 
 \section{This family of adversaries gives no more}
-Replace the threshold $x_0$ by any $p>0$ and the holding cost $h$ by any $h\ge0$ in the adversary above.
+Replace the threshold $x_0$ by any fixed $p>0$ and the holding cost $h$ by any fixed $h\ge0$ in the adversary above. In this section time is real, since the policies below order at exact thresholds, and $b$ is fixed. The batch sizes $Q_e$ are positive integers; for $h=0$ take $Q_e=1$, which costs at most $\alpha\Lambda_1\le\eps$ to hold.
 
 \begin{proposition}\label{family}
 For all $p>0,h\ge0$ there is an online policy whose cost against this adversary is at most $(r(p,h)+o(1))\OPT+O(1)$ as $N\to\infty$, where, with $k=\min(h,1)$,
@@ -124,15 +124,15 @@ For all $p>0,h\ge0$ there is an online policy whose cost against this adversary 
 with equality only at $p=x_0$ and $h=z-1/z$.
 \end{proposition}
 \begin{proof}
-The three values belong to three policies. 
+The three values belong to three policies. To bound the optimum from below we charge it separately for each phase or epoch, over disjoint time intervals: the orders placed in the interval, and the holding and delay costs of the batches released at its start. The last interval is extended to infinity.
 
-\emph{Never end the epoch.} Order when $d_i$ has delay cost $x$, where $x=1$ if $p>1$ and $x=p-\delta$ otherwise, and serve $F_1$ at the first order. The algorithm pays $N(1+x)+O(1)$. The optimum serves $d_i$ either by an order in $[a_i,a_{i+1})$, and these intervals are disjoint, or after paying at least $x$. So $\OPT\ge N\min(1,x)=Nx$. Let $\delta\to0$.
+\emph{Never end the epoch.} Order when $d_i$ has delay cost $x$, where $x=1$ if $p>1$ and $x=p-\delta$ with $\delta=p/(N+1)$ otherwise, and serve $F_1$ at the first order. The algorithm pays $N(1+x)+O(1)$. The charging intervals are $[a_i,a_{i+1})$ for $i<N$ and $[a_N,\infty)$. Either the optimum places an order in the interval, which costs $1$, or all of $d_i$ is served at $a_{i+1}$ or later and pays at least $x$. So $\OPT\ge N\min(1,x)=Nx$, and the ratio is at most $1+1/x+o(1)$, where $x\to\min(p,1)$.
 
-For the other two policies each epoch has one phase, with $x_1=p$. In the optimum, $d_1$ is served within $\eps\Lambda_e$ of $s_e$ or costs more than $2$. So each epoch costs the optimum at least $1$, and $[s_e,s_{e+1})$ contains an order or the epoch costs more than $2$.
+For the other two policies each epoch has one phase, with $x_1=p$. The charging intervals are $[s_e,s_{e+1})$ for $e<N$ and $[s_N,\infty)$. If no order is placed in $[s_e,s_e+\eps\Lambda_e]$, then all of $d_1$ waits longer than $\eps\Lambda_e$ and pays at least $W\eps/\kappa=8W^2>2$. So each epoch costs the optimum at least $1$: it contains an order, or it costs more than $2$.
 
 \emph{Serve $F_e$ at the first order.} The algorithm pays at most $1+p+h+\eps$ per epoch and the optimum at least $1$.
 
-\emph{Leave $F_e$ and serve it when its delay cost is $k$.} The algorithm pays $2+p+k$ per epoch. The optimum either uses two orders in $[s_e,s_{e+1})$ or pays more than $2$, or uses one order near $s_e$ and then pays at least $(1-\eps)h$ to serve $F_e$ there or at least $k$ to serve it after $s_{e+1}$. So it pays at least $1+k-\eps$.
+\emph{Leave $F_e$ and serve it when its delay cost is $k$} (for $k=0$, at its due date). The algorithm pays $2+p+k$ per epoch. If the optimum places two or more orders in the epoch's interval, or none in $[s_e,s_e+\eps\Lambda_e]$, the epoch costs it at least $2\ge1+k$. Otherwise it places exactly one order in the interval, within $\eps\Lambda_e$ of $s_e$. It may split $F_e$. The units of $F_e$ served by this order pay at least their share of $(1-\eps)h\ge(1-\eps)k$. The other units are served at $s_{e+1}$ or later, which is after the algorithm served $F_e$, so they pay at least their share of $k$. Together with the order this is at least $1+(1-\eps)k$.
 
 To bound $r$, suppose first $h\ge1$. If $p>1$ the first value is $2$; if $p\le1$ the third is $(3+p)/2\le2$. Now let $h<1$ and $h_0=z-1/z$. If $p\ge x_0$, the first value is at most $1+1/x_0=c$, with equality only at $p=x_0$. If $p\le x_0$ and $h\le h_0$, the second is at most $1+x_0+h_0=c$, with equality only if $p=x_0$, $h=h_0$. If $p\le x_0$ and $h>h_0$, the third is $1+\frac{1+p}{1+h}<1+\frac{1+x_0}{1+h_0}=c$ by \eqref{i3}. If $p=x_0$ and $h\ne h_0$, the last two cases show $r<c$.
 \end{proof}
@@ -140,24 +140,24 @@ To bound $r$, suppose first $h\ge1$. If $p>1$ the first value is $2$; if $p\le1$
 Each policy knows which adversary it faces. The proposition therefore says nothing about an algorithm with ratio $c$ on all inputs; it only says that a better lower bound needs a different construction.
 
 \section{What the bound changes, with an example}
-\paragraph{Who is affected.} Someone designing an online rule can stop looking for a guarantee of $2$ once customers may be served both early and late. The known guarantee $1+\varphi\approx2.618$ of \cite{SSU} can be lowered by at most $14.2\%$. Someone who quotes the factor $2$ of the rule ``wait until lateness has cost as much as one order'' cannot carry it over when advance orders are also taken.
+\paragraph{Who is affected.} Someone designing an online rule can stop looking for a guarantee of $2$ once customers may be served both early and late. The known guarantee $1+\varphi\approx2.618$ of \cite{SSU}, which holds in discrete time for every order cost, can be lowered by at most $14.2\%$. Someone who quotes the factor $2$ of the rule ``wait until lateness has cost as much as one order'' cannot carry it over when advance orders are also taken.
 
-\paragraph{One epoch in euros.} An order costs EUR~200, stock EUR~0.10 per unit and day, lateness EUR~1 per unit and day. A customer books 30 units for day 30, so shipping them today costs EUR~90 in holding, and EUR~87 tomorrow. Another customer needs 160 units today, so waiting costs EUR~160 per day. Suppose the planner waits one day.
+\paragraph{One epoch in euros.} An order costs EUR~200, stock EUR~0.10 per unit and day, lateness EUR~1 per unit and day. A customer books 30 units for day 30, so shipping them today costs EUR~90 in holding, and EUR~87 tomorrow. Another customer needs 160 units today, so waiting costs EUR~160 per day. Suppose the planner waits one day. The figures below are what this one round adds to each side. They leave out the cost of the next order, which both sides pay, so the quotients illustrate the argument and are not ratios of complete instances.
 \begin{itemize}
-\item \emph{Planner includes the 30 units}: $200+160+87=447$. Later events make an order on day 30 necessary anyway, so in hindsight the right choice was to ship the 160 units at once and the 30 units with that order: $200$. Ratio $2.24$.
-\item \emph{Planner leaves them} and orders again on day 33, when they have cost EUR~90 in lateness: $200+160+200+90=650$. In hindsight, one shipment of everything today, or the 30 units three days late with an order that is needed then anyway: $290$. Ratio $2.24$.
+\item \emph{Planner includes the 30 units}: $200+160+87=447$. Later events make an order on day 30 necessary anyway, so in hindsight the right choice was to ship the 160 units at once and the 30 units with that order: $200$. Quotient $2.24$.
+\item \emph{Planner leaves them} and orders again on day 33, when they have cost EUR~90 in lateness: $200+160+200+90=650$. In hindsight, one shipment of everything today, or the 160 units today and the 30 units just after day 33 with an order that is needed then anyway: $290$, ignoring the short extra wait after day 33. Quotient $2.24$.
 \item \emph{Planner orders sooner.} A new urgent batch arrives just after the truck has left, so again one later truck would have done.
 \end{itemize}
 The theorem needs many such epochs and, in the last case, each new batch larger than the one before by a factor of order $N^2$. This is not a description of real demand.
 
-\paragraph{Ordinary demand.} Table~\ref{sim} uses the same costs with random demand and compares two-parameter threshold rules with the exact optimum on whole days. Rule $(\theta,\eta)$ orders on the first day on which the lateness of overdue requests has cost at least $\theta K$, ships them, and adds future requests by due date while their holding cost is at most $\eta K$. Rule $(1,1)$ follows the single-item algorithm of \cite{MNR}. Rule $(1,0.618)$ uses the holding budget of \cite{SSU} with a simpler trigger, so it is not exactly their algorithm. Rule $(0.80,0.45)$ uses our $x_0$ and $h$; we have no worst-case guarantee for it. Typical costs are $10$ to $34\%$ above the optimum, far from the worst case. The bound is therefore no reason to change a rule that works on ordinary demand.
+\paragraph{Ordinary demand.} Table~\ref{sim} uses the same costs with random demand and compares two-parameter threshold rules with the exact optimum on whole days. Rule $(\theta,\eta)$ orders on the first day on which the lateness of overdue requests has cost at least $\theta K$, ships them, and adds future requests by due date while their holding cost is at most $\eta K$. Rule $(1,1)$ adapts the single-item algorithm (Algorithm~1) of \cite{MNR} to whole days and whole customer orders. Rule $(1,0.618)$ uses the holding budget of \cite{SSU} with a simpler trigger, so it is not exactly their algorithm. Rule $(0.80,0.45)$ uses our $x_0$ and $h$, unrounded; we have no worst-case guarantee for it. Typical costs are $10$ to $34\%$ above the optimum, far from the worst case. The bound is therefore no reason to change a rule that works on ordinary demand.
 
 \begin{table}[h]\centering
 \begin{tabular}{cccccc}
 orders/day & notice (days) & holding (EUR) & $(1,1)$ & $(1,0.618)$ & $(0.80,0.45)$\\\hline
 3 & 0--30 & 0.10 & 1.338 (1.366) & 1.301 (1.341) & 1.234 (1.293)\\
 3 & 0--10 & 0.10 & 1.193 (1.212) & 1.193 (1.212) & 1.142 (1.162)\\
-0.5 & 0--30 & 0.10 & 1.254 (1.324) & 1.254 (1.324) & 1.222 (1.300)\\
+0.5 & 0--30 & 0.10 & 1.260 (1.324) & 1.260 (1.324) & 1.228 (1.300)\\
 3 & 0--30 & 1.00 & 1.164 (1.184) & 1.129 (1.145) & 1.099 (1.124)
 \end{tabular}
 \caption{Cost divided by optimal cost: mean (largest) over 10 simulated years of 360 days. Poisson number of customer orders per day, size uniform on 1 to 5, notice uniform, $K=200$, lateness 1.00 per unit and day.}\label{sim}
@@ -179,7 +179,7 @@ We also went through the papers listed by Semantic Scholar as citing \cite{SSU,M
 \begin{itemize}
 \item The instances need a finely divisible time axis, or a very large order cost, and batches that grow extremely fast. For a fixed order cost in integer time the theorem gives nothing.
 \item The bound is for deterministic algorithms. We know of no randomized lower bound above $e/(e-1)$ for this model.
-\item The exact deterministic ratio lies in $[2.2469,2.6181]$. Is there an algorithm with ratio $c$? Can several announced batches, or urgent batches released during the wait for $F_e$, give more than $c$? Proposition~\ref{family} does not exclude either.
+\item In the discrete-time model of \cite{SSU}, with no limit on the order cost, the exact deterministic ratio lies in $[2.2469,2.6181]$. In continuous time our lower bound holds for every order cost; we have not checked that the upper bound carries over. Is there an algorithm with ratio $c$? Can several announced batches, or urgent batches released during the wait for $F_e$, give more than $c$? Proposition~\ref{family} does not exclude either.
 \item The accompanying program \texttt{verify.py} checks the identities exactly, the inequalities on a grid, and plays the adversary in exact arithmetic in about 2000 games, some with integer times. This tests the proof but does not replace it.
 \end{itemize}
 

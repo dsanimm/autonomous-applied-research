@@ -1,8 +1,8 @@
-"""Exact (integer) checks for claim.md.  F(h) = N! * value.  No floating point in any comparison.
+"""Exact (integer) checks for README.md.  F(h) = N! * value.  No floating point in any comparison.
 1. S<=4: optimal DP (all placements) = Leveling DP; inequalities (D), Schur, Lip of proof.md hold.
 2. Each grouping step of proof.md (Lemma 2 and the source-by-source inequalities) rechecked on real value tables, S=3,4.
-3. S=5..: Schur + Lip for the Leveling value up to a container count => Leveling optimal there.
-4. Brute-force simulation of the original labelled model (all orders) on small bays as an independent oracle."""
+3. S=5..: Schur + Lip for the Leveling value up to a container count => Leveling optimal there (proof.md, sections 2 and 5).
+4. Brute-force simulation of the original labelled model (all orders) on small bays as an independent oracle; blockers only, no extra moves."""
 import sys
 from math import factorial
 from itertools import permutations, product

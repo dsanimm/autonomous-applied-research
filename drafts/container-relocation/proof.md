@@ -3,7 +3,7 @@
 ## 1. Model and notation
 A bay has S stacks. One container is called at a time, uniformly at random among those remaining. The k containers above it are moved, one relocation each, from the top down, to other stacks; then the called container leaves. At most T containers fit in a stack. Identities of remaining containers carry no information (given any history the remaining order is uniform), so a state is the vector of stack heights h=(h_1,...,h_S), up to permutation of the stacks.
 
-V(h) = minimum expected total number of relocations **without** a height limit (T = infinity). e_i is the unit vector; |h| = sum of h_i. In writing "h+i+j" I mean h+e_i+e_j.
+V(h) = minimum expected total number of relocations **without** a height limit (T = infinity). This needs S ≥ 2. With S = 1 there is no other stack to move to, so only bays with N ≤ 1 can be emptied, and then nothing is moved. e_i is the unit vector; |h| = sum of h_i. In writing "h+i+j" I mean h+e_i+e_j.
 
 *Fill operator.* For a function u on vectors of heights of some set of stacks, Φu(o) = min_x u(o+x). Φ^n is the n-fold iterate (Φ^0 = identity); Φ^n u(o) is the least value of u reachable by adding n containers to o.
 
@@ -11,7 +11,7 @@ If a container of stack i with m containers below it is called, k = h_i-1-m relo
 
 (1) N V(h) = Σ_i C(h_i,2) + Σ_i Σ_{m=0}^{h_i-1} Φ^{h_i-1-m} V_m (h_{-i}).
 
-**Reduction of the height limit.** Some remaining container can always be retrieved within limit T iff N ≤ (S-1)T+1: calling the bottom container of a stack of height h_i needs h_i-1 ≤ (S-1)T-(N-h_i) free places. When this holds, every relocation finds another stack with a free place, so a lowest other stack has one, and N only decreases. Hence Leveling (put each blocking container on a lowest other stack) never meets the limit, and its expected cost does not depend on T. The optimum with a limit is at least the optimum without. So it suffices to prove Leveling optimal for T = infinity.
+**Reduction of the height limit.** Take a bay with no stack above T. Every possible sequence of calls can be served within limit T until the bay is empty iff N ≤ (S-1)T+1. Calling the bottom container of a stack of height h_i needs h_i-1 free places in the other stacks, which have (S-1)T-(N-h_i); this is the condition N ≤ (S-1)T+1, for every nonempty stack i. (In a fuller bay some calls can still be served, for instance a top container, but not all.) When the condition holds, every relocation finds another stack with a free place, so a lowest other stack has one, and N only decreases. Hence Leveling (put each blocking container on a lowest other stack) never meets the limit, and its expected cost does not depend on T. The optimum with a limit is at least the optimum without. So it suffices to prove Leveling optimal for T = infinity.
 
 ## 2. Inequalities
 Let f be a symmetric function of height vectors. Consider, with indices being distinct stacks unless said otherwise:
@@ -26,9 +26,9 @@ Let f be a symmetric function of height vectors. Consider, with indices being di
 
 **Lemma 1.** Symmetry and (D) with j=k imply (Schur). *Proof.* Fix the other stacks and s=h_a+h_b; g(i)=f(height i on a, s-i on b) satisfies g(i+1)+g(i-1) ≥ 2g(i) and g(i)=g(s-i). A convex function symmetric about s/2 is nondecreasing for arguments moving away from s/2. Since s-h_a=h_b ≤ h_a-1 < h_a, h_a-1 is no farther from s/2 than h_a, so g(h_a-1) ≤ g(h_a). ∎
 
-So, for f with (Schur), Φf(o)=f(o+x) for any lowest stack x of o. (If x is lowest and y is not, o+y is turned into o+x by moving one container from y, height ≥ o_x+2, to x, height o_x.)
+**Greedy filling is best.** Let f be symmetric with (Schur), and let x be a lowest stack of o. Then for every n ≥ 1 some best way of adding n containers to o puts at least one on x. *Proof.* Take a best way γ that puts none on x, and let y be a stack that receives one. After filling, y has height at least o_y+1 ≥ o_x+1, and x still has height o_x. By (Schur), moving one of the additions from y to x does not raise f. ∎ So we may put the first container on x, and then repeat the argument from o+x with n-1 containers. By induction on n, Φ^n f(o) is the value of f after adding n containers one at a time, each to a currently lowest stack, whichever way ties are broken. In particular Φf(o)=f(o+x). Only (Schur) for f is used, so this holds for any number of stacks.
 
-**If V satisfies (Schur) for all totals, Leveling is optimal**: every minimum in (1) is attained by adding each container to a currently lowest stack. (With total n-1 known, this gives optimality for total n.)
+**If V satisfies (Schur) for all totals, Leveling is optimal**: each V_m then satisfies (Schur) on the other stacks, so every minimum Φ^n V_m in (1) is attained by adding each container to a currently lowest stack. (With total n-1 known, this gives optimality for total n.)
 
 **Lemma 2.** Let u be symmetric on r ≤ 3 stacks and satisfy (D). Then Φu does too; hence so does Φ^n u.
 *Proof.* Let x be a lowest stack of z+2p and y a lowest stack of z+j+k. We need places x', y' with
@@ -46,9 +46,9 @@ If p is lowest in z+2p, it is lowest in z+j+k (p is lower there, the others no l
 - (j,g): x'=j, y'=g. With w=z+j the claim is u(w+2p)+u(w+j+g) ≥ u(w+p+j)+u(w+p+g): (D). ∎
 
 ## 3. Main induction
-**Theorem.** For S ≤ 4, V satisfies (D), (Schur) and (Lip) for every total. Hence Leveling is optimal for every bay with at most four stacks and every height limit that permits emptying.
+**Theorem.** For 2 ≤ S ≤ 4, V satisfies (D), (Schur) and (Lip) for every total. Hence Leveling is optimal for every bay with at most four stacks and every height limit that permits emptying.
 
-For S=1 emptying is possible only if N ≤ 1, and nothing is ever moved. Let S be 2, 3 or 4. Totals 0 and 1: all values are 0 and the inequalities are trivial. Let N ≥ 2 and assume all three for total N-1. For each fixed m, u=V_m is a symmetric function on S-1 ≤ 3 stacks satisfying (D), because (D) for V holds with the stack of height m untouched. Put **u_n = Φ^n V_m** (m will be clear); by Lemma 2 each u_n satisfies (D), so by Lemma 1 (Schur). All uses below are at total N-1.
+For S=1 emptying is possible only if N ≤ 1, and nothing is ever moved, so the last sentence is trivial there. Let S be 2, 3 or 4. Totals 0 and 1: all values are 0 and the inequalities are trivial. Let N ≥ 2 and assume all three for total N-1. For each fixed m, u=V_m is a symmetric function on S-1 ≤ 3 stacks satisfying (D), because (D) for V holds with the stack of height m untouched. Put **u_n = Φ^n V_m** (m will be clear); by Lemma 2 each u_n satisfies (D), so by Lemma 1 (Schur). All uses below are at total N-1.
 
 ### 3a. (D) for total N, j≠k
 Let z have total N-2, and write P,J,K for z_p,z_j,z_k, and g for the remaining stack (if S=4), G its height. Let
@@ -61,7 +61,7 @@ We show N[V(R)+V(L)-V(C1)-V(C2)] ≥ 0 using (1). "Δ" denotes the combination R
 
 *Calls in p, m ≤ P-1.* Put n=P-1-m ≥ 0 and o=(J,K,G). The contribution is
  u_n(o+j+k) + u_{n+2}(o) - u_{n+1}(o+j) - u_{n+1}(o+k).
-Here u_{n+2}(o)=u_n(o+x+y), x lowest in o and y lowest in o+x. And u_{n+1}(o+j) ≤ u_n(o+j+x'), u_{n+1}(o+k) ≤ u_n(o+k+y') for any x',y'.
+Here u_{n+2}(o)=u_n(o+x+y), x lowest in o and y lowest in o+x. And u_{n+1}(o+j) ≤ u_n(o+j+x'), u_{n+1}(o+k) ≤ u_n(o+k+y') for any x',y'. Putting these bounds in place of the two subtracted terms gives a lower bound for the contribution. Below, "equality" means that this lower bound is exactly 0. It does not say that the bounds are the true minima.
 - {x,y}={j,k}: take x'=k, y'=j. Equality.
 - x=y=j: x'=j, y'=j. Equality. Likewise x=y=k with x'=k, y'=k.
 - {x,y}={j,g}: x'=g, y'=j. Equality. Likewise {k,g} with x'=k, y'=g.
@@ -86,7 +86,7 @@ R=z+2p, L=z+2j, and C=z+p+j counted twice; let the other stacks (at most two) be
 
 *Calls in g or g'.* The heights there agree, and (D) for u_n gives ≥0.
 
-*Calls in p, m ≤ P-1.* n=P-1-m, o=(J,G). Contribution u_n(o+2j)+u_{n+2}(o)-2u_{n+1}(o+j), with u_{n+2}(o)=u_n(o+x+y) as before.
+*Calls in p, m ≤ P-1.* n=P-1-m, o=(J,G). Contribution u_n(o+2j)+u_{n+2}(o)-2u_{n+1}(o+j), with u_{n+2}(o)=u_n(o+x+y) and "equality" as before.
 - x=y=j: equality on bounding each u_{n+1}(o+j) ≤ u_n(o+2j).
 - {x,y}={j,g}: bound one copy by u_n(o+j+g), the other by u_n(o+2j). Equality. Same for g'.
 - x,y∈{g,g'} (equal or not): bound the copies by u_n(o+j+x) and u_n(o+j+y); then it is (D) with j in the role of p.
@@ -110,9 +110,9 @@ Let h'=h-e_a+e_b, A=h_a, B=h_b. If A ≤ B+1, then h is h' with one container mo
 Sum: N[V(h)-V(h')] ≤ (A-1-B)+B+Σ_{i≠a,b}h_i = N-1-B. So V(h)-V(h') ≤ (N-1-h_b)/N < 1. ∎ (Theorem)
 
 ## 4. Extra moves do not help
-Suppose moves of any top container to any other stack are also allowed at any time (cost 1 each), also before the next call is known. **Whenever V satisfies (Schur) and (Lip) (so for S ≤ 4), the optimum is still V.**
+Suppose moves of any top container to any other stack are also allowed at any time (cost 1 each), also before the next call is known. **Whenever V satisfies (Schur) and (Lip) (so for 2 ≤ S ≤ 4), the optimum is still V.**
 *Proof.* Induct on N; the value after the retrieval is V of the heights then. Before a call, a move changes h by one transfer and by (Lip) costs at least what it gains. During a retrieval from stack i with k containers above the target, let the moves out of stack i number k+ρ, with ρ moves back onto it, and let q moves be between other stacks. The cost is k+2ρ+q. The other stacks change from o to o+α-δ with |α|=k+ρ+q, |δ|=ρ+q. Split α=α1+α2 with |α1|=k. Then o+α1 is a result of plain relocation, and o+α-δ follows from it by |δ| transfers, each lowering V by at most 1. So the plain retrieval costs at most k+V(o+α1 and m) ≤ k+ρ+q+V(final) ≤ the cost with extra moves. A height limit only removes options, and Leveling stays feasible. ∎
 
 ## 5. Five or more stacks: finite check
-If Leveling's own value function satisfies (Schur) for totals ≤ n, induction on (1) shows it equals V for totals ≤ n. `verify.py big` checks this, and (Lip), in exact integers; output in `verify_big.txt`.
+If Leveling's own value function satisfies (Schur) for totals ≤ n, induction on (1) shows it equals V for totals ≤ n: if the two agree for smaller totals, "Greedy filling is best" in section 2, which needs only (Schur), shows that every minimum in (1) is attained by Leveling. `verify.py big` checks this, and (Lip), in exact integers; output in `verify_big.txt`.
 Where the proof stops: in Lemma 2 (j≠k, x a fourth stack g, y=p) and in "calls in p" with x≠y both outside {j,k}, one would need u(w+p+g)+u(w+j+k) ≥ u(w+p+j)+u(w+g+k) for four different stacks. This is false in general for V (e.g. S=5, w=(2,2,1,0,0), pairs {1,2},{3,4}), although (D) itself held in every case computed.

@@ -1,4 +1,4 @@
-"""Re-checks the core of claim.md and claim2.md (about a minute, standard library + NumPy). Exits nonzero on failure."""
+"""Re-checks the core of README.md and proof.md (about a minute, standard library + NumPy). Exits nonzero on failure."""
 import os
 for v in("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"): os.environ[v]="1"
 import math, random, numpy as np
@@ -9,7 +9,7 @@ H=F(1,2)
 def ok(c,msg):
     print(("ok   " if c else "FAIL ")+msg)
     if not c: raise SystemExit(1)
-# --- claim 1: bound g(p)=max over all rules f with E f=1/2 of E[f(K-Np)]/(pq) (exact Neyman-Pearson optimum) never exceeds N 2^(1/N)/2
+# --- no recycle (proof.md, section 1): bound g(p)=max over all rules f with E f=1/2 of E[f(K-Np)]/(pq) (exact Neyman-Pearson optimum) never exceeds N 2^(1/N)/2
 worst=0
 for N in range(1,61):
     top=N*2**(1/N)/2
@@ -23,7 +23,7 @@ ok(worst<1+1e-9,"no-recycle bound on a P grid, N=1..60; worst ratio %.12f"%worst
 for N in range(2,9):
     rt=[(i+1 if i<N-1 else 'C','T') for i in range(N)]; lo,hi=root(rt,0,H,F(1)); S=float(solve(rt,lo)[1])
     ok(abs(S-N*2**(1/N)/2)<1e-8,"cleaner line N=%d: S=%.6f at P=%.5f"%(N,S,lo))
-# --- exhaustive N<=4, both measures, and the P=1/2 reading
+# --- exhaustive N<=4 with floating-point roots, both measures, and the P=1/2 reading (exact version: certify.py)
 for N,rr,rn in((1,1,1),(2,1.463525492,2**.5),(3,2,1.5*2**(1/3)),(4,2.478517228,2*2**.25)):
     b=[-9,-9]; half=-9
     for key,(d,c) in ce.run(N).items():
@@ -41,7 +41,7 @@ for N,rr,rn in((1,1,1),(2,1.463525492,2**.5),(3,2,1.5*2**(1/3)),(4,2.478517228,2
                 s=((k*a*w).sum()/(a*w).sum()-(k*t*w).sum()/(t*w).sum())/(4*p*(1-p)); b[cy]=max(b[cy],s)
     ok(abs(b[0]-rn)<1e-6 and abs(max(b)-rr)<1e-6 and max(b)<=(N+1)/2+1e-6,"N=%d exhaustive: best %.6f, without recycle %.6f; without recycle read at P=1/2: %.4f"%(N,max(b),b[0],half))
     ok(abs(half-{1:1,2:1,3:1.25,4:1.5}[N])<1e-12,"   P=1/2 reading")
-# --- claim 2: circuits above (N+1)/2
+# --- circuits above (N+1)/2: S evaluated exactly at one end of a narrow bracket of the root (bounds at the root itself: certify.py)
 ex={5:("1,2 3,0 0,4 C,0 2,T",0,.5,.56),6:("1,T 2,T 3,T 4,0 5,0 3,C",0,.90,.93),8:("2,4 4,3 6,0 4,T 0,1 C,6 7,2 5,2",0,.50,.55)}
 for N,(s,f,lo,hi) in ex.items():
     rt=parse(s); lo,hi=root(rt,f,F(lo).limit_denominator(1000),F(hi).limit_denominator(1000)); R,S,T=solve(rt,lo,f)

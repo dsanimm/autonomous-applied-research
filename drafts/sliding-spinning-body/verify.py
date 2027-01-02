@@ -1,4 +1,4 @@
-"""Re-check of claim.md / proof.md. Needs NumPy, SciPy. Exit code 1 on failure."""
+"""Re-check of README.md / proof.md. Needs NumPy, SciPy. Exit code 1 on failure."""
 import os
 for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'
 import numpy as np

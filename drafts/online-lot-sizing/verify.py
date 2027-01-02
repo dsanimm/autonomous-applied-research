@@ -185,12 +185,12 @@ def ordinary(seed, rate, notice, al, be, K, T=360):
         return cost
     INF = 1e18; best = np.full(E+1, INF); best[0] = 0; ans = INF      # index day+1; 0 = no order yet
     for j in range(E):
-        lo = max(0, j-100)
-        for i in range(lo, j+1):                              # previous order on day i-1
-            if best[i] >= INF: continue
+        for i in range(j, -1, -1):                            # previous order on day i-1; i = 0: none
             m = (t > i-1) & (t <= j); cj = be*(j-t[m]); ci = np.where(a[m] <= i-1, al*(t[m]-i+1), INF) if i else INF
-            best[j+1] = min(best[j+1], best[i]+K+(q[m]*np.minimum(ci, cj)).sum())
-        if j >= T-1: ans = min(ans, best[j+1]+al*(q*(t-j))[t > j].sum())
+            v = K+(q[m]*np.minimum(ci, cj)).sum()
+            if v >= best[j+1]: break                          # v only grows as i falls, so no earlier i is better
+            best[j+1] = min(best[j+1], best[i]+v)
+        if j >= int(a.max()): ans = min(ans, best[j+1]+al*(q*(t-j))[t > j].sum())
     return [rule(1, 1)/ans, rule(1, .618)/ans, rule(x0, h0)/ans]
 
 def main_ok(c, full=True, say=lambda *_: None):

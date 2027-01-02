@@ -161,6 +161,10 @@ chk("Section 5 network: its heat input obeys Theorem 1 for its own products", wl
 chk("Theorem 3: its heat input tends to the stated minimum", wg < 2e-3, f"largest relative gap {wg:.1e}")
 chk("Theorem 2: best Theorem 1 value for pure products equals the stated minimum", wt < 1e-9, f"{wt:.1e}")
 
+# a feed in two streams that are not in equilibrium, yet lose nothing at the controlling split (text after Theorem 2)
+al = np.array([4., 2., 1.]); k = al/(al - 3); liq = .1*np.array([1, 0, 8])/9; vap = np.array([.5, .5, 0]); b = peaks(al, liq + vap, 1.) - 1
+chk("separate feed streams out of equilibrium, no loss at the controlling split", max(abs(k @ liq), abs(k @ vap - 1), abs(b[0] - 47/45)) < 1e-12 and b[0] > b[1], f"{b[0]:.5f} and {b[1]:.5f}")
+
 # ---------------------------------------------------------------- 4. finite ternary network simulated from scratch
 def petlyuk(al, f, h, N, over):
     """six sections of N stages (columns ABC, AB, BC), one condenser, one reboiler, product B drawn as liquid between the columns"""

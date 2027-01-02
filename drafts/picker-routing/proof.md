@@ -49,8 +49,8 @@ Hence deleting the double option from every subaisle that is in an outer block, 
  Suppose T is extremal, [i,1] is double and u_i has no horizontal edge. By Claim 2, u_i is the depot. Slide as in Lemma 2. The chain leads from u_i downwards, so u = u_i, and T' is extremal with [j,1] double and the horizontal edge u_i u_j present. This is the case just excluded. QED
 
 ## Corollaries
-0. *Several candidate positions per article.* Adding points to a subaisle never increases g. So if the gap over all positions that might be visited is already >= w, the double can be dropped whichever of them are chosen.
-1. *Empty subaisles.* If L_r >= w for all spacings, an empty subaisle never needs a double. More generally a needed double in block r requires n_p + 1 > L_r/w, that is at least floor(L_r/w) picks, in each of two adjacent subaisles of an interior block.
+0. *Several candidate positions per article.* Adding points to a subaisle never increases g. Compute g for every subaisle with all positions that might be visited, and the depot, present. Suppose that for each aisle j next to aisle i, at its own spacing w, at least one of g[i,r] and g[j,r] is >= w. Then no neighbour satisfies Theorem 1(a), and the double of [i,r] can be dropped whichever positions are chosen, as long as at least two aisles are in use. One neighbour that fails the test is not enough when there are two.
+1. *Empty subaisles.* If L_r >= w for all spacings, an empty subaisle never needs a double. More generally, if a double in block r is needed, some neighbour at spacing w satisfies Theorem 1(a). Then both of these subaisles of an interior block have n_p + 1 > L_r/w, that is at least floor(L_r/w) points to visit strictly inside, where a depot inside the subaisle counts as one.
 2. *Price of forbidding doubles.* Applying Lemma 1 to the doubles of T one after another (the single neighbour of each double is never altered) gives a tour subgraph without doubles of length at most OPT + sum over doubles of 2(w - g[i,r]), with w the spacing to the neighbour used.
 
 ## Theorem 2 (the gap condition cannot be weakened)
@@ -89,4 +89,4 @@ Let all three blocks have length L and let Q, Q' be non-empty pick sets for two 
 Together with Theorem 1(a) the condition "both largest gaps are below the aisle spacing" is exactly what the picks of two adjacent subaisles must satisfy for the pair to be able to play this part.
 
 ## Corollary 4 (size of the saving)
-With equal blocks of length L >= w + max(2h + e, 2e), forbidding doubles lengthens the optimum by the factor 1 + 2(w - G)/(4w + 6L + 6e). For G, h, e -> 0 and L -> w this tends to 6/5; for L = 2w it tends to 9/8. (Instances near the limit have very many picks.) I do not claim that 6/5 is the worst case.
+In Theorem 2 with G < w and equal blocks of length L >= w + max(2h + e, 2e), which gives mu >= w, forbidding doubles lengthens the optimum by the factor 1 + 2(w - G)/(4w + 6L + 6e). For G, h, e -> 0 and L -> w this tends to 6/5; for L = 2w it tends to 9/8. (Instances near the limit have very many picks.) I do not claim that 6/5 is the worst case.

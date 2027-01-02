@@ -88,7 +88,7 @@ def compose(f, g):               # f after g
     return {x: ''.join(f[y] for y in g[x]) for x in 'abc'}
 def A_(x, y): d = dict(zip('abc', 'abc')); d[x] = x+y; return d
 def P_(x, y): d = dict(zip('abc', 'abc')); d[x] = y+x; return d
-def certificate(s, k):           # Step 5 of proof.md
+def certificate(s, k):           # Step 4 of proof.md
     U, V, W = s; i = U.index(U.strip('a')); y, z = U.strip('a'), V.strip('a')
     w = U+V+W; L = k+2
     pos = [j for j, c in enumerate(w) if c != 'a']

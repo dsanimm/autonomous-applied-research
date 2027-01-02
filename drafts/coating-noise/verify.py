@@ -1,4 +1,4 @@
-"""Checks claim.md / claim2.md. ~1 min, 1 thread. Exits 1 on failure."""
+"""Checks README.md and proof.md. ~1 min, 1 thread. Exits 1 on failure."""
 import sys
 from front import *
 from adv import T_grad
@@ -12,6 +12,15 @@ def rate(v):
     c=third.cellrate((nL,nH),(1.,gam),np.abs(v)); return -c
 r=min((minimize(rate,x0,method='Nelder-Mead',options=dict(xatol=1e-11,fatol=1e-15)) for x0 in ([.2,.08],[.172,.119],[.25,.05])),key=lambda r:r.fun)
 chk('k equals best doublet rate',abs(-r.fun-k)<1e-9,'k=%.6f doublet %s n.z sum %.4f'%(k,np.round(r.x,5),nL*r.x[0]+nH*r.x[1]))
+# closed form for costs gamma>1, =1, <1 (proof section 1): switch equation, and decay rate of the doublet
+for g_ in (9.5,1.,.3):
+    l=lam_star([(nL,1.),(nH,g_)]); mu=l/TP; at=atan
+    if g_==1: dH=pi/2+at(mu/nH); dL=pi/2-at(mu/nL); lhs=.5*log((mu*mu+nH**2)/(mu*mu+nL**2))
+    else:
+        t1,t2=sorted(np.roots([mu*(g_-1),nL**2-nH**2,mu*(g_*nL**2-nH**2)]).real); p,q=(nH,nL) if g_>1 else (nL,nH)   # p between the roots
+        din=at(t2/p)-at(t1/p); out=pi-at(t2/q)+at(t1/q); dH,dL=(din,out) if g_>1 else (out,din)
+        lhs=.5*log((t2**2+q*q)*(t1**2+p*p)/((t1**2+q*q)*(t2**2+p*p)))
+    chk('closed form at cost ratio %g'%g_,min(dH,dL)>0 and abs(lhs-mu*(g_*dH/nH+dL/nL))<1e-10 and abs(third.cellrate((nL,nH),(1.,g_),(dL/TP/nL,dH/TP/nH))-2*l)<1e-9,'lam* %.6f'%l)
 # potential extrema by dense scan
 fa,fb=e.ends(n0,ns); th=np.linspace(0,pi,40001); chk('S from closed-form candidates = dense scan',abs(max(map(fa,th))-min(map(fb,th))-S)<1e-7,'S=%.6f 4e^-2S=%.4f'%(S,4*np.exp(-2*S)))
 # 2 inequality on random stacks (also other parameters)
@@ -32,9 +41,10 @@ chk('bound attained by designs N=0..26',True,'phi_N step %.5f'%(R[1][0]-R[0][0])
 ph,T=R[5]; chk('fitted line above an actual design for every ge in [7.85,7.95]',all(line(ph,x)>T for x in np.linspace(7.85,7.95,11)),'phi %.4f T %.5f line(7.9) %.5f'%(ph,T,line(ph,7.9)))
 print('   N=5 design d/lambda0:',[('LH'[j],round(float(x),4)) for j,x in design(e,a,b+5*pi)])
 env=lambda ph:1/cosh(ls*ph+S)**2
-x=brentq(lambda p:line(p,7.9)/env(p)-1,4,12); print('   7.9 line crosses the proved bound at phi=%.3f T=%.4f; at T=6e-6 noise %.4f'%(x,env(x),brentq(lambda p:line(p,7.9)-6e-6,10,30)))
+rd=[(nL,.0247)]+[(nH,.0741),(nL,.2330)]*5+[(nH,.0696)]; pr=sum(d_*(gam if n_==nH else 1) for n_,d_ in rd); chk('the same stack with printed (rounded) thicknesses',trans(rd,n0,ns)<line(pr,7.9),'phi %.5f T %.5f line %.5f'%(pr,trans(rd,n0,ns),line(pr,7.9)))
+x=brentq(lambda p:line(p,7.9)/env(p)-1,4,12); print('   7.9 line crosses the proved bound at phi=%.4f T=%.6f; at T=6e-6 noise %.4f'%(x,env(x),brentq(lambda p:line(p,7.9)-6e-6,10,30)))
 slope=lambda g_:8*nL*nH*log(nH/nL)/(nL*g_+nH); ge=(8*nL*nH*log(nH/nL)/k-nH)/nL
-print('   slope(7.9)=%.5f k=%.5f quarter-wave %.5f matching ge=%.4f'%(slope(7.9),k,slope(9.5),ge)); chk('ge with right slope violated at N=26',line(R[26][0],ge)>R[26][1],'ratio %.4f'%(line(R[26][0],ge)/R[26][1]))
+print('   slope(7.9)=%.5f k=%.5f quarter-wave %.5f matching ge=%.9f'%(slope(7.9),k,slope(9.5),ge)); chk('ge with right slope violated at N=26',line(R[26][0],ge)>R[26][1],'ratio %.4f'%(line(R[26][0],ge)/R[26][1]))
 # 4 exact minima
 for T0,Nc,pub in ((6e-3,9,9.1054),(1e-4,16,15.300),(6e-5,16,16.076),(1e-5,19,18.786),(6e-6,20,19.560)):
     Q=minnoise(mats,n0,ns,T0,(Nc-1,Nc,Nc+1)); q=min(Q); 

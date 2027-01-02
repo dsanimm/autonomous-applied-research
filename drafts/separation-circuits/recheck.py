@@ -1,4 +1,4 @@
-"""Checks README.md and README.md with code written separately from run a. Needs gcc. About 3 minutes with N=6 (argument 5 stops at five units).
+"""Checks README.md and proof.md (floating-point roots) with code written separately from run a. Needs gcc. About 3 minutes with N=6 (argument 5 stops at five units).
 1. every layout up to six units: maxima of S and of the log-odds slope, with and without recycle, and no-recycle slopes at P=1/2
 2. flow bound = sequential Cramer-Rao bound: (dR/dP)^2 <= T R(1-R)/(P(1-P)), on random circuits, by simulation-free linear algebra
 3. two-unit figures used in the text"""

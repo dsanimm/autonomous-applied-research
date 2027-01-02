@@ -1,27 +1,43 @@
 # n<=4: for every branch of the nucleolus computation (positive circuits) and every player p,
-# LP over monotone subadditive c: max N_h(p)-N(p) subject to the branch's tightness. Exact rational dual check.
+# LP over monotone subadditive c: max N_h(p)-N(p) subject to the branch's tightness.
+# Branch list and ranks in exact rational arithmetic; each LP answer confirmed by an exact rational dual check.
 import numpy as np, itertools, sys, time
 from fractions import Fraction as Fr
+from functools import lru_cache
 from scipy.optimize import linprog
 
-def rank(V): return np.linalg.matrix_rank(np.array(V,float),1e-9) if len(V) else 0
+@lru_cache(None)
+def _null(rows,m):
+    """basis of {x: rows x = 0}, m columns, exact rationals"""
+    A=[[Fr(v) for v in r] for r in rows];piv=[];r=0
+    for j in range(m):
+        k=next((i for i in range(r,len(A)) if A[i][j]!=0),None)
+        if k is None: continue
+        A[r],A[k]=A[k],A[r];q=A[r][j];A[r]=[a/q for a in A[r]]
+        for i in range(len(A)):
+            if i!=r and A[i][j]!=0: q=A[i][j];A[i]=[a-q*b for a,b in zip(A[i],A[r])]
+        piv.append(j);r+=1
+    out=[]
+    for j in range(m):
+        if j not in piv:
+            x=[Fr(0)]*m;x[j]=Fr(1)
+            for i,c in enumerate(piv): x[c]=-A[i][j]
+            out.append(x)
+    return out
+def rank(V):
+    return len(V[0])-len(_null(tuple(map(tuple,V)),len(V[0]))) if len(V) else 0
 def circuits(n,fixed,cand):
-    """minimal sets C of cand with sum_{C} l_S 1_S in span(fixed), l>0"""
+    """minimal sets C of cand with sum_{C} l_S 1_S in span(fixed), l>0. Exact.
+    K = basis of the vectors orthogonal to fixed, so 1_S lies in span(fixed) iff 1_S K = 0. C qualifies iff the
+    relations sum l_S 1_S K = 0 form a line spanned by a vector with all entries of one strict sign."""
     M=lambda S:[S>>i&1 for i in range(n)]
-    F0=[M(S) for S in fixed];r0=rank(F0);out=[]
-    cand=[S for S in cand if rank(F0+[M(S)])>r0]
-    for k in range(2,n-r0+2):
+    K=_null(tuple(tuple(M(S)) for S in fixed),n)
+    v={S:[sum(a*b for a,b in zip(M(S),k)) for k in K] for S in cand}
+    cand=[S for S in cand if any(v[S])];out=[]
+    for k in range(2,len(K)+2):
         for C in itertools.combinations(cand,k):
-            if rank(F0+[M(S) for S in C])!=r0+k-1: continue
-            if any(set(d)<=set(C) for d in out): continue
-            A=np.array([M(S) for S in C]+F0,float).T
-            # unique relation mod span
-            u,s,vt=np.linalg.svd(A);N=vt[rank(A.T):]
-            N=N[:,:k];j=np.argmax(np.abs(N).sum(1));v=N[j]
-            # all null vectors restricted to C are proportional
-            if min(abs(v))<1e-9: continue
-            v=v*np.sign(v[0])
-            if min(v)>1e-9: out.append(C)
+            N=_null(tuple(tuple(v[S][j] for S in C) for j in range(len(K))),k)
+            if len(N)==1 and (min(N[0])>0 or max(N[0])<0): out.append(C)
     return out
 def branches(n,happy):
     F=(1<<n)-1;res=[]

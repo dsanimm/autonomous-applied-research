@@ -145,7 +145,7 @@ for n in range(16,42,2):
     for _ in range(150):
         p=list(range(n));rng.shuffle(p);need(t.solve(list(zip(p[::2],p[1::2]))) is None,'sampled pairing')
 print('extension n=16..40 OK',round(time.time()-t0,1))
-# 4. nine clubs with a bye (team 9 = bye): two clubs of a pair never both at home
+# 4. nine clubs with a bye (team 9 = bye): exactly one club of a pair at home whenever both play
 R=D['R9_bye'];need(is_1f(R[:9],10) and is_1f(R[9:],10),'nine')
 opp=[{v:w for e in X for v,w in(tuple(e),tuple(e)[::-1])} for X in R]
 def nine(pairs):
@@ -164,4 +164,27 @@ def nine(pairs):
 c=0
 for Q in matchings(list(range(9))):
     if len(Q)==4: c+=1;need(not nine(Q),'nine pairing')
-need(c==945,'945');print('n=9 with byes: none of 945 choices works');print('ALL OK',round(time.time()-t0,1))
+need(c==945,'945');print('n=9 with byes, exactly one of a pair at home whenever both play: none of 945 choices works')
+# weaker rule: the two clubs of a pair are never both at home (both may be away). One Boolean per two clubs = smaller club's home bit
+# at their first meeting; "not both home" gives implications; solvable iff no Boolean implies its negation and conversely (2-SAT).
+home=[];met=set()
+for X in R:
+    h={}
+    for e in X:
+        a,b=sorted(e)
+        if b<9: s=(a,b) in met;met.add((a,b));h[a]=(a,b,s);h[b]=(a,b,not s)
+    home.append(h)
+def weak(pairs):
+    no=lambda l:(l[0],l[1],not l[2]);adj={}
+    for h in home:
+        for a,b in pairs:
+            if a in h and b in h: adj.setdefault(h[a],[]).append(no(h[b]));adj.setdefault(h[b],[]).append(no(h[a]))
+    def leads(s,t):
+        seen={s};st=[s]
+        while st:
+            for y in adj.get(st.pop(),()):
+                if y not in seen: seen.add(y);st.append(y)
+        return t in seen
+    return not any(leads((a,b,True),(a,b,False)) and leads((a,b,False),(a,b,True)) for a,b in met)
+c=sum(weak(Q) for Q in matchings(list(range(9))) if len(Q)==4)
+need(c==541,'541');print('n=9 with byes, only never both at home: 541 of 945 choices work');print('ALL OK',round(time.time()-t0,1))

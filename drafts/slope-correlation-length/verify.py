@@ -1,7 +1,7 @@
 """Checks for paper.tex. NumPy/SciPy only, about a minute, one thread.  Exit code 1 if any check fails.
 python -B verify.py            normal run
 python -B verify.py --plant    replaces (b0+sigma) by (b0-sigma) in Theorem 1, i.e. R-1/2 by R+1/2; must fail"""
-import os,sys
+import math,os,sys
 for k in('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ[k]='1'
 import numpy as np
 from scipy.optimize import minimize
@@ -42,6 +42,8 @@ f,o,H,J,g2,R=tab[60];h=.02                     # Corollary 2: R-1=-Laplacian of 
 lap=sum(best(f,(h*a,h*b),o.x).fun for a,b in((1,0),(-1,0),(0,1),(0,-1)));lap=(lap-4*o.fun)/h/h
 ck('five-run formula gives the same R (60 deg)',abs(1-lap/g2-R)<.005,f'{1-lap/g2:.4f} against {R:.4f}')
 ck('switch factors of safety, 60 deg, V=0.3,0.5,1',np.allclose([switchF(V,R) for V in(.3,.5,1.)],[1.097,1.272,2.111],atol=.002))
+def se(t,h):                                   # standard error when draws come in blocks (z,-z) of h each: use the independent pair means
+    a=t.reshape(-1,2,h).mean(1).ravel();return a.std(ddof=1)/a.size**.5
 # ---- low-variance simulation: P(Y_0<=threshold) averaged over the field given Y_0
 rng=np.random.default_rng(5)
 def simulate(P,w,b,c0,th,sg,n=6000):
@@ -58,7 +60,7 @@ def simulate(P,w,b,c0,th,sg,n=6000):
             y=(lo+hi)/2;f=((b[:,None]+np.log(np.einsum('mqn,q,mqn->mn',np.exp(sg*c[:,:,None]*y),w,EZ))/sg).min(0)<0);lo=np.where(f,y,lo);hi=np.where(f,hi,y)
         T.append((lo+hi)/2)
     t=norm.cdf(np.concatenate(T)/np.sqrt(v))
-    return t.mean(),t.std()/len(t)**.5
+    return t.mean(),se(t,250)
 q8,w8=np.polynomial.legendre.leggauss(8);q8=(q8+1)/2;w8=w8/2
 # Theorem 1 on toe circles, 60 deg, lognormal, both signs of the coefficient
 Linv=np.linalg.inv(np.linalg.cholesky(H)).T
@@ -83,19 +85,33 @@ for b0 in(.5,2.):
         th=400.;t=1/th;v=np.sqrt(np.pi)*erf(t)/t+np.expm1(-t*t)/t**2;r=np.exp(-t*t);s=np.sqrt(2*v*(1-r))
         ex=(two(b0,b0+lam*s,v,r)-norm.sf(b0))/s;pr=norm.pdf(b0)*(norm.pdf(lam)-lam*norm.sf(lam))
         ck(f'Theorem 2, beta={b0} gap {lam}s',abs(ex/pr-1)<.03,f'{ex:.5f} limit {pr:.5f}')
-# ---- Theorem 3, step (iii): inequality (6) on 0.75<=t<=12 by a monotone cover, in double precision
+# ---- Theorem 3, step (iii): inequality (6) on 0.75<=t<=12, in whole-number arithmetic rounded to the safe side (from the second reader's check)
+# On [a/400,(a+1)/400] it is enough that h(U)>U((a+1)/400)^2/12 with U>=v(a/400), because h and v both decrease.
+TEN=10**90
+up=lambda a,b:-(-a//b)                         # a/b rounded up; // rounds down
+def vupper(a,b):                               # upper bound of TEN*v(a/b): series of v to degree 500 in t^2, which overestimates because 500 is even
+    lo=hi=0
+    for j in range(500,-1,-1):
+        c=(2*j+1)*(2*j+2);den=b*b*(j+1);lo,hi=2*TEN//c-up(a*a*hi,den),up(2*TEN,c)-a*a*lo//den
+    return hi
+worst=10**9
+for a in range(300,4800):
+    U=vupper(a,400);z=TEN-math.isqrt(U*TEN)-1;term=acc=z      # z<=1-sqrt(U);  on [0,z] w-w^2/2>=w(1-z/2), exponential series to degree 14
+    for j in range(1,15):term=term*z*(2*TEN-z)//(2*TEN*U*(j+1));acc+=term
+    worst=min(worst,12*acc*160000*10**6//(U*(a+1)**2)) if 0<U<TEN else 0
+ck('inequality (6) on [0.75,12], exact integer bounds on 4500 intervals',worst>10**6,f'smallest ratio of the two sides at least {worst/1e6:.6f}')
 def Vt(t):return np.sqrt(np.pi)*erf(t)/t+np.expm1(-t*t)/t**2
 Mi=lambda a:np.sqrt(np.pi/2)*erfcx(a/np.sqrt(2))
 def hV(v):l=1/np.sqrt(v);return (Mi(1.)*np.exp((l*l-1)/2)-Mi(l))/l
-t=np.geomspace(.75,12,40001);rel=hV(Vt(t[:-1]))/(Vt(t[:-1])*t[1:]**2/12)-1
-ck('inequality (6) on the cover',rel.min()>1e-4,f'smallest relative margin {rel.min():.2e} at t={t[rel.argmin()]:.2f}')
+t=np.geomspace(.3,40,4001);rel=hV(Vt(t))/(Vt(t)*t**2/12)-1
+ck('inequality (6) at single points 0.3<t<40, double precision (illustration)',rel.min()>0,f'smallest relative margin {rel.min():.3f}')
 xg,wg=np.polynomial.legendre.leggauss(80);qh=lambda v:(1-np.sqrt(v))/2*(wg@np.exp(((xg+1)/2*(1-np.sqrt(v))-((xg+1)/2*(1-np.sqrt(v)))**2/2)/v))
 ck('closed forms of h and V',max(abs(hV(Vt(a))/qh(Vt(a))-1) for a in(.75,2.,6.,12.))<1e-9 and all(abs(Vt(a)/(wg@((1-(xg+1)/2)*np.exp(-(a*(xg+1)/2)**2)))-1)<1e-9 for a in(.75,2.,6.,12.)))
 # Theorem 3 by simulation at all lengths; the Rice bound itself
 def lines(th,b0,kap,n=20000,m=161):
     v=Vt(1/th);X=min(6/np.sqrt(kap*b0),14/(th*kap)) if b0>=1 else 6/np.sqrt(kap);x=np.linspace(-X,X,m);c=np.exp(-x*x/th**2)
     lam,Q=np.linalg.eigh(np.exp(-(x[:,None]-x)**2/th**2)-np.outer(c,c));k=lam>1e-13;A=Q[:,k]*np.sqrt(lam[k]*v);z=rng.standard_normal((k.sum(),n//2))
-    T=norm.cdf(((-(b0+kap*x*x/2)[:,None]-A@np.c_[z,-z])/c[:,None]).max(0)/np.sqrt(v))/norm.sf(b0);return T.mean(),T.std()/n**.5
+    T=norm.cdf(((-(b0+kap*x*x/2)[:,None]-A@np.c_[z,-z])/c[:,None]).max(0)/np.sqrt(v))/norm.sf(b0);return T.mean(),se(T,n//2)
 for b0 in(1.,2.,3.):
     for bk in(10.,12.,15.):
         r=[lines(th,b0,bk/b0) for th in(.3,.6,1.,2.,4.)];top=max(a-3*s for a,s in r);ck(f'Theorem 3, beta={b0} beta*kappa*L^2={bk}',top>1 if bk<12 else all(a<1+3*s for a,s in r),' '.join(f'{a:.4f}' for a,s in r))
@@ -107,6 +123,6 @@ def expo(th,b0,kap,n=40000,m=60):
     C=np.exp(-np.sqrt(u*u+((x[:,None]-x)**2)[...,None])/th)@ww;v=C[m,m];c=C[m]/v;lam,Q=np.linalg.eigh(C-np.outer(C[m],C[m])/v);A=Q*np.sqrt(np.maximum(lam,0));T=[]
     for _ in range(n//4000):
         z=rng.standard_normal((len(x),2000));T.append(norm.cdf(((-(b0+kap*x*x/2)[:,None]-A@np.c_[z,-z])/c[:,None]).max(0)/np.sqrt(v)))
-    T=np.concatenate(T)/norm.sf(b0);return T.mean(),T.std()/n**.5
+    T=np.concatenate(T)/norm.sf(b0);return T.mean(),se(T,2000)
 r=expo(20.,1.,24.);ck('exponential correlation, beta=1, kappa=24, theta=20: small excess',1<r[0]-3*r[1] and r[0]<1.004,f'{r[0]:.5f} ({r[1]:.5f})')
 print('planted error' if PLANT else 'normal run','-','FAILED: '+str(len(bad)) if bad else 'all checks passed');sys.exit(bool(bad))

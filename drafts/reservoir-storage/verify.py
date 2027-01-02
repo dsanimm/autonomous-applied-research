@@ -15,7 +15,7 @@ need(sp.simplify(Psi-nu*d*(1+al*d/(2*hy))-al*d**2/2*((p-(k+eta)/hy)-rhop))==0,'i
 # 2 identity (2) of proof.md
 s,z,a,h0=sp.symbols('s z a h0'); Ph=lambda x:h0*x+al*x**2/2
 need(sp.expand((s-z+a)*(h0+al*(s+z)/2)-(Ph(s)-Ph(z)+al*a/2*(s+z)+a*h0))==0,'identity (2)')
-# 3 random physical instances: exact DP pieces/hills and concavity of V in Phi
+# 3 random physical instances: floating-point piecewise DP, pieces/hills and concavity of V in Phi
 random.seed(3); mp=Counter(); n=0
 for _ in range(1500):
     T=random.randint(2,12); pr=[random.randint(0,9) for _ in range(T)]; aa=[random.choice([0,random.randint(0,12)]) for _ in range(T)]
@@ -28,7 +28,7 @@ for _ in range(1500):
     n+=1
     for t,m,h,su in st: need(h<=1,'more than one hill of f_t in the average-head model'); mp[T-t]=max(mp[T-t],m)
 print('average-head instances',n,'f_t single-peaked in all; max pieces by stage',[mp[i] for i in range(12)])
-# 4 exact DP with arbitrary signs against a refined grid, and one valley per label
+# 4 the same DP with arbitrary signs against a refined grid (within tolerance), and at most one convex stationary minimum inside a piece per label
 def grid(c,d,lo,hi,L,U,s0,S):
     x=np.arange(S+1); V=np.where((x>=lo[-1])&(x<=hi[-1]),c[-1]*x*x+d[-1]*x,-1e18)
     for t in range(len(c)-1,-1,-1):

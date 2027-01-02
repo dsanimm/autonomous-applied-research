@@ -1,4 +1,5 @@
-"""Bath area target (exact) and two-sided LP bounds on the true minimum counter-current area."""
+"""Bath area target (exact) and two-sided LP bounds on the true minimum counter-current area.
+The LP bounds are ordinary floating-point results with small cut-offs, not rigorous certificates."""
 import os
 for k in("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):os.environ[k]="1"
 import numpy as np
@@ -14,7 +15,7 @@ def lmtd(a,b):
     with np.errstate(all="ignore"): v=(a-b)/np.log(a/b)
     return np.where(abs(a-b)<1e-6*m,m,v)
 def bath(hot,cold):
-    """returns Bath area, integral of dH/D, min vertical difference, certified lower bound on true area"""
+    """returns Bath area, integral of dH/D, min vertical difference, lower bound C of Theorem 1 on the true area"""
     Kh,Hh=comp(hot);Kc,Hc=comp(cold); assert abs(Hh[-1]-Hc[-1])<1e-6*Hh[-1],(Hh[-1],Hc[-1])
     Hc=Hc*Hh[-1]/Hc[-1]; E=np.unique(np.round(np.r_[Hh,Hc],7)); A=U=cert=0;Dm=9e9
     Tm=Kh[-1];tm=Kc[0]; am=min(1/s[3] for s in hot);bm=min(1/s[3] for s in cold)
@@ -44,10 +45,10 @@ def transport(c,q,p):
     A=coo_matrix((np.ones(2*len(i)),(np.r_[i,m+j],np.r_[k,k])),shape=(m+n,len(i))).tocsr()
     p=p*q.sum()/p.sum(); s=q.sum();cs=np.median(c[ok]);r=linprog(c[ok]/cs,A_eq=A,b_eq=np.r_[q,p]/s,method="highs")
     if r.status!=0: return np.nan,np.nan
-    y=r.eqlin.marginals;u,v=y[:m],y[m:]; v=np.min(np.where(ok,c/cs-u[:,None],np.inf),axis=0) # repaired: exactly dual feasible
+    y=r.eqlin.marginals;u,v=y[:m],y[m:]; v=np.min(np.where(ok,c/cs-u[:,None],np.inf),axis=0) # repaired to be dual feasible, up to rounding
     return r.fun*s*cs,(u@q+v@p)*cs
 def true_area(hot,cold,width=5.):
-    """(certified lower bound from the LP dual, area of an explicit feasible counter-current match set)"""
+    """(lower bound from the LP dual, area of an explicit feasible counter-current match set)"""
     h=split(hot,None,width);c=split(cold,None,width);R=h[:,3][:,None]+c[:,3][None]
     far=h[:,1][:,None]-c[:,0][None]; lowc=np.where(far>1e-6,R/np.maximum(far,1e-6),np.inf)
     d1=h[:,1][:,None]-c[:,1][None];d2=h[:,0][:,None]-c[:,0][None];ok=(d1>.05)&(d2>.05)

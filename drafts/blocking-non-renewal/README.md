@@ -21,4 +21,4 @@
 
 [proof](proof.md) · [main check](verify.py) · [separately written check](recheck.py) · [all drafts](../README.md)
 
-Not read: Whitt and Zhao, Naval Research Logistics 64 (2017), 177–202. The proof and checks were read only by sessions of one AI model family.
+Not read: Whitt and Zhao, Naval Research Logistics 64 (2017), 177–202. The second reader could open only its online appendix, which it reports describes time-varying approximations. A second AI model family (GPT) checked the proof on 2 January 2027, found that the main result holds, and asked for corrections that have been made. No person has reviewed it.

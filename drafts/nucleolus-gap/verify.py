@@ -68,4 +68,8 @@ k,cc=fam2.game(6);a=nucl(k,cc,0)[1];b=nucl(k,cc,1)[1];need(abs(a[0])<1e-7 and ab
 print('sequential LP agrees')
 import small4
 need([len([C for C in small4.circuits(j,[(1<<j)-1],range(1,(1<<j)-1))]) for j in(2,3,4)]==[1,5,41],'minimal balanced collections')
-need(small4.run(),'n<=4');print('ALL OK')
+need([len(small4.branches(j,0)) for j in(2,3,4)]==[1,14,1652],'branch counts')
+need(small4.run(),'n<=4')
+# control: the same linear program must find a positive gap at five players. b = the seven tight sets of family B at m=3, as bit masks
+b=[(6,10,18,15,23,27,29)];g=small4.solve(5,b,b,0)[0];need(abs(g-1/16)<1e-9,'control');print('control, five players: gap',g)
+print('ALL OK')

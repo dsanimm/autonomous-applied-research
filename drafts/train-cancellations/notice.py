@@ -1,4 +1,7 @@
-"""When was the cut entered, and how late was the train then? python notice.py MONTH"""
+"""When was the cut entered, and how late was the train then? python notice.py MONTH
+Needs chg2/MONTH.parquet, the archive's change records with columns id and clt (time of the change). fetch.py does not download them.
+t0 is the first planned time of the run in the archive: an arrival where the first stop has one, otherwise a departure.
+Counting only cuts entered strictly after the first planned departure gives the same counts for November 2026 (second reader's recount)."""
 import sys
 from db import con
 from build import build

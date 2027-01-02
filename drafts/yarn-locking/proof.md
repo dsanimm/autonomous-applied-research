@@ -4,13 +4,13 @@ Notation: F(x) = e^{-x^2} int_0^x e^{u^2} du (Dawson), F' = 1 - 2xF. x0 = 0.9241
 
 ## 1. Continuum model
 
-**Model.** (Omega, P) is any probability space of fibres. Fibre w has tension T_w(s) >= 0, s in [0,1], absolutely continuous in s, jointly measurable and bounded, with T_w(0) = T_w(1) = 0. A transfer pattern is a measurable S(w,s;v,t) in [-1,1] and
+**Model.** lambda >= 0. (Omega, P) is any probability space of fibres. Fibre w has tension T_w(s) >= 0, s in [0,1], absolutely continuous in s, jointly measurable and bounded, with T_w(0) = T_w(1) = 0 and (1) holding for almost every (w,s). A transfer pattern is a measurable S(w,s;v,t) in [-1,1] and
 
   T_w'(s) = lambda E_v int_0^1 [ S(w,s;v,t) T_v(t) - S(v,t;w,s) T_w(s) ] dt.   (1)
 
-The published equation (2) is the case of one fibre type. An admissible state is a pair (T,S) satisfying (1).
+The published equation (2) is the case of one fibre type. An admissible state is a pair (T,S) satisfying (1). States that differ only on a null set of fibres are the same state, and a state is nonzero when E int T_w ds > 0. (The sign of lambda matters: replacing S by -S turns a state at lambda into one at -lambda.)
 
-**Theorem 1.** If lambda < L the only admissible state is T = 0. If lambda >= L a nonzero one exists. At lambda = L, every nonzero state has S(w,s;v,t) = sgn(t-s) for almost every argument with T_v(t) > 0.
+**Theorem 1.** If 0 <= lambda < L the only admissible state is T = 0. If lambda >= L a nonzero one exists. At lambda = L, every nonzero state has S(w,s;v,t) = sgn(t-s) for almost every argument with T_v(t) > 0.
 
 *Certificate.* Let W(s) = - int_0^{s-1/2} exp(L y^2) dy and g = -W' = exp(L (s-1/2)^2) >= 1. Then
 
@@ -25,7 +25,7 @@ A(1/2) = 2 int_0^{1/2} W = 2 int_0^{1/2} int_0^{y} e^{L z^2} dz dy = 2 int_0^{1/
   E int g T_w ds = lambda E E int int S(w,s;v,t) T_v(t) [W(s) - W(t)] ds dt
    <= lambda E int T_v(t) ( int |W(s) - W(t)| ds ) dt = (lambda/L) E int g T_v dt.   (3)
 
-As g >= 1, lambda < L forces E int g T = 0, so T = 0. At lambda = L equality must hold in (3); W is strictly decreasing, so S = sgn(W(s) - W(t)) = sgn(t - s) almost everywhere on T_v(t) > 0.
+As g >= 1, 0 <= lambda < L forces E int g T = 0, so for almost every fibre T_w = 0 at almost every s, and then at every s because T_w is continuous. At lambda = L equality must hold in (3); W is strictly decreasing, so S = sgn(W(s) - W(t)) = sgn(t - s) almost everywhere on T_v(t) > 0.
 
 *A state at and above L.* Let T0(s) = F'(x) with x = x0(2s - 1). F'' = -2F - 2xF' and F''' = -4F' - 2xF''. So, with ' = d/ds on the left, T0'' = L[(1-2s) T0' - 4 T0]. This is the s-derivative of
 
@@ -39,14 +39,14 @@ and (4) holds at s = 1/2 as both sides vanish by symmetry; so (4) holds. T0(0) =
 
   d_k := T_{i,a} - T_{i,a-1} = -(T_{j,b} - T_{j,b-1}),  |d_k| <= e z_k (T_{j,b-1} + T_{j,b})/2.   (5)
 
-e* is the infimum of e for which some nonzero T exists (e* = infinity if none). Feasibility is monotone in e. Write n = mrN and lambda = N e/2.
+Here e >= 0. e* is the infimum of e for which some nonzero T exists (e* = infinity if none). Feasibility is monotone in e. Write n = mrN and lambda = N e/2.
 
-**Theorem 2.** (a) If log(n)/min(m,N) -> 0 then for every eta > 0, P(N e* >= (1-eta) 2L) -> 1, with 2L = 8x0^2 = 6.832. (b) If in addition r is bounded, N e* -> 8 x0^2 in probability. The law of z enters the limit only through its mean.
+**Theorem 2.** (a) If log(n)/min(m,N) -> 0 then for every eta > 0, P(N e* >= (1-eta) 2L) -> 1, with 2L = 8x0^2 = 6.83226... (b) If in addition r is bounded, N e* -> 8 x0^2 in probability. The law of z enters the limit only through its mean.
 
 C denotes constants depending only on Z, and in (b) also on r and eta. s_a = (a - 1/2)/N, V_a = W(s_a).
 
 ### Proof of (a)
-By monotonicity take lambda = (1-eta)L. For a pin x = (i,a) with contact k and partner y at position b put X_x = e z_k |V_a - V_b| if i is over-wrapped at k, else 0. Put mu_a = (1-eta) g(s_a)/N,
+For eta >= 1 the claim is N e* >= 0, which is immediate. Let 0 < eta < 1. By monotonicity take lambda = (1-eta)L. For a pin x = (i,a) with contact k and partner y at position b put X_x = e z_k |V_a - V_b| if i is over-wrapped at k, else 0. Put mu_a = (1-eta) g(s_a)/N,
 
   R_{i,1} = 0, R_{i,a+1} - R_{i,a} = [(X_{i,a} - mu_a) + (X_{i,a+1} - mu_{a+1})]/2,  w_{i,a} = V_a - R_{i,a}.
 
@@ -90,10 +90,10 @@ Fix A and the offsets. In column c, take the smaller of the two groups (size u; 
 
 ## 3. Number of rows held fixed
 
-**Theorem 3.** For every realisation of the model and every boundary between two columns, with D the sum over the m rows of the number of pins from that boundary to the nearer end of its fibre, e* >= 1/(Z D). Consequently, for all N, r, and K >= 1/(mZ),
+**Theorem 3.** For every realisation of the model and every boundary between two columns, with D the sum over the m rows of the number of pins from that boundary to the nearer end of its fibre, e* >= 1/(Z D), where 1/0 means infinity. Consequently, for all N, r, and K >= 1/(mZ),
 
   P(N e* >= K) >= (m Z K)^{-(m-1)}.
 
-So at a fixed m the threshold N e* does not converge in probability to any constant as N -> infinity, and for m = 2 its mean is infinite.
+So at a fixed m the threshold N e* does not converge in probability to any finite constant as N -> infinity. Moreover, for every finite m and N the threshold is infinite with probability at least N^{-(m-1)}, so its mean is infinite.
 
-Proof. By (5), the total Q of the tensions over the m rows is the same at every boundary. Each tension is at most Q, so each |d_k| <= e Z Q. Counting from the nearer end of each fibre, Q <= e Z Q D. If Q > 0 then e >= 1/(ZD); if Q = 0 then T = 0. For the probability: let d = 1/(mZK) <= 1. Modulo N, the offsets of rows 2..m relative to row 1 are independent and uniform on N values; with probability at least d^{m-1} all lie in {0,...,floor(dN)} (that set has at least min(N, dN) values). Then at the boundary where row 1's fibres meet, each row is at most dN pins from a fibre end, and row 1 is at 0, so D <= (m-1) d N < m d N and N e* >= 1/(Z m d) = K. If N e* converged in probability to a constant q, P(N e* >= q+1) would tend to 0, contradicting the bound with K = max(q+1, 1/(mZ)). For m = 2, int P(N e* >= K) dK diverges. QED
+Proof. By (5), the total Q of the tensions over the m rows is the same at every boundary. Each tension is at most Q, so each |d_k| <= e Z Q. Counting from the nearer end of each fibre, Q <= e Z Q D. If Q > 0 then D > 0 and e >= 1/(ZD); if Q = 0 then T = 0. So when D = 0 no e allows a nonzero T, and e* = infinity. For the probability: let d = 1/(mZK) <= 1. Modulo N, the offsets of rows 2..m relative to row 1 are independent and uniform on N values; with probability at least d^{m-1} all lie in {0,...,floor(dN)} (that set has at least min(N, dN) values). Then at the boundary where row 1's fibres meet, each row is at most dN pins from a fibre end, and row 1 is at 0, so D <= (m-1) d N < m d N and N e* >= 1/(Z m d) = K. If N e* converged in probability to a constant q, P(N e* >= q+1) would tend to 0, contradicting the bound with K = max(q+1, 1/(mZ)). For the mean: with probability N^{-(m-1)} the offsets of rows 2..m all agree with that of row 1 modulo N. Then all rows have their fibre ends at the same boundary, D = 0 there, and e* = infinity. QED

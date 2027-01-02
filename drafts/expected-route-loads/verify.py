@@ -170,7 +170,7 @@ def parts(s):
     for k in range(len(s)):
         for c in it.combinations(s[1:], k):
             for q in parts([x for x in s[1:] if x not in c]): yield [(s[0],) + c] + q
-best = F(0); good = True; cnt = 0
+best = F(0); good = True; cnt = 0; lim = True
 while cnt < 300:
     n = rnd.choice([2, 3, 4, 4]); D = metric(n)
     if min(D[0][1:]) <= 0: continue
@@ -185,8 +185,13 @@ while cnt < 300:
     al = list(parts(list(range(1, n + 1)))); feas = [p for p in al if all(sum(mean[i] for i in s) <= Q for s in p)]
     V = [min(sum(T[s] for s in p) for p in al) for T in (A, B)]; E = [min(sum(T[s] for s in p) for p in feas) for T in (A, B)]
     good &= E[0] < C * V[0] and E[1] < C * V[1] and E[0] < C * V[1] and V[1] <= V[0]; best = max(best, E[0] / V[1]); cnt += 1
+    for K in range(1, n + 1):                              # at most K routes, and exactly K routes: cap costs at most a factor 2K
+        for sel in (lambda p: len(p) <= K, lambda p: len(p) == K):
+            f = [p for p in feas if sel(p)]
+            if f: lim &= all(min(sum(T[s] for s in p) for p in f) <= 2 * K * min(sum(T[s] for s in p) for p in al if sel(p)) for T in (A, B))
 print('    300 instances; largest (restricted, detour) / (unrestricted, restocking) = %.4f' % best)
 chk('2 exact optima: both ratios and the mixed ratio below the constant', good)
+chk('2b with at most or exactly K routes: both ratios at most 2K', lim)
 
 # ---------- 3. lower bound family: n customers at one point, demand 1+e with probability p
 n, e = 10 ** 6, F(1, 10 ** 5); p = (F(1, 2) + e) / (1 + e)

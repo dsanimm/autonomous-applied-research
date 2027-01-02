@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-We study the head at a valve in linear, frictionless water-hammer theory without cavitation. Let $J$ be the Joukowsky head of the valve pipe. (1) In any network of uniform pipes, if all outlet flows fall linearly to zero over a time $\Tc$, the head change in pipe $i$ is at most $\bigl(2Z_i\sum_j L_jQ_j^2/(gA_j)/\Tc\bigr)^{1/2}$ for all time, provided $\Tc\le L_i/a_i$, or $\Tc\le 2L_i/a_i$ at a closed end; here $Z=a/(gA)$. The constant is attained for one pipe with $\Tc=2L/a$. (2) For any number of pipes in series the valve head after closure is at most $J\,S(\Tc)$, where $S$ is an explicit series and $S(\Tc)=\frac2\pi\ln(1/\Tc)+C+o(1)$ as $\Tc\to0$. (3) For two pipes with different $Z$, and for all but countably many ratios of the two travel times, $J\,S(\Tc)$ is the exact supremum, so after an instant closure the head is unbounded in time. If the travel times are commensurate, the head after an instant closure is bounded. The growth is logarithmic and slow, so the unbounded limit itself has no direct engineering meaning. What matters in practice is that the largest head can come several wave periods after the closure: in a worked example with ordinary pipe friction it is $1.6J$ and comes in the fourth period.
+We study the head at a valve in linear, frictionless water-hammer theory without cavitation. Let $J$ be the Joukowsky head of the valve pipe. (1) In any network of uniform pipes, if all outlet flows fall linearly to zero over a time $\Tc$, the head change in pipe $i$ is at most $\bigl(2Z_i\sum_j L_jQ_j^2/(gA_j)/\Tc\bigr)^{1/2}$ for all time, provided $\Tc\le L_i/a_i$, or $\Tc\le 2L_i/a_i$ at a closed end; here $Z=a/(gA)$. The constant is attained for one pipe with $\Tc=2L/a$. (2) For any number of pipes in series the valve head after closure is at most $J\,S(\Tc)$, where $S$ is an explicit series and $S(\Tc)=\frac2\pi\ln(1/\Tc)+C+o(1)$ as $\Tc\to0$. (3) For two pipes with different $Z$ and non-zero flow, and for all but countably many ratios of the two travel times, $J\,S(\Tc)$ is the exact supremum, so after an instant closure the head is unbounded in time. If the travel times are commensurate, the head after an instant closure is bounded. The logarithm is in the inverse closure time $1/\Tc$; we prove nothing about how fast the head grows with the time observed, and nothing with friction. What matters in practice is that the largest head can come several wave periods after the closure: in a worked example with quadratic pipe friction it is $1.6J$ and comes in the fourth period.
 \end{abstract}
 
 \section{Setting}
@@ -30,18 +30,18 @@ h_t=-Zq_\xi,\quad q_t=-h_\xi/Z,\qquad h=f+g,\quad q=(f-g)/Z ,
 \end{equation}
 where $f$ moves at unit speed towards increasing $\xi$ and $g$ towards decreasing $\xi$. At a junction $h$ is common and the flows balance; at a closed end $q=0$; at a reservoir $h=0$. All reservoirs have the same head, since without friction no other state is steady. Initially $h=0$ and $q=Q_j$ in pipe $j$.
 
-Let $\hs$ be the solution when every outlet shuts at $t=0$, with $\hs=0$ for $t<0$. Suppose all outlet flows follow one law: each equals its steady value times $1-F(t)$, where $F$ rises from $0$ to $1$ and $F'\ge0$. By linearity
+Let $\hs$ be the solution when every outlet shuts at $t=0$, with $\hs=0$ for $t<0$. Suppose all outlet flows follow one law: each equals its steady value times $1-F(t)$, where $F$ is $0$ before and $1$ after the closing interval and in between is non-decreasing and absolutely continuous, that is, the integral of its derivative $F'\ge0$. (So $F$ has no jump; the instant closure is the separate case $\hs$.) By linearity
 \begin{equation}\label{super}
 h(t)=\int \hs(t-u)\,F'(u)\,du .
 \end{equation}
 Linear closure is $F'=1/\Tc$ on $[0,\Tc]$. Note that the \emph{flow}, not the valve opening, is prescribed.
 
-For pipes in series we number from the valve: pipe $1$ ends at the valve, the last pipe at the reservoir, the steady flow is $Q$, and $J=Z_1Q=a_1V_1/g$.
+For pipes in series we number from the valve: pipe $1$ ends at the valve, the last pipe at the reservoir, the steady flow towards the valve is $Q>0$, and $J=Z_1Q=a_1V_1/g$. (For $Q=0$ nothing happens and $h=0$.)
 
 \section{Bound for any network}
 
 \begin{theorem}\label{energy}
-Consider a finite network of uniform pipes with junctions, loops, closed ends and reservoirs at one head, and a point $P$ of pipe $i$. Let $d=2T_i$ if $P$ is an end of pipe $i$ that is closed once the outlets are shut, and $d=T_i$ otherwise. If $F'\le m$ and the closure lasts at most $kd$, $k$ a positive integer, then for all $t$
+Consider a finite network of uniform pipes with junctions, loops, closed ends and reservoirs at one head, and a point $P$ of pipe $i$. Let $d=2T_i$ if $P$ is an end of pipe $i$ that is closed once the outlets are shut, and $d=T_i$ otherwise. If $F'\le m$ almost everywhere and the closure lasts at most $kd$, $k$ a positive integer, then for all $t$
 \[
 |h(P,t)|\le B,\qquad B^2=2km\,Z_i\sum_j Z_jT_jQ_j^2=2km\,\frac{a_i}{gA_i}\sum_j\frac{L_jQ_j^2}{gA_j}.
 \]
@@ -71,7 +71,7 @@ h_n/J=\frac{\sin((n+1)\theta)+\sin(n\theta)}{\sin\theta}=\frac{\sin((n+\frac12)\
 \]
 If $\theta/\pi$ is irrational the supremum is $1/\sin(\theta/2)=(1+z)^{1/2}$, which is $B/J$ for $\Tc=2T$; linear closure over $2T$ averages over a whole plateau at times $2nT$ and has the same supremum. For the countably many $z$ with $\theta/\pi$ rational it can be less: $z=1/3$ gives $\theta=120^\circ$ and a supremum of $1$, against $1.155$. We claim sharpness only in these cases.
 
-\section{Pipes in series: the supremum grows like a logarithm}
+\section{Pipes in series: a bound that grows like $\ln(1/\Tc)$}
 
 Let $y_k=e^{-2sT_k}$ and $r_k=(Z_{k+1}-Z_k)/(Z_{k+1}+Z_k)$. Looking from the valve, the reflection at the far end of pipe $k$ is $R_N=-1$ at the reservoir and $R_k=(r_k+y_{k+1}R_{k+1})/(1+r_ky_{k+1}R_{k+1})$ for $k<N$. Put $U=y_1R_1$. Shutting the valve injects $Q$ into a line at rest, so the Laplace transform of $\hs/J$ at the valve is $M(s)/s$ with
 \begin{equation}\label{M}
@@ -118,7 +118,7 @@ Let $z\ne1$. For all but countably many ratios $T_1/T_2$:
 For $z=1$ the head after an instant closure stays within $\pm J$, and for every rational ratio it is bounded by Corollary \ref{comm}.
 \end{theorem}
 
-The proof shows that the frequencies $\omega_j$ are independent. The condition $U=1$ reads $z\tan\omega T_1\tan\omega T_2=1$, that is,
+The proof shows that the frequencies $\omega_j$ are independent. The condition $U=1$ reads $\cos\omega T_1\cos\omega T_2-z\sin\omega T_1\sin\omega T_2=0$. (Where both cosines are non-zero this is $z\tan\omega T_1\tan\omega T_2=1$, but that form loses roots: for $T_1/T_2=1/2$ and $\omega T_1=\pi/2$ one cosine and the other sine vanish, a genuine root for every $z$.) By the product formulas it is equivalent to
 \begin{equation}\label{star}
 \cos\Sigma=r\cos\mu \Sigma,\qquad \Sigma=\omega(T_1+T_2),\quad \mu=\frac{T_1-T_2}{T_1+T_2}\in(-1,1).
 \end{equation}
@@ -143,7 +143,9 @@ Let $z>0$, $z\ne1$. For all but countably many $\mu\in(-1,1)$ the positive roots
 \begin{proof}
 At a double root of $\cos\Sigma-r\cos\mu\Sigma$ we have $1=r^2(\cos^2\mu\Sigma+\mu^2\sin^2\mu\Sigma)$, impossible for real $|\mu|\le1$. A root also cannot leave its component of $\{|\cos\Sigma|\le|r|\}$. So the positive roots are distinct real-analytic functions $\Sigma_j(\mu)$ on $(-1,1)$. There are countably many integer relations $\sum_jn_j\Sigma_j=0$ with finitely many terms, and one that is not an identity in $\mu$ has countably many zeros. It remains to exclude a non-trivial identity $\sum_{j\in F}n_j\Sigma_j(\mu)\equiv0$. Assume one holds, with $F$ finite and all $n_j\neq0$.
 
-\emph{Step 1: continuation to $\mu=i\tau$, $\tau\to\infty$.} Start at $\mu=0$, where $\cos\Sigma=r$, and continue the roots $\Sigma_j$, $j\in F$, along the positive imaginary axis, where $\cos\Sigma=r\cosh\tau\Sigma$. Branch points are common zeros in $(\mu,\Sigma)$ of $\Phi=\cos\Sigma-r\cos\mu\Sigma$ and $\Phi_\Sigma$. They are isolated: along a curve of such points $\Phi_\mu\,d\mu=0$, and $\mu$ is not constant on it, because for fixed $\mu$ the function $\Phi$ of $\Sigma$ is not identically zero ($\Phi=1-r$ at $\Sigma=0$); so $\Phi_\mu=r\Sigma\sin\mu\Sigma=0$; then $\Sigma=0$ gives $1=r$, and $\sin\mu\Sigma=0$ gives with $\Phi_\Sigma=0$ that $\sin\Sigma=0$, so $\pm1=\pm r$. We pass any branch point on the axis by a small half circle, the same for all $j$. With the common limit value inserted there, each continued root becomes a continuous function $\Sigma(\tau)=x+iy$ solving the equation on the axis.
+\emph{Step 1: continuation to $\mu=i\tau$, $\tau\to\infty$.} Start at $\mu=0$, where $\cos\Sigma=r$, and continue the roots $\Sigma_j$, $j\in F$, along the positive imaginary axis, where $\cos\Sigma=r\cosh\tau\Sigma$. Branch points are common zeros in $(\mu,\Sigma)$ of $\Phi=\cos\Sigma-r\cos\mu\Sigma$ and $\Phi_\Sigma$. They are isolated: along a curve of such points $\Phi_\mu\,d\mu=0$, and $\mu$ is not constant on it, because for fixed $\mu$ the function $\Phi$ of $\Sigma$ is not identically zero ($\Phi=1-r$ at $\Sigma=0$); so $\Phi_\mu=r\Sigma\sin\mu\Sigma=0$; then $\Sigma=0$ gives $1=r$, and $\sin\mu\Sigma=0$ gives with $\Phi_\Sigma=0$ that $\sin\Sigma=0$, so $\pm1=\pm r$. The same argument shows $\Phi_\mu\ne0$ at every branch point. On the axis also $\Phi_{\Sigma\Sigma}=-\cos\Sigma+r\mu^2\cos\mu\Sigma=(\mu^2-1)\cos\Sigma\neq0$, because $\mu^2-1=-(\tau^2+1)$, and $\cos\Sigma=0$ would make $\Sigma$ real and $r\cosh\tau\Sigma=0$. So near a branch point $(\mu_0,\Sigma_0)$ on the axis the equation can be solved for $\mu$ as a function of $\Sigma$, and $\mu-\mu_0$ has a zero of order exactly two at $\Sigma_0$. Hence the roots near $\Sigma_0$ are $\Sigma=\chi(\pm\sqrt{\mu-\mu_0})$ with one analytic function $\chi$, $\chi(0)=\Sigma_0$, $\chi'(0)\neq0$.
+
+We pass any branch point on the axis by a small half circle around $\mu_0$, the same for all $j$. Along it $\sqrt{\mu-\mu_0}$ continues analytically, and both roots tend to the same value $\Sigma_0$ when $\mu\to\mu_0$ along the axis from either side. With this value inserted, each continued root becomes a continuous function $\Sigma(\tau)=x+iy$ solving the equation on the axis. Two different roots can have the same value at $\mu_0$, but as analytic functions along the path they stay different: if they agreed near one point of the path they would agree along all of it.
 
 (a) $x\neq0$ always, because $\cosh y=r\cos\tau y$ has no solution. So $x>0$.
 
@@ -153,14 +155,14 @@ At a double root of $\cos\Sigma-r\cos\mu\Sigma$ we have $1=r^2(\cos^2\mu\Sigma+\
 \qquad
 \Re\frac{d\Sigma}{d\tau}=-|r|P\,\frac{m\pi|r|\tau P+y\sinh y}{(|r|\tau P)^2+\sinh^2y}<0 .
 \]
-In particular $x$ stays bounded, and $\sinh^2y\le|\cos\Sigma|^2\le\cosh^2\tau x$ keeps $y$ bounded for bounded $\tau$. So the continuation never fails, and only finitely many branch points are met for bounded $\tau$.
+In particular $x$ stays bounded, and $\sinh^2y\le|\cos\Sigma|^2\le\cosh^2\tau x$ keeps $y$ bounded for bounded $\tau$. So for bounded $\tau$ the roots stay in a compact set, and only finitely many branch points are met. The continuation never stops at a finite $\tau_*$: the limit points of $\Sigma(\tau)$ as $\tau\to\tau_*$ form a connected set, contained in the finite set of roots at $\tau_*$ in that compact set, so there is a single limit, and from it the root continues either by the implicit function theorem or by the half circle just described. The assumed identity between the roots holds along the whole common path.
 
 (c) For large $\tau$, $x$ stays in one interval $(m\pi,(m+1)\pi)$, $m\ge0$. Let $\mathcal T=\mu\Sigma=-\tau y+i\tau x$, so $\cos\mathcal T=\cos\Sigma/r$. If $y\ne0$ then $\cos\Sigma$ is not real, hence $\Re\mathcal T\notin\pi\mathbb Z$; if $y=0$ then $\Re\mathcal T=0$. So $\Re\mathcal T=-\tau y$ never takes a value $k\pi$ with $k\ne0$ and is bounded. Thus $y\to0$, $\cos\Sigma$ and $\cos\mathcal T$ are bounded, $\Im\mathcal T=\tau x$ is bounded, and $\Sigma\to0$. Therefore $\cos\mathcal T\to1/r$. The limit points of $\mathcal T$ form a connected subset of a discrete set, and $\Im\mathcal T>0$, so
 \[
 \mathcal T\to a+iG_0,\qquad G_0=\arcosh(1/|r|),\quad a\in\pi\mathbb Z,\ \cos a=\sgn r .
 \]
 
-\emph{Step 2: near $\mu=\infty$.} Put $s=1/\mu$. Then $\cos\mathcal T=\cos(s\mathcal T)/r$, and by the implicit function theorem the solution near $a+iG_0$ for small $s$ is unique, analytic and given by $\mathcal T=a+iG(s\mathcal T)$, with $G$ as in Lemma \ref{coef} and $\rho=|r|$. Different roots stay different under continuation along one path, so different $j\in F$ give different $a$. Multiplying the identity by $\mu$ we get $\sum_an_a\mathcal T_a(s)\equiv0$ over finitely many distinct real $a$.
+\emph{Step 2: near $\mu=\infty$.} Put $s=1/\mu$. Then $\cos\mathcal T=\cos(s\mathcal T)/r$, and by the implicit function theorem the solution near $a+iG_0$ for small $s$ is unique, analytic and given by $\mathcal T=a+iG(s\mathcal T)$, with $G$ as in Lemma \ref{coef} and $\rho=|r|$. Different roots stay different as analytic functions along the path, as noted in Step 1, and for each $a$ there is only one solution near $a+iG_0$. So different $j\in F$ give different $a$. Multiplying the identity by $\mu$ we get $\sum_an_a\mathcal T_a(s)\equiv0$ over finitely many distinct real $a$.
 
 \emph{Step 3: coefficients.} By Lagrange's formula for $w=s\mathcal T=s(a+iG(w))$,
 \[
@@ -193,19 +195,19 @@ Theorem \ref{energy} is therefore loose for fast closure in series pipes; its us
 
 \paragraph{Who would act differently.} An engineer who checks a closure by (a) the Joukowsky head of the valve pipe, or (b) a simulation stopped after one or two wave periods, can miss the largest head when the diameter or the pipe material changes along the line. Theorem \ref{two} says that in the lossless model no number of periods is enough in principle. Corollary \ref{comm} adds a caution about numerical models: a fixed-grid characteristics model makes all travel times commensurate, so it always shows a bounded head, whose limit depends on the rounding.
 
-\paragraph{Worked example.} A DN200 valve pipe, $L_1=707$\,m, is fed by a DN400 main, $L_2=500$\,m, from a reservoir with 200\,m static head. Take $a=1200$\,m/s in both and $V_1=1$\,m/s. Then $z=1/4$, $J=122$\,m and the period is $2(T_1+T_2)=2.0$\,s. Head rises at the valve above its initial value, from the method of characteristics, in metres:
+\paragraph{Worked example.} A DN200 valve pipe, $L_1=707$\,m, is fed by a DN400 main, $L_2=500$\,m, from a reservoir with 200\,m static head. Take $a=1200$\,m/s in both and $V_1=1$\,m/s. Then $z=1/4$, $J=122$\,m and the period is $2(T_1+T_2)=2.0$\,s. Here ``period'' means the time of one round trip through both pipes; it is a unit of time, and the head need not repeat after it. Head rises at the valve above its initial value, from the method of characteristics, in metres:
 \begin{center}
 \begin{tabular}{lccccc}
  & first period & first 5 & first 90 & $J\,S(\Tc)$ & Theorem \ref{energy}\\ \hline
 $\Tc=0.2$\,s, no friction & 122 & 217 & 228 & 268 & 322\\
 $\Tc=0.2$\,s, friction factor $0.02$ & 126 & 201 & 201 & -- & --\\
-$\Tc=2L_1/a=1.18$\,s, no friction & 122 & 122 & 122 & 131 & 133\\
-$\Tc=1.18$\,s, friction factor $0.02$ & 125 & 125 & 125 & -- & --
+$\Tc=2L_1/a\approx1.18$\,s, no friction & 122 & 122 & 122 & 131 & 133\\
+same $\Tc$, friction factor $0.02$ & 125 & 125 & 125 & -- & --
 \end{tabular}
 \end{center}
-With friction factor $0.02$ and $\Tc=0.2$\,s the peak of 201\,m, $1.6J$, comes at $6.6$\,s, in the fourth period. A check by Joukowsky's formula or over one period misses at least 75\,m of it. Closing over $2L_1/a$, which uses only the length of the pipe next to the valve, limits the lossless head to $J(1+zT_2/T_1)^{1/2}=133$\,m for all time.
+With friction factor $0.02$ and $\Tc=0.2$\,s the peak of 201\,m, $1.6J$, comes at $6.6$\,s, in the fourth period. A calculation stopped after one period misses about 74.9\,m of it, and Joukowsky's formula misses about 78.3\,m. Closing over $2L_1/a$ uses only the length of the pipe next to the valve. That is $2(707)/1200=1.178$\,s, slightly less than $1.18$\,s, and it limits the lossless head to $J(1+zT_2/T_1)^{1/2}=133$\,m for all time.
 
-\paragraph{Ordinary and worst cases.} For instant closure without friction we took 161 ratios $T_1/T_2$ between $1/4$ and $4$. The largest $|h|/J$ within five periods has median $1.66$ and maximum $1.94$ for $z=1/4$ (DN200 from DN400), and median $1.67$ and maximum $1.85$ for $z=9/16$ (DN300 from DN400). For $z=4$ (valve on the larger pipe) the median is $2.89$ and the maximum $3.87$, which is below the Joukowsky head $4J$ of the smaller pipe. Over ten values of $z$ from $1/16$ to $16$ and 500 ratios from $0.1$ to $10$, the largest value within five periods was $2.10$ times the larger of the two single-pipe Joukowsky heads. These are computed values, not bounds. Long runs grow slowly: for $z=1/4$ and a ratio within $10^{-6}$ of $\sqrt2$ the instant-closure maximum is $1.92J$ after 5 periods, $2.19J$ after 50, $2.44J$ after 500 and $2.75J$ after 20\,000.
+\paragraph{Ordinary and worst cases.} For instant closure without friction we took 161 ratios $T_1/T_2$ between $1/4$ and $4$. The largest $|h|/J$ within five periods has median $1.66$ and maximum $1.94$ for $z=1/4$ (DN200 from DN400), and median $1.67$ and maximum $1.85$ for $z=9/16$ (DN300 from DN400). For $z=4$ (valve on the larger pipe) the median is $2.89$ and the maximum $3.87$, which is below the Joukowsky head $4J$ of the smaller pipe. Over ten values of $z$ from $1/16$ to $16$ and 500 ratios from $0.1$ to $10$, the largest value within five periods was $2.10$ times the larger of the two single-pipe Joukowsky heads. These are computed values, not bounds. In long runs the computed maximum rose slowly: for $z=1/4$ and a ratio within $10^{-6}$ of $\sqrt2$ the instant-closure maximum is $1.92J$ after 5 periods, $2.19J$ after 50, $2.44J$ after 500 and $2.75J$ after 20\,000.
 
 \section{Related work}
 
@@ -223,11 +225,11 @@ With friction factor $0.02$ and $\Tc=0.2$\,s the peak of 201\,m, $1.6J$, comes a
 
 \emph{Gromova and Zverkin} \cite{GZ} (read in part) prove in 1968 that a trigonometric series with incommensurable frequencies can have a continuous sum that is unbounded on the line, and that for suitable $a$ such a series solves the neutral equation $y'(t)+ay(t)-y'(t-1)+ay(t-1)=0$, all of whose characteristic roots are simple and imaginary. They also remove countably many parameter values by analyticity of the roots and use simultaneous approximation. So the mechanism of Theorem \ref{two}(ii) is not new. Their equation has one delay and their solution is constructed; the two-pipe line, the step response and the supremum $J\,S(\Tc)$ do not occur in the part we read.
 
-Web searches in hydraulic, electrical (cascaded lines) and mechanical (stepped bars) terms found no statement of Theorem \ref{two}. This was a limited search.
+Web searches in hydraulic, electrical (cascaded lines) and mechanical (stepped bars) terms found no statement of Theorem \ref{two}. A second reader, from another AI model family, also searched for layered waves, transmission lines, hydraulic accumulation and related spectral questions and found no exact predecessor. Both searches were limited.
 
 \section{Limitations}
 
-The model is linear, without friction, cavitation, gas, pipe-wall damping or leakage. Real systems lose the later echoes: in the example the peak did not increase after the fourth period once friction was included, and unsteady friction would lower it further. In the example the head falls 172\,m below its initial value, so with a low static head cavitation would occur and the results would not apply. The bounds are not proved with friction; in the example with $\Tc=1.18$\,s the computed head with friction stayed below the lossless bound. The closure law prescribes the outlet flow, not the valve position. Theorem \ref{two} gives no time by which a given head is reached. Numerical values were checked by programs, not by interval arithmetic.
+The model is linear, without friction, cavitation, gas, pipe-wall damping or leakage. In the example with quadratic friction the recorded peak did not increase after the fourth period, through 90 periods. This is one computed case: no general statement about friction follows, and unsteady friction was not tested. In the example the head falls 172\,m below its initial value, so with a low static head cavitation would occur and the results would not apply. The bounds are not proved with friction; in the example with $\Tc\approx1.18$\,s the computed head with friction stayed below the lossless bound. The closure law prescribes the outlet flow, not the valve position. Theorem \ref{two} gives no time by which a given head is reached, and no rate of growth in time. Numerical values were checked by programs, not by interval arithmetic.
 
 \section{Open questions}
 

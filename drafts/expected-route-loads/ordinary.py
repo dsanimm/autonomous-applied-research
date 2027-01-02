@@ -1,9 +1,9 @@
-"""Size of the effect in ordinary cases: exact optima under detour-to-depot, 11 customers, 10 t truck, 0.5 t units.
+"""Size of the effect in ordinary cases: optima under detour-to-depot by exhaustive dynamic programming in floating point, 11 customers, 10 t truck, 0.5 t units.
 Customers uniform in a 60 km x 60 km square, depot in the middle. Prints the cost increase caused by the expected-load rule."""
 import math, random, sys
 import numpy as np
 Q = 20; n = 11; FULL = (1 << n) - 1
-def law_cv(mean, cv):                                  # discretised gamma, mean matched by a last rescaling step
+def law_cv(mean, cv):                                  # gamma density at 0.5, 1, ..., 60 t, normalised; mean and spread are targets and can come out slightly different
     k = 1 / cv ** 2; x = np.arange(0, 121); p = np.where(x > 0, x ** (k - 1.0) * np.exp(-x * k / mean), 0.0); return p / p.sum()
 def law_rare(mean, size):                              # an order of fixed size or nothing
     p = np.zeros(121); p[size] = mean / size; p[0] += 1 - mean / size; return p
@@ -11,7 +11,7 @@ def optimum(P, laws):
     D = [[math.dist(a, b) for b in P] for a in P]; L = 121 * 4; mu = [float(p @ np.arange(121)) for p in laws]
     tail = [None] * (FULL + 1); sums = {0: np.eye(1, 1)[0]}; exF = np.zeros(FULL + 1); m = np.zeros(FULL + 1)
     def crossings(pmf): x = np.arange(len(pmf)); return float(pmf @ np.maximum(-(-x // Q) - 1, 0))
-    for S in range(1, FULL + 1):                       # expected number of failures on a route depends only on the set served so far
+    for S in range(1, FULL + 1):                       # expected number of failures on a route depends only on the set served so far; tails after the last entry > 1e-13 are dropped
         j = (S & -S).bit_length() - 1; pmf = np.convolve(sums[S & (S - 1)], laws[j]); nz = np.nonzero(pmf > 1e-13)[0][-1]; sums[S] = pmf[:nz + 1]
         exF[S] = crossings(sums[S]); m[S] = m[S & (S - 1)] + mu[j]
     H = np.full((FULL + 1, n), np.inf); R = np.full(FULL + 1, np.inf)

@@ -12,10 +12,12 @@ What is shown here:
 - Small changes of the data do not remove the cycle, and there are problems where starting from the ordinary least squares fit leads into one.
 - For p = 4 no cycle is shorter than 7 steps. For p = 3 the shortest has 6 steps.
 - The iterates never run off to infinity (unless a matrix becomes singular), and with one unknown the method always converges.
-- Halving the step until the error goes down gives convergence from every start, again if no matrix is singular.
+- Step halving repairs the method: try the full step, and halve it until the error falls by at least a small fixed fraction (0.0001) of what the slope predicts. This gives convergence from every start, again if no matrix is singular. A bare "the error went down" test is not what was proved.
 
-How much it matters: little in ordinary use at p = 4. None of 2000 random fits failed, and the cycle catches only very close starts. At p = 20 a filter design took 148 full steps against 30 with step halving, with the same final result.
+How much it matters: no failure was seen in 2000 random fits at p = 4. On the example itself, 94, 37, 3 and 0 of 100 random starts ended on the cycle at distance scales 0.001, 0.003, 0.01 and 0.03. These samples do not say how often failures occur in general. At p = 20 one filter design took 148 full steps against 30 with step halving, with the same final result; on the way the error of the full steps rose to 632 times its starting value.
 
 What is not settled: the 1972 paper (Kahng, Math. Comp. 26) and a 1971 paper by Fletcher, Grant and Hebden could not be opened. The 1972 theorem may have conditions that the later report leaves out. The abstract of the 1971 paper says that a slight modification is shown to ensure convergence, so its authors may already have known that the plain step is not safe.
+
+A second AI model family (GPT) checked the proof on 2 January 2027, found that the main result holds, and asked for corrections that have been made. No person has reviewed it.
 
 Files: `paper.tex`, `verify.py` with `cert.json` (exact checks, about 15 seconds, needs NumPy). `python -B verify.py --plant` changes one weight by 0.1% and must fail.

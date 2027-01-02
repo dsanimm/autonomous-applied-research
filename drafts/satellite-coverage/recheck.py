@@ -1,6 +1,6 @@
 """Independent checks for README.md, using no code from verify.py. Coverage is decided from the crossing
-points of the edges of the satellites' visibility caps. Checks: radii quoted for n=1-4, 8, 9 (sampled in time and
-inclination), the inclination limit, and the polynomial root count behind it."""
+points of the edges of the satellites' visibility caps. Checks: radii quoted for n=1-4, 8, 9 (estimates from sampled
+times at selected inclinations, not certified minima), the inclination limit, and the polynomial root count behind it."""
 import os,sys
 for k in('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ[k]='1'
 import numpy as np
@@ -32,7 +32,7 @@ def radius(n,deg,nt,off):
             m=(lo+hi)/2;lo,hi=(m,hi) if worst(X,m)>=n else (lo,m)
         d=lo
     return 1/d
-for n,inc,r in((1,43.5,2.82),(2,62,4.14),(3,59,8.30),(4,68,12.31),(8,70,59.45),(9,68.5,81.96)):
+for n,inc,r in((1,43.5,2.81),(2,62,4.14),(3,59,8.28),(4,68,12.28),(8,70,59.36),(9,68.5,81.85)):
     R=radius(n,inc,150,.0007);ck('n=%d at %g deg radius'%(n,inc),abs(R/r-1)<.01,'%.2f (quoted %.2f)'%(R,r))
     g=[(radius(n,x,24 if n<8 else 16,.0011),float(x)) for x in np.arange(40,70.6,1 if n<8 else 2)];b=min(g);ck('   no sampled inclination 40-70 is more than 3% lower',b[0]>.97*r,'lowest %.2f at %g'%b)
     N=2*n+3;ck('   above N/3 and N^3/560',R>=N/3 and (n<2 or R>=N**3/560))

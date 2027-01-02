@@ -2,7 +2,12 @@
 
 ## Definitions (as in arXiv 2204.13501, Sec. 2.3 and Def. 4.26-4.27)
 A PESP instance is (G, T, l, u) with a digraph G, period T in N, integer bounds l <= u on arcs.
+Activity weights play no role in the width; set them all to 1.
 An oriented cycle is gamma in {-1,0,1}^A with (incidence) gamma = 0 whose support is a circuit.
+Two conventions of 2204.13501 differ from what is used here. Its Sec. 2.1 assumes a simple, 2-connected
+graph without antiparallel arcs, while the network below has parallel arcs. And the formula in its
+Sec. 2.3, read literally, admits every gamma in {-1,0,1}^A with (incidence) gamma = 0, connected or not.
+The section "The conventions of 2204.13501" after the theorem shows that the result holds under both.
 For gamma put a(gamma) = gamma_+^T l - gamma_-^T u and b(gamma) = gamma_+^T u - gamma_-^T l and
 w(gamma) = floor(b/T) - ceil(a/T) + 1 = number of multiples of T in [a, b].
 An integral cycle basis B is a mu-tuple of oriented cycles generating the cycle lattice over Z;
@@ -61,8 +66,11 @@ For link i and any integer x in W_i = [c_i + T/2 - n q_i, c_i + T/2 + 2M - 1]: x
 c_i - nM - n q_i; upper end: x - T <= c_i - nM + 2M - 1 <= c_i + 2M - 1 - n q_i since q_i < M).
 So both arcs of link i admit periodic tension x mod T. The sumset W_0 + ... + W_{n-1} is an
 integer interval of length sum_i (2M - 1 + n q_i) = T - n + nQ >= T - 1 (Q >= 1), hence contains
-a multiple of T. Pick x_i in W_i with sum x_i = 0 (mod T) and potentials pi(v_0) = 0,
-pi(v_{i+1}) = pi(v_i) + x_i; this is an integral periodic timetable. Consequently every cycle
+a multiple of T. Pick x_i in W_i with sum x_i = 0 (mod T), and put pi(v_0) = 0 and
+pi(v_j) = (x_0 + ... + x_{j-1}) mod T for 1 <= j < n. Then pi(v_{i+1}) - pi(v_i) = x_i (mod T) for
+i <= n-2, and on the closing link pi(v_0) - pi(v_{n-1}) = -(x_0 + ... + x_{n-2}) = x_{n-1} (mod T),
+since sum x_i = 0 (mod T). So pi is an integral periodic timetable, with tensions x_i on e_i^0 and
+x_i - T on e_i^1 (moved by the same multiple of T if the bounds were shifted). Consequently every cycle
 vector has w >= 1; by Lemmas 1-3 every circuit in fact has w >= 2 (n/2 >= 2).
 
 ## Lemma 5 (structure of integral bases)
@@ -81,9 +89,49 @@ W'_B >= min_sigma w(L_sigma) - 1. The basis {D_0..D_{n-1}, L_sigma*} with sigma*
 w(L_sigma) attains both bounds (Lemmas 2, 5). Apply Lemma 3. QED
 The no/yes ratio is (n/2 + 1)/(n/2) for W_B and (n/2)/(n/2 - 1) for W'_B; both tend to 1.
 
+## The conventions of 2204.13501
+**Every {-1,0,1} vector allowed as a cycle.** Let gamma be a nonzero {-1,0,1} vector with
+(incidence) gamma = 0. Conservation at the vertices makes h = gamma(e_i^0) + gamma(e_i^1) the same number
+for every link i, and |h| <= 2.
+ - h = +-1: each link has one coefficient h and one 0, so gamma = +-L_sigma for some sigma.
+ - h = 0: each link has coefficients (0,0), (1,-1) or (-1,1), so gamma is a sum of r >= 1 signed digons
+   with no common arc. Then a(gamma) and b(gamma) are the sums of the digons' values. By Lemma 2 the
+   interval of D_i contains 0 and T and that of -D_i contains -T and 0. With j digons +D_i and r - j
+   digons -D_i, [a(gamma), b(gamma)] contains -(r-j)T, ..., jT, so w(gamma) >= r + 1 >= 2.
+ - h = +-2: all coefficients equal h/2, so gamma = +-(L_sigma + L_sigma') with sigma' the complement of
+   sigma, and these two cycles have no common arc. Each interval contains at least n/2 >= 2 consecutive
+   multiples of T, so their sum contains at least 3, and w(gamma) >= 3.
+
+The map gamma -> h is linear on the cycle lattice and takes the value 1, so a generating set contains a
+vector with h odd, which is some +-L_sigma. All others have w >= 2. So both lower bounds in the
+theorem hold unchanged, and the basis attaining them consists of circuits.
+
+**Simple graph, 2-connected, no antiparallel arcs.** Put a new vertex y_i on each arc e_i^1: replace it by
+v_i -> y_i with the bounds of e_i^1 and y_i -> v_{i+1} with bounds [0, 0]. (Lindner and Reisch 2022,
+Remark 4.8, remove parallel arcs by subdivision in the same way.) Call the new graph G'.
+ - G' has 2n vertices and 3n arcs, so again mu = n + 1. No two arcs join the same pair of vertices, as n >= 4.
+ - v_0 y_0 v_1 y_1 ... v_{n-1} y_{n-1} is a closed walk through every vertex once, so G' is 2-connected.
+   The remaining arcs e_i^0 are chords of this ring, each cutting off only y_i, so they do not cross and
+   G' is outerplanar.
+ - Conservation at y_i gives both halves of e_i^1 the same coefficient. Repeating the coefficient of e_i^1
+   on both halves therefore maps the cycle lattice of G one-to-one onto that of G', circuits onto circuits
+   and {-1,0,1} vectors onto {-1,0,1} vectors. Integral bases correspond as well.
+ - The second half adds 0 to a and to b, so every width is unchanged.
+ - A timetable of G extends to G' by pi(y_i) = pi(v_{i+1}), so G' is feasible.
+
+So the theorem holds word for word for G', whose bounds satisfy 0 <= l < T and 0 <= u - l < T. Only the
+statement on spans changes: the n new arcs have span 0, and the other 2n have span between T/2 and T - 2.
+
+## Complexity
 Hence deciding "is there an integral cycle basis of width <= K" is NP-hard under either width
-definition, even for feasible, outerplanar (series-parallel) instances in which every arc has
-span between T/2 and T - 2 and every cycle has w >= 2 (w - 1 >= 1 in the variant). The decision problem lies in NP
+definition, even for feasible, outerplanar (series-parallel) instances in which every cycle has
+w >= 2 (w - 1 >= 1 in the variant). With doubled arcs every arc has span between T/2 and T - 2; in the
+simple graph G' the n added arcs have span 0. The decision problem lies in NP
 (integrality of a given basis is a determinant test on a mu x mu submatrix; W_B has polynomially
-many bits), so it is NP-complete. The hardness is weak: T = n(nQ + 2) is exponential
-in the input size of the Subset Sum instance; fixed T or unary data is not covered.
+many bits), so it is NP-complete. This is NP-hardness for numbers written in
+binary, because Subset Sum is hard only in that sense: T = n(nQ + 2) can grow exponentially in the bit
+length of the Subset Sum instance. The argument does not settle strong NP-hardness, or the case of fixed
+T, for general networks. On the instances built here the minimum can be found in O(nT) operations:
+b(L_sigma) - a(L_sigma) is the same for all sigma, so w(L_sigma) depends only on A_sigma mod T; go round the
+ring and keep the set of reachable values of the partial sums of lower bounds mod T, using either arc at
+each link. The best final value gives min_sigma w(L_sigma), and the theorem then gives both products.

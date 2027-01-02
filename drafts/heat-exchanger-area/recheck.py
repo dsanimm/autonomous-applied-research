@@ -40,7 +40,7 @@ F3=lambda r,L:(r*(L+1)+4)/(L+2*r+3)
 # utility duties (620 and 230 kW) and reproduce the printed composite-curve area.
 def colberg(l=.2): return [(395,343,208,2.),(405,288,702,l),(520,520,620,2.)],[(493,293,1000,2.),(383,353,300,l),(288,278,230,2.)]
 h,c=colberg();chk("Colberg duties balance",sum(s[2] for s in h)==sum(s[2] for s in c))
-B,D=bath(h,c);lo,up=minarea(h,c,1.5);chk("Colberg 2.1: composite-curve area 295.6 and minimum 258.8 reproduced",abs(B-295.6)<.3 and lo<=258.8<=up+.05,f"Bath {B:.2f}, minimum in [{lo:.1f}, {up:.1f}], excess at least {100*(B/up-1):.1f}%, printed 14.2%; min difference {D:.2f} K")
+B,D=bath(h,c);lo,up=minarea(h,c,1.5);chk("Colberg 2.1: composite-curve area 295.6 reproduced, printed minimum 258.8 inside the computed bracket",abs(B-295.6)<.3 and lo<=258.8<=up+.05,f"Bath {B:.2f}, minimum in [{lo:.1f}, {up:.1f}], excess at least {100*(B/up-1):.1f}%, printed 14.2%; min difference {D:.2f} K")
 L=(520-278)/D;chk("  below the proved limit",B/lo<G(10,L),f"range/min difference {L:.1f}, limit {G(10,L):.2f}")
 h,c=colberg(.21);B,D=bath(h,c);lo,up=minarea(h,c,1.5);chk("same set with 0.21 for 0.2 (spread 9.52, strictly under ten)",B/up>1.1,f"Bath {B:.1f}, minimum at most {up:.1f}, excess at least {100*(B/up-1):.1f}%")
 # worked sets quoted in the claim

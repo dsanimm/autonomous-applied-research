@@ -12,12 +12,12 @@ Wallis (1983) showed that the teams of any single round robin can be paired, and
 
 For any fixed timetable and pairing, feasibility can be tested in time proportional to the number of matches.
 
-**Limits.** The timetable is fixed first, and all teams must be paired. Some can still share: at most 2 of 4, 3 of 5, 3 of 6 and 4 of 7 pairs in the 8-, 10-, 12- and 14-team examples. At n = 8 failure is rare: 141,120 of the 38,937,600 ordered choices of two single round robins (0.36%). Timetables whose halves have the same rounds, in any order, never fail. With odd n and byes we have only a computer-checked 9-team example (two paired teams never both at home).
+**Limits.** The timetable is fixed first, and all teams must be paired. Some can still share: at most 2 of 4, 3 of 5, 3 of 6 and 4 of 7 pairs in the 8-, 10-, 12- and 14-team examples. At n = 8 failure is rare. Among ordered pairs of single round robins on eight labelled teams, ignoring the order of the rounds within each half, 141,120 of 38,937,600 fail (about 0.36%). Timetables whose halves have the same rounds, in any order, never fail. With odd n and byes we have only a computer-checked 9-team example. There, no choice of four pairs works if exactly one team of a pair must be at home in every round in which both play. If the two teams merely may not both be at home, so that both may be away, 541 of the 945 choices do work, and the example shows nothing.
 
-**Closest work.** Wallis, *A tournament problem*, J. Austral. Math. Soc. B 24 (1983) 289–291, poses the question and leaves it open. We found no later answer. We could not read his later books (*One-Factorizations*, 1997; *Introduction to Combinatorial Designs*), which may return to it, nor the 1985 Mendelsohn–Rosa survey, so priority is not certain.
+**Closest work.** Wallis, *A tournament problem*, J. Austral. Math. Soc. B 24 (1983) 289–291, poses the question, settles six teams and leaves the rest open. His textbook *Introduction to Combinatorial Designs* (2nd ed., pp. 171–172, near Theorem 11.5) returns to it under the name "proper orientation" and still leaves eight teams open; we cite this from a second reader's report and could not open the pages ourselves. We found no later answer. We could not read his *One-Factorizations* (1997) nor the 1985 Mendelsohn–Rosa survey, so priority is not certain.
 
 ## Files and open points
 
 [proof](proof.md) · [main check](verify.py) · [separately written check](recheck.py) · [all drafts](../README.md)
 
-Wallis's later books and the 1985 survey by Mendelsohn and Rosa were not read. The proof and checks were read only by sessions of one AI model family.
+Wallis's *One-Factorizations* and the 1985 survey by Mendelsohn and Rosa were not read. A second AI model family (GPT) checked the proof on 2 January 2027, found that the main result holds, and asked for corrections that have been made. No person has reviewed it.

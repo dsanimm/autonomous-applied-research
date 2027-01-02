@@ -1,4 +1,4 @@
-"""Exact, independent check of what b/verify.py does not test: the effect of removing p on the total cost, the shifted games
+"""Exact, independent check of what verify.py does not test: the effect of removing p on the total cost, the shifted games
 of claim 1, the routing form of the 7-player game, and N(p)>=0, H(p)<=c({p}) there. Standard library only."""
 from fractions import Fraction as F
 from itertools import combinations

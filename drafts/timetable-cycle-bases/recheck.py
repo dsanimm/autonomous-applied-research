@@ -1,6 +1,7 @@
 """Own check of the corrected claim of run c: padding to even n, T = n(nQ+2), spans, outerplanar doubled cycle, feasibility,
 both width definitions and both gap factors. No import from c/. Integral bases are enumerated in full for n = 4; for n = 6, 8
-every circuit's width is computed from the definition and one attaining basis is tested by determinant."""
+every circuit's width is computed from the definition and one attaining basis is tested by determinant. For n = 4, 6 the same is
+repeated on the simple graph obtained by subdividing one arc of each pair, and every {-1,0,1} cycle vector is checked for n = 4."""
 import os,sys,itertools,random
 for k in('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'
 import numpy as np
@@ -41,8 +42,34 @@ def feasible(n,T,arcs):
             if N.all(): break
         S=N
     return bool(S[0])
+def simple(n,arcs):
+    """subdivide the second arc of each pair; the new second half has bounds [0,0]"""
+    out=[]
+    for i in range(n): (s,h,l,u),(s2,h2,l2,u2)=arcs[2*i],arcs[2*i+1]; out+=[(s,h,l,u),(s2,n+i,l2,u2),(n+i,h2,0,0)]
+    return out
+def connected(V,arcs):
+    seen={min(V)}; st=[min(V)]
+    while st:
+        v=st.pop()
+        for s,h,*_ in arcs:
+            for a,b in((s,h),(h,s)):
+                if a==v and b in V and b not in seen: seen.add(b); st.append(b)
+    return seen==V
+def conventions(n,T,arcs,X):
+    A=simple(n,arcs); V=set(range(2*n)); assert len({frozenset(a[:2]) for a in A})==3*n==len(A)
+    assert connected(V,A) and all(connected(V-{v},A) for v in V)
+    Y=circuits(2*n,A); lift=lambda x:tuple(g for i in range(n) for g in(x[2*i],x[2*i+1],x[2*i+1]))
+    neg=lambda x:tuple(-g for g in x); S={min(tuple(y),neg(y)) for y in Y}
+    assert S=={min(lift(x),neg(lift(x))) for x in X} and len(S)==len(X)
+    assert all(widths(lift(x),A,T)==widths(x,arcs,T) for x in X)
+    if n==4:
+        for x in itertools.product((-1,0,1),repeat=2*n):
+            h={x[2*i]+x[2*i+1] for i in range(n)}
+            if any(x) and len(h)==1:
+                assert widths(x,arcs,T)[0]>=2 and (h not in({1},{-1}) or sum(map(abs,x))==n)
 def run(q,B):
     n,T,arcs=instance(q,B); X=circuits(n,arcs); assert len(X)==n+2**n
+    if n<=6: conventions(n,T,arcs,X)
     for x in X:
         bal=[0]*n
         for g,a in zip(x,arcs): bal[a[0]]-=g; bal[a[1]]+=g
@@ -69,4 +96,4 @@ for n in sorted({k[0] for k in res}):
     a,b=min(res[n,True]),min(res[n,False]); h=n//2
     assert len(res[n,True])==len(res[n,False])==1 and Fraction(b[0],a[0])==Fraction(h+1,h) and Fraction(b[1],a[1])==Fraction(h,h-1)
     print('n',n,'yes',a,'no',b,'ratios',Fraction(b[0],a[0]),Fraction(b[1],a[1]))
-print(len(cases),'instances, 0 failures')
+print(len(cases),'instances, 0 failures (n = 4, 6 also as simple graphs)')

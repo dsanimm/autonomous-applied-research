@@ -1,5 +1,6 @@
 """Independent recount in NumPy from ld/*.parquet (DuckDB only reads the files). Exit 1 on failure.
-Does not use build.py or analyse.py. Cut stops are all taken as late here, so gains are the upper versions."""
+Does not use build.py or analyse.py. Cut stops are all taken as late here, so gains are the upper versions.
+Not repeated here: the gains that use trains which continued, the allowance for return runs, the intervals and the timing of the cuts."""
 import json,sys,numpy as np
 from db import con
 PUB={'2025-12':61.7,'2026-01':52.1,'2026-02':59.4,'2026-03':62.1,'2026-04':64.4,'2026-05':61.1,'2026-06':52.6,'2026-07':52.6,'2026-08':54.2,'2026-09':52.4,'2026-10':56.2,'2026-11':55.0}

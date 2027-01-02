@@ -4,6 +4,7 @@
   python -B verify.py --plant top     Theorem 1 altered: "equal top values" dropped (0.9, 0.5) -> must exit 1
 Simulations illustrate the theorems; they do not prove them."""
 import os, sys
+from fractions import Fraction as F
 for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[k] = "1"
 import numpy as np
 from scipy.integrate import quad
@@ -76,10 +77,10 @@ for n, reps in ((100, 12000), (1000, 6000), (10000, 2000)):
     check(f"THEOREM 1 n={n}: both rankers win often", min(lo, hi) > .3 and abs(lo-L) < .02+3*(L*(1-L)/reps)**.5, fmt([lo, hi]))
 logerr = [np.mean(sim(tied, n, k, log(n)) < 0) for n, k in ((100, 6000), (1000, 3000), (10000, 1000))]
 check("same pair, logarithmic discount recovers", logerr[2] < .01 < logerr[1] < logerr[0], fmt(logerr))
-def shared(n):   # 80% of items have the same position in both lists
+def shared(n):   # T1 = T0 with probability 0.8, else independent; both tops are then .86 and the integral gap is .2*mu
     a = rng.random(n); b = np.where(rng.random(n) < .8, a, rng.random(n)); return a, b, h0(a)+h1(b)-.5
 s = [np.mean(sim(shared, n, k, inv(n)) < 0) for n, k in ((100, 6000), (1000, 4000), (10000, 1000))]
-check("80% shared items: both still win often", min(s) > .3 and max(s) < .7, fmt(s))
+check("shared scores (probability 0.8): both still win often", min(s) > .3 and max(s) < .7, fmt(s))
 
 # 4. near-equal tops 0.70 and 0.65, linear profiles; normal approximation with exact mean
 def lin(s0, s1):
@@ -103,6 +104,9 @@ for s0, s1 in ((.4, .3), (.4, .2), (.5, .1)):
 # 5. THEOREM 2, discount r^-3/4, balanced pair with tops .55 and .50 (condition 2 of Wang et al. Thm 4)
 b = .75; A = lambda t: (1-20*t+27*t*t)/20
 I0 = quad(A, 0, 1)[0]; Ib = quad(lambda u: 4*A(u**4), 0, 1)[0]; N = 10**6
+for u in (F(1, 4), F(1, 10), F(3, 10), F(33, 100)):    # u = 1-b: P(t) = 1-4(1+1/u)t+3(1+2/u)t^2 has both integrals 0
+    P = (F(1), -4*(1+1/u), 3*(1+2/u))
+    check(f"balanced polynomial for b = {1-u}, exactly", sum(c/(i+1) for i, c in enumerate(P)) == 0 == sum(c/(i+u) for i, c in enumerate(P)))
 zeta = np.sum(np.arange(1, N+1.)**-b) - N**(1-b)/(1-b) - .5*N**-b
 g = A(np.linspace(0, 1, 10001))+.5
 check("balanced pair: integrals, range", abs(I0) < 1e-12 and abs(Ib) < 1e-9 and .36 < g.min() and g.max() < .91, fmt([zeta, g.min(), g.max()]))

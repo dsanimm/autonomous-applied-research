@@ -25,7 +25,13 @@ The ranges cover [1/2,1): (1−1/N)^N < 1/e < 1/2 gives 1−1/N < 2^(−1/N).
 
 ## 2. Forest formula and L ≤ N
 By the Markov chain tree (matrix-forest) theorem, R = A/(A+B), where A (B) sums over the choices of one outlet per unit that contain no cycle and take f to C (T), each choice weighted p^k q^(N−k), k = number of concentrate outlets chosen. So A = Σ a_k p^k q^(N−k) with integers a_k ≥ 0, and likewise B. With θ = logit p, d ln(p^k q^(N−k))/dθ = k − Np. Hence L = d ln(A/B)/dθ = E_A[k] − E_B[k] where E_A, E_B are weighted means. As 0 ≤ k ≤ N, **L ≤ N**.
-Enumeration over all routings uses these integers.
+**This bound is not new.** It also follows from the support bound of Owen and Horowitz (2023). Build a continuous-time Markov chain on the units and C, T: from unit i go to c_i at rate x = p/q and to t_i at rate 1, and from C and from T go to f at rate 1. The jumps out of unit i then have probabilities p and q. In each round trip from f the chain ends in C with probability R and in T with probability 1−R, and stays there for the same mean time, so the steady-state odds of C against T are R/(1−R). Only the N units have exit rates that depend on x, so the support bound gives d ln(R/(1−R))/d ln x = L ≤ N.
+
+**Exact check for N ≤ 4** (`certify.py`). Divide A and B by q^N, so that they become polynomials in x = p/q with integer coefficients a_k, b_k ≥ 0, and let ' be d/dx. Since dx/dp = (1+x)², at a root of A = B
+S = (1+x)²(A'−B')/(4A), L = x(A'−B')/A.   (2')
+Number the units in order of first appearance from the feed, scanning the two outlets of each unit in turn; this lists every layout in which all N units receive material (layouts with idle units belong to smaller N). Layouts with A+B = 0 let material accumulate and are left out. If A = B identically, then R = 1/2 for every p and S = 0. Otherwise isolate every positive root of A−B in a rational interval [l,u]. All of A, B, A', B' have nonnegative coefficients and so increase with x, and at the root
+S ≤ (1+u)²(A'(u)−B'(l))/(4A(l)) whenever S > 0.
+In exact arithmetic the largest of these bounds is at most 1, 1.463526, 2 and 2.478518 for N = 1, 2, 3, 4. So S ≤ (N+1)/2 for N ≤ 4. ∎
 
 ## 3. Flow bound
 Let v_i be the expected number of visits to i (feed to unit i per unit of circuit feed), T = Σ v_i, δ_i = h(c_i) − h(t_i). Differentiating h_i = p h(c_i) + q h(t_i) gives h_i' = δ_i + p h'(c_i) + q h'(t_i) with h' = 0 at products, so dR/dp = Σ v_i δ_i. The process h(position) is a bounded martingale from R to an end value in {0,1}, whose variance is R(1−R); its step from i is +qδ_i w.p. p and −pδ_i w.p. q, variance pqδ_i². Thus Σ v_i pq δ_i² = R(1−R). By Cauchy–Schwarz
@@ -41,10 +47,18 @@ X' = −ε[n(g+2)/2 + n(n−1)/2], Y' = −(m+g) − ε[n(g+2)/2 + n(3n−1)/2],
 **S = L = (X'−Y')/X = (2n+1+g+εn²)/(1+εn).**   (3)
 * Beats n+1+g = (N+1)/2 iff n > εn(1+g), i.e. 2^g > g+1, i.e. g ≥ 2. With g = 2, n ≥ 1 this covers every odd N ≥ 7.
 * With g = 3, S > n+4.5 iff 2n+4+n²/8 > (n+4.5)(1+n/8) iff 0.4375n > 0.5, true for n ≥ 2. Add one pass-through unit (both outlets to the old feed unit), which changes nothing: N = 2n+8 units, (N+1)/2 = n+4.5. This covers every even N ≥ 12.
-* N = 5, 6, 8, 10: explicit circuits with exact-fraction bracketing in verify.py (log-odds slopes 3.0159, 3.5658, 4.8060, 6.1080; S is at least as large since 4pq ≤ 1). N = 10 is the same construction with four levels, g = 3, feed at the second level.
+* N = 5, 6, 8, 10: explicit circuits, units numbered from 0, each pair (concentrate, tailings). With A, B as in (2'), A−B changes sign between l and u, so it has a root there, and at that root L ≥ l(A'(l)−B'(u))/A(u). S is at least as large, since 4pq ≤ 1. All numbers are exact fractions and are recomputed by `certify.py`.
+
+| N | circuit, feed | a_0..a_N | b_0..b_N | [l, u] | L is at least | (N+1)/2 |
+|---|---|---|---|---|---|---|
+| 5 | 1,2 3,0 0,4 C,0 2,T; feed 0 | 0 0 0 1 1 1 | 1 2 1 0 0 0 | [25743/23395, 49063/44588] | 3.0158 | 3 |
+| 6 | 1,2 3,0 0,4 5,1 0,T C,1; feed 0 | 0 0 0 0 1 2 1 | 1 2 1 1 0 0 0 | [47699/44819, 56626/53207] | 3.5658 | 3.5 |
+| 8 | 2,4 4,3 6,0 4,T 0,1 C,6 7,2 5,2; feed 0 | 0 0 0 0 0 1 1 2 1 | 1 3 2 1 1 0 0 0 0 | [68780/62401, 22481/20396] | 4.8060 | 4.5 |
+| 10 | the construction above with four levels, g = 3, feed at the second level | 0 0 0 0 0 0 1 1 3 3 1 | 1 3 3 1 1 1 0 0 0 0 0 | [45604/44825, 47009/46206] | 6.1079 | 5.5 |
+
 * Large N. For odd N take g = ceil(2 log2 N), n = (N−1)/2 − g, when n ≥ 1. Then ε ≤ 1/N² and S ≥ (2n+1+g)(1−εn) ≥ (N−g) − N·(N/2)/N² = N−g−½ ≥ N − 2log2 N − 1.5. For even N add a pass-through unit to N−1: S ≥ N − 2log2 N − 2.5. ∎
 
-## 5. Raw S grows exponentially
+## 5. Raw S can grow exponentially
 Feed string f_1..f_r (r ≥ 2): tailings of f_i to f_(i+1), of f_r to C; concentrate of every f_i to block 1. Blocks 1..r+1 of four units: concentrate along the block, the last back to f_1; tailings of any unit in block b to the start of block b+1, or to T from block r+1. N = r+4(r+1) = 5r+4.
 From f_1: to C with probability q^r; otherwise to block 1. A block passes its particle on with probability 1−p^4 = qσ, σ = 1+p+p²+p³, else returns it to f_1. So R = q^r/(q^r + (1−q^r)(qσ)^(r+1)) = 1/(1+X), X = (1−q^r)·q·σ^(r+1).
 X(0) = 0. At q_1 = 2·4^(−(r+1)) ≤ 1/32, σ/4 ≥ 1−1.5q (since p^j ≥ 1−jq), so X ≥ 2(1−q_1^r)(1−1.5(r+1)q_1) ≥ 2(1−1/1024)(1−9/64) > 1, because (r+1)4^(−(r+1)) decreases in r. So some q in (0,q_1) has X = 1, R = 1/2; take the smallest. There

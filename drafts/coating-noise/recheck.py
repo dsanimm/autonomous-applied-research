@@ -59,6 +59,12 @@ for N in range(3,27):
     st=w.stack(tf,tb+N*pi); p=phi(st,LH); t=T(st,LH); R[N]=(p,t,st)
     if abs(t/env(p)-1)>1e-25: chk('attained N=%d'%N,False)
 chk('bound attained, N=3..26',True)
+# growth per unit noise: quarter-wave cell = formula (4.24) of arXiv:2312.11317 for A=2pi[[0,1],[-nL^2,0]], B=(2pi/gam)[[0,1],[-nH^2,0]]
+def grow(dL,dH):
+    a,b=2*pi*nL*dL,2*pi*nH*dH; t=2*cos(a)*cos(b)-(nL/nH+nH/nL)*sin(a)*sin(b); return acosh(max(f(1),abs(t)/2))/(dL+gam*dH)
+aa,bb,ab_=-8*pi**2*nL**2,-8*pi**2*nH**2/gam**2,-4*pi**2*(nL**2+nH**2)/gam; am=2/(pi*(sqrt(-2/aa)+sqrt(-2/bb)))*acosh(-ab_/sqrt(aa*bb))
+cell=dict((j,x) for j,x in R[5][2][1:3]); v=grow(cell[0],cell[1])
+chk('formula (4.24) is the quarter-wave cell, below the best doublet',abs(grow(1/(4*nL),1/(4*nH))-am)<1e-25 and abs(v-ls)<1e-25 and v>am,(mp.nstr(am,7),mp.nstr(v,7)))
 for N in (4,5,6,7): p,t,st=R[N]; print('   N',N,'layers',len(st),'T',mp.nstr(t,5),'line7.9/T',mp.nstr(line(p,f('7.9'))/t,6),'noise of line at this T vs design',mp.nstr(p,7))
 chk('7.9 line violated at N=5,6 (T<=0.1), not at N=7',R[5][1]<.1 and line(R[5][0],f('7.9'))>R[5][1]*f('1.026') and line(R[6][0],f('7.9'))>R[6][1] and line(R[7][0],f('7.9'))<R[7][1])
 chk('any value rounding to 7.9 violated at N=5',all(line(R[5][0],f(g))>R[5][1] for g in ('7.85','7.9','7.95')))
@@ -80,7 +86,7 @@ def least(M,N,T0,lst,span=.07):
     _,w,tb,tf=v[1]; st=w.stack(tf,tb+N*pi); return [x[0] for x in v],L,st
 for T0,N,val in (('6e-3',9,'9.0797'),('1e-4',16,'15.3004'),('6e-5',16,'16.0766'),('1e-5',19,'18.7863'),('6e-6',20,'19.5559')):
     v,L,st=least(LH,N,f(T0),ls); t=T(st,LH); p=phi(st,LH)
-    chk('least noise at T=%s'%T0,abs(p-f(val))<6e-5 and abs(p-v[1])<1e-7 and abs(t/f(T0)-1)<1e-7 and v[0]>v[1]<v[2] and L[0]<ls<L[2],(mp.nstr(v[1],9),'explicit stack',mp.nstr(p,9),'T',mp.nstr(t,9),'neighbours',mp.nstr(v[0],6),mp.nstr(v[2],6),'layers',len(st)))
+    chk('least noise at T=%s'%T0,abs(p-f(val))<6e-5 and abs(p-v[1])<1e-7 and abs(t/f(T0)-1)<1e-7 and v[0]>v[1]<v[2] and L[0]<ls<L[2],(mp.nstr(v[1],9),'explicit stack',mp.nstr(p,9),'T',mp.nstr(t,9),'neighbours',mp.nstr(v[0],6),mp.nstr(v[2],6),'layers',len(st),'lambdas',[mp.nstr(t,7) for t in L]))
 qw=[[1 if i%2==0 else 0,1/(4*(nH if i%2==0 else nL))] for i in range(35)]; print('   35-layer quarter-wave: noise',mp.nstr(phi(qw,LH),7),'reduction %',mp.nstr(100*(1-p/phi(qw,LH)),5),'vs published 19.560: %',mp.nstr(100*(1-p/f('19.560')),3))
 # random stacks against the bound (independent of envelope code)
 random.seed(5); m=9; mp.dps=20
